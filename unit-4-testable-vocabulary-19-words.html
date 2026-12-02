@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 Testable Vocabulary | Basis Latin Grade 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone: #1b1530;
+    --stone-light: #2a2250;
+    --gold: #8b6cf0;
+    --gold-bright: #b79cff;
+    --plaster: #ece4d3;
+    --plaster-dim: #c9beaa;
+    --wine: #6d3fd6;
+    --wine-bright: #d0b8ff;
+    --green: #4f6b4a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(139,108,240,0.08), transparent 60%),
+      var(--stone);
+    color:var(--plaster);
+    font-family:'Source Serif 4', serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:32px 20px 60px;
+  }
+  header{
+    text-align:center;
+    max-width:640px;
+    margin-bottom:28px;
+  }
+  .kicker{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.12em;
+    color:var(--gold-bright);
+    margin:0 0 6px;
+  }
+  h1{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    font-size:clamp(24px,4vw,34px);
+    margin:0 0 8px;
+    color:var(--plaster);
+  }
+  .sub{
+    color:var(--plaster-dim);
+    font-size:15px;
+    margin:0;
+  }
+  .modebar{
+    display:flex;
+    gap:8px;
+    margin-bottom:26px;
+    background:var(--stone-light);
+    padding:5px;
+    border-radius:999px;
+    border:1px solid rgba(139,108,240,0.25);
+  }
+  .modebar button{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.03em;
+    padding:9px 20px;
+    border-radius:999px;
+    border:none;
+    background:transparent;
+    color:var(--plaster-dim);
+    cursor:pointer;
+    transition:background .2s, color .2s;
+  }
+  .modebar button.active{
+    background:var(--gold);
+    color:var(--stone);
+  }
+  .stage{
+    width:100%;
+    max-width:560px;
+  }
+  .progress{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:14px;
+    font-size:13px;
+    color:var(--plaster-dim);
+    font-family:'Cinzel',serif;
+    letter-spacing:0.05em;
+  }
+  .progress-track{
+    flex:1;
+    height:3px;
+    background:rgba(236,228,211,0.15);
+    margin:0 14px;
+    position:relative;
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    position:absolute;
+    left:0;top:0;bottom:0;
+    background:var(--gold);
+    transition:width .3s ease;
+  }
+
+  /* FLASHCARD MODE */
+  .card-wrap{
+    perspective:1400px;
+    height:280px;
+    margin-bottom:22px;
+    cursor:pointer;
+  }
+  .card{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition:transform .5s cubic-bezier(.4,.2,.2,1);
+  }
+  .card.flipped{ transform:rotateY(180deg); }
+  .card.no-transition{ transition:none !important; }
+  .face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    border-radius:6px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:32px;
+    border:1px solid rgba(139,108,240,0.3);
+  }
+  .face.front{
+    background:linear-gradient(160deg, var(--stone-light), var(--stone));
+    box-shadow: inset 0 0 0 1px rgba(236,228,211,0.04), 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .face.back{
+    background:linear-gradient(160deg, var(--wine-bright), var(--wine));
+    transform:rotateY(180deg);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .card-num{
+    font-family:'Cinzel',serif;
+    font-size:12px;
+    letter-spacing:0.1em;
+    color:var(--gold-bright);
+    position:absolute;
+    top:16px;
+    left:20px;
+  }
+  .latin{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    font-size:clamp(22px,5vw,30px);
+    color:var(--plaster);
+    line-height:1.3;
+  }
+  .hint{
+    margin-top:14px;
+    font-size:12px;
+    color:var(--plaster-dim);
+    letter-spacing:0.05em;
+  }
+  .pron{
+    font-family:'Source Serif 4',serif;
+    font-style:italic;
+    font-size:14px;
+    color:var(--gold-bright);
+    margin-top:8px;
+  }
+  .speak-btn{
+    background:none;
+    border:1px solid rgba(139,108,240,0.4);
+    color:var(--gold-bright);
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:15px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:12px;
+    transition:background .2s;
+  }
+  .speak-btn:hover{ background:rgba(139,108,240,0.15); }
+  .speak-btn:active{ transform:scale(0.94); }
+  .definition{
+    font-size:clamp(20px,4.5vw,26px);
+    color:var(--plaster);
+    font-style:italic;
+  }
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+  }
+  .controls button{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.05em;
+    background:var(--stone-light);
+    color:var(--plaster);
+    border:1px solid rgba(139,108,240,0.3);
+    padding:11px 20px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:background .2s, border-color .2s;
+  }
+  .controls button:hover{ border-color:var(--gold-bright); }
+  .controls button.primary{
+    background:var(--gold);
+    color:var(--stone);
+    border-color:var(--gold);
+    font-weight:700;
+  }
+  .controls button:disabled{
+    opacity:0.35;
+    cursor:default;
+  }
+  .shuffle-row{
+    display:flex;
+    justify-content:center;
+    margin-top:16px;
+  }
+  .shuffle-row button{
+    background:none;
+    border:none;
+    color:var(--plaster-dim);
+    font-size:13px;
+    font-family:'Source Serif 4',serif;
+    text-decoration:underline;
+    text-decoration-color:rgba(139,108,240,0.5);
+    cursor:pointer;
+  }
+
+  /* QUIZ MODE */
+  .quiz-box{
+    background:var(--stone-light);
+    border:1px solid rgba(139,108,240,0.25);
+    border-radius:6px;
+    padding:36px 30px;
+    margin-bottom:20px;
+    min-height:280px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .quiz-prompt{
+    font-size:13px;
+    color:var(--gold-bright);
+    font-family:'Cinzel',serif;
+    letter-spacing:0.08em;
+    margin-bottom:8px;
+  }
+  .quiz-latin{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    font-size:clamp(24px,5vw,30px);
+    margin-bottom:22px;
+  }
+  .quiz-box input{
+    width:100%;
+    font-family:'Source Serif 4',serif;
+    font-size:18px;
+    padding:12px 14px;
+    border-radius:4px;
+    border:1px solid rgba(236,228,211,0.25);
+    background:rgba(0,0,0,0.2);
+    color:var(--plaster);
+    margin-bottom:14px;
+  }
+  .quiz-box input:focus{
+    outline:none;
+    border-color:var(--gold-bright);
+  }
+  .feedback{
+    font-size:15px;
+    min-height:24px;
+    margin-bottom:6px;
+  }
+  .feedback.correct{ color:#8fbf7a; }
+  .feedback.wrong{ color:#d98a8a; }
+  .quiz-score{
+    text-align:center;
+    font-family:'Cinzel',serif;
+    letter-spacing:0.05em;
+    font-size:13px;
+    color:var(--plaster-dim);
+    margin-top:8px;
+  }
+  footer{
+    margin-top:36px;
+    font-size:12px;
+    color:rgba(236,228,211,0.35);
+    text-align:center;
+  }
+  .player-badge{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-size:13px;
+    color:var(--plaster-dim);
+    margin-bottom:16px;
+  }
+  .player-badge button{
+    background:none;
+    border:none;
+    color:var(--gold-bright);
+    text-decoration:underline;
+    cursor:pointer;
+    font-size:13px;
+    font-family:'Source Serif 4',serif;
+    padding:0;
+  }
+  .score-table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--stone-light);
+    border:1px solid rgba(139,108,240,0.25);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .score-table th, .score-table td{
+    padding:12px 14px;
+    text-align:left;
+    font-size:14px;
+  }
+  .score-table th{
+    font-family:'Cinzel',serif;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--gold-bright);
+    border-bottom:1px solid rgba(139,108,240,0.25);
+  }
+  .score-table tbody tr:not(:last-child) td{
+    border-bottom:1px solid rgba(236,228,211,0.08);
+  }
+  .score-table tbody tr.you{
+    background:rgba(139,108,240,0.12);
+  }
+  .score-percent{
+    font-weight:600;
+  }
+  .score-empty{
+    text-align:center;
+    color:var(--plaster-dim);
+    font-size:14px;
+    padding:40px 20px;
+    background:var(--stone-light);
+    border:1px dashed rgba(139,108,240,0.3);
+    border-radius:6px;
+  }
+  .score-actions{
+    display:flex;
+    justify-content:center;
+    margin-top:16px;
+  }
+  .score-actions button{
+    background:none;
+    border:none;
+    color:var(--plaster-dim);
+    font-size:13px;
+    font-family:'Source Serif 4',serif;
+    text-decoration:underline;
+    text-decoration-color:rgba(139,108,240,0.4);
+    cursor:pointer;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card{ transition:none; }
+  }
+
+  /* KID-THEME */
+  body{background:
+    radial-gradient(ellipse at 15% -10%, #8b6cf055, transparent 55%),
+    radial-gradient(ellipse at 100% 10%, #6d3fd644, transparent 50%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 22px),
+    #1b1530 !important;}
+  h1{background:linear-gradient(90deg,#b79cff,#ffffff 55%,#d0b8ff);-webkit-background-clip:text;background-clip:text;color:transparent !important;text-shadow:none;}
+  .kicker::before{content:"⚔️ ";}
+  .kicker::after{content:" ⚔️";}
+  button:hover{filter:brightness(1.12);}
+  @keyframes kt-pop{0%{transform:scale(.97)}100%{transform:scale(1)}}
+/* KID-BG */body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%20preserveAspectRatio%3D%22xMidYMax%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2300000000%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300000000%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%22275%22%20cy%3D%22291%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22241%22%20cy%3D%22253%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221334%22%20cy%3D%22194%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22999%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221244%22%20cy%3D%221%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221477%22%20cy%3D%22117%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22650%22%20cy%3D%2215%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22277%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221405%22%20cy%3D%22110%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%22270%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221015%22%20cy%3D%22283%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22472%22%20cy%3D%22112%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%22213%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22204%22%20cy%3D%2295%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221521%22%20cy%3D%22170%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221039%22%20cy%3D%2297%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221203%22%20cy%3D%22255%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221206%22%20cy%3D%2217%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221523%22%20cy%3D%22206%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22354%22%20cy%3D%22187%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221588%22%20cy%3D%22191%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221359%22%20cy%3D%22260%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221066%22%20cy%3D%22201%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221500%22%20cy%3D%2215%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22631%22%20cy%3D%22296%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22348%22%20cy%3D%2286%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%22102%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22475%22%20cy%3D%22207%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221183%22%20cy%3D%22180%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221350%22%20cy%3D%22280%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%22196%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221062%22%20cy%3D%22287%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22114%22%20cy%3D%22246%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221135%22%20cy%3D%22102%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22993%22%20cy%3D%22182%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%223%22%20cy%3D%22275%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221254%22%20cy%3D%22169%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%2257%22%20cy%3D%22117%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221196%22%20cy%3D%2292%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22522%22%20cy%3D%2216%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221250%22%20cy%3D%22230%22%20r%3D%22110%22%20fill%3D%22%23b79cff%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%221250%22%20cy%3D%22230%22%20r%3D%22170%22%20fill%3D%22%23b79cff%22%20opacity%3D%22.15%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22560%22%20width%3D%22800%22%20height%3D%22120%22%20fill%3D%22%238b6cf0%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M175%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M222%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M269%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M316%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M362%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M409%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M456%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M503%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M550%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M597%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M644%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M691%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M738%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M784%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M831%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M878%20670%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22450%22%20width%3D%22800%22%20height%3D%22120%22%20fill%3D%22%238b6cf0%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M175%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M222%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M269%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M316%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M362%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M409%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M456%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M503%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M550%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M597%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M644%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M691%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M738%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M784%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M831%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M878%20560%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22340%22%20width%3D%22800%22%20height%3D%22120%22%20fill%3D%22%238b6cf0%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M175%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M222%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M269%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M316%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M362%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M409%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M456%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M503%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M550%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M597%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M644%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M691%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M738%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M784%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M831%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M878%20450%20v-75%20a14%2014%200%200%201%2029%200%20v75z%22%20fill%3D%22%23000%22%20opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22130%22%20y%3D%22670%22%20width%3D%22840%22%20height%3D%2220%22%20fill%3D%22%238b6cf0%22%2F%3E%3Crect%20x%3D%221100%22%20y%3D%22450%22%20width%3D%2234%22%20height%3D%22240%22%20fill%3D%22%238b6cf0%22%20opacity%3D%22.9%22%2F%3E%3Crect%20x%3D%221092%22%20y%3D%22440%22%20width%3D%2250%22%20height%3D%2216%22%20fill%3D%22%238b6cf0%22%2F%3E%3Crect%20x%3D%221092%22%20y%3D%22684%22%20width%3D%2250%22%20height%3D%2214%22%20fill%3D%22%238b6cf0%22%2F%3E%3Crect%20x%3D%221170%22%20y%3D%22450%22%20width%3D%2234%22%20height%3D%22240%22%20fill%3D%22%238b6cf0%22%20opacity%3D%22.9%22%2F%3E%3Crect%20x%3D%221162%22%20y%3D%22440%22%20width%3D%2250%22%20height%3D%2216%22%20fill%3D%22%238b6cf0%22%2F%3E%3Crect%20x%3D%221162%22%20y%3D%22684%22%20width%3D%2250%22%20height%3D%2214%22%20fill%3D%22%238b6cf0%22%2F%3E%3Crect%20x%3D%221240%22%20y%3D%22450%22%20width%3D%2234%22%20height%3D%22240%22%20fill%3D%22%238b6cf0%22%20opacity%3D%22.9%22%2F%3E%3Crect%20x%3D%221232%22%20y%3D%22440%22%20width%3D%2250%22%20height%3D%2216%22%20fill%3D%22%238b6cf0%22%2F%3E%3Crect%20x%3D%221232%22%20y%3D%22684%22%20width%3D%2250%22%20height%3D%2214%22%20fill%3D%22%238b6cf0%22%2F%3E%3Crect%20x%3D%221310%22%20y%3D%22450%22%20width%3D%2234%22%20height%3D%22240%22%20fill%3D%22%238b6cf0%22%20opacity%3D%22.9%22%2F%3E%3Crect%20x%3D%221302%22%20y%3D%22440%22%20width%3D%2250%22%20height%3D%2216%22%20fill%3D%22%238b6cf0%22%2F%3E%3Crect%20x%3D%221302%22%20y%3D%22684%22%20width%3D%2250%22%20height%3D%2214%22%20fill%3D%22%238b6cf0%22%2F%3E%3Crect%20x%3D%221380%22%20y%3D%22450%22%20width%3D%2234%22%20height%3D%22240%22%20fill%3D%22%238b6cf0%22%20opacity%3D%22.9%22%2F%3E%3Crect%20x%3D%221372%22%20y%3D%22440%22%20width%3D%2250%22%20height%3D%2216%22%20fill%3D%22%238b6cf0%22%2F%3E%3Crect%20x%3D%221372%22%20y%3D%22684%22%20width%3D%2250%22%20height%3D%2214%22%20fill%3D%22%238b6cf0%22%2F%3E%3Cpath%20d%3D%22M1080%20440%20L1380%20440%20L1230%20360z%22%20fill%3D%22%238b6cf0%22%20opacity%3D%22.9%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22698%22%20width%3D%221600%22%20height%3D%22202%22%20fill%3D%22%238b6cf0%22%20opacity%3D%22.8%22%2F%3E%3C%2Fsvg%3E") center bottom/cover no-repeat;opacity:.4}
+</style>
+</head>
+<body>
+
+<a href="index.html" style="align-self:flex-start;margin-left:2px;color:var(--gold-bright);font-family:'Cinzel',serif;font-size:12px;letter-spacing:0.08em;text-decoration:none;margin-bottom:18px;">&larr; ALL LESSONS</a>
+<header>
+  <p class="kicker">Unit 4 &middot; Testable Vocabulary</p>
+  <h1>Latin Vocabulary Drill</h1>
+  <p class="sub">19 words &middot; tap the card to flip &middot; test yourself in Quiz mode</p>
+</header>
+
+<div class="modebar">
+  <button id="btn-flash" class="active">Flashcards</button>
+  <button id="btn-quiz">Quiz me</button>
+  <button id="btn-scores">Scoreboard</button>
+</div>
+
+<div class="stage">
+
+  <!-- FLASHCARD MODE -->
+  <div id="flash-view">
+    <div class="progress">
+      <span id="flash-count">1 / 23</span>
+      <div class="progress-track"><div class="progress-fill" id="flash-fill"></div></div>
+      <span id="flash-known-label">&nbsp;</span>
+    </div>
+
+    <div class="card-wrap" id="card-wrap">
+      <div class="card" id="card">
+        <div class="face front">
+          <span class="card-num" id="face-num">#1</span>
+          <div class="latin" id="latin-word">Cadō, cadere, cecidī</div>
+          <div class="pron" id="pron-word">CAH-doh, CAH-deh-reh, keh-KEE-dee</div>
+          <button class="speak-btn" id="speak-btn" title="Hear it" aria-label="Hear pronunciation">&#128266;</button>
+          <div class="hint">tap card to reveal meaning</div>
+        </div>
+        <div class="face back">
+          <span class="card-num" id="face-num-back">#1</span>
+          <div class="definition" id="english-def">I fall</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="prev-btn">&larr; Prev</button>
+      <button id="flip-btn" class="primary">Flip</button>
+      <button id="next-btn">Next &rarr;</button>
+    </div>
+    <div class="shuffle-row">
+      <button id="shuffle-btn">Shuffle deck</button>
+    </div>
+  </div>
+
+  <!-- QUIZ MODE -->
+  <div id="quiz-view" style="display:none;">
+    <div class="player-badge">
+      Playing as <strong id="player-name-display">Player</strong>
+      <button id="change-name-btn">change</button>
+    </div>
+    <div class="progress">
+      <span id="quiz-count">1 / 23</span>
+      <div class="progress-track"><div class="progress-fill" id="quiz-fill"></div></div>
+      <span>&nbsp;</span>
+    </div>
+    <div class="quiz-box">
+      <p class="quiz-prompt">What does this mean in English?</p>
+      <div class="quiz-latin" id="quiz-latin">Cadō, cadere, cecidī</div>
+      <div class="pron" id="quiz-pron">CAH-doh, CAH-deh-reh, keh-KEE-dee</div>
+      <button class="speak-btn" id="quiz-speak-btn" title="Hear it" aria-label="Hear pronunciation" style="margin-bottom:18px;">&#128266;</button>
+      <input type="text" id="quiz-input" placeholder="Type your answer..." autocomplete="off">
+      <div class="feedback" id="quiz-feedback"></div>
+      <div class="controls">
+        <button id="quiz-check" class="primary">Check</button>
+        <button id="quiz-skip">Skip &rarr;</button>
+      </div>
+    </div>
+    <div class="quiz-score" id="quiz-score">Score: 0 correct / 0 answered</div>
+  </div>
+
+  <!-- SCOREBOARD MODE -->
+  <div id="scores-view" style="display:none;">
+    <div id="scores-content"></div>
+  </div>
+
+</div>
+
+<footer>Reload the page to reset the deck. Scoreboard is saved in this browser only.</footer>
+
+<script>
+const words = [
+  {n:1, latin:"Ad", pron:"ad", def:"To, toward"},
+  {n:2, latin:"Adsum, adesse", pron:"AHD-soom, ah-DES-seh", def:"I am here"},
+  {n:3, latin:"Deus, deī m.", pron:"DEH-oos, DEH-ee", def:"God"},
+  {n:4, latin:"Dominus, dominī m.", pron:"DOH-mee-noos, DOH-mee-nee", def:"Master"},
+  {n:5, latin:"Dōnum, dōnī n.", pron:"DOH-noom, DOH-nee", def:"Gift"},
+  {n:6, latin:"Laudō, laudāre", pron:"LOW-doh, low-DAH-reh", def:"I praise"},
+  {n:7, latin:"Nōs", pron:"nohs", def:"We"},
+  {n:8, latin:"Parvus, parva, parvum", pron:"PAR-woos, PAR-wah, PAR-woom", def:"Little, small"},
+  {n:9, latin:"Perīculum, perīculī n.", pron:"peh-REE-koo-loom, peh-REE-koo-lee", def:"Danger"},
+  {n:10, latin:"Perterritus, perterrita, perterritum", pron:"per-TER-ree-toos, per-TER-ree-tah, per-TER-ree-toom", def:"Frightened, terrified"},
+  {n:11, latin:"Puella, puellae f.", pron:"poo-EL-lah, poo-EL-lye", def:"Girl"},
+  {n:12, latin:"Quod", pron:"kwod", def:"Because"},
+  {n:13, latin:"Rēx, rēgis m.", pron:"rayks, RAY-gis", def:"King"},
+  {n:14, latin:"Rōmānus, Rōmāna, Rōmānum", pron:"roh-MAH-noos, roh-MAH-nah, roh-MAH-noom", def:"Roman"},
+  {n:15, latin:"Subitō", pron:"SOO-bee-toh", def:"Suddenly"},
+  {n:16, latin:"Templum, templī n.", pron:"TEM-ploom, TEM-plee", def:"Temple"},
+  {n:17, latin:"Teneō, tenēre", pron:"TEH-neh-oh, teh-NAY-reh", def:"To hold"},
+  {n:18, latin:"Veniō, venīre", pron:"WEH-nee-oh, weh-NEE-reh", def:"I come"},
+  {n:19, latin:"Vōs", pron:"wohs", def:"You (pl), y’all"}
+];
+
+/* ---------- FLASHCARD MODE ---------- */
+let deck = [...words];
+let idx = 0;
+let flipped = false;
+
+const cardEl = document.getElementById('card');
+const latinWordEl = document.getElementById('latin-word');
+const pronWordEl = document.getElementById('pron-word');
+const englishDefEl = document.getElementById('english-def');
+const faceNumEl = document.getElementById('face-num');
+const faceNumBackEl = document.getElementById('face-num-back');
+const flashCountEl = document.getElementById('flash-count');
+const flashFillEl = document.getElementById('flash-fill');
+
+// Speak the first (main) Latin form using an Italian voice as the closest
+// browser-available match to classical Latin vowel sounds.
+let voicesReady = [];
+function loadVoices(){
+  voicesReady = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function flashSpeakBtn(btn, label){
+  const original = btn.innerHTML;
+  btn.innerHTML = label;
+  setTimeout(() => { btn.innerHTML = original; }, 1400);
+}
+
+function speakLatin(latinText, btn){
+  if(!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(btn) flashSpeakBtn(btn, '&#128683;');
+    alert('Audio pronunciation isn\'t available in this browser/view. Try opening the file directly in Chrome or Safari (not inside another app), or just use the written phonetic guide under each word.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  if(voicesReady.length === 0) loadVoices();
+
+  const firstForm = latinText.split(',')[0].replace(/[.]/g,'').trim();
+  const utter = new SpeechSynthesisUtterance(firstForm);
+  const itVoice = voicesReady.find(v => v.lang && v.lang.toLowerCase().startsWith('it'));
+  if(itVoice) utter.voice = itVoice;
+  utter.lang = itVoice ? itVoice.lang : 'it-IT';
+  utter.rate = 0.75;
+
+  let spoke = false;
+  utter.onstart = () => { spoke = true; if(btn) flashSpeakBtn(btn, '&#128264;'); };
+  utter.onerror = () => {
+    if(btn) flashSpeakBtn(btn, '&#128683;');
+  };
+  // Some browsers (esp. inside sandboxed frames) silently drop the request.
+  // If nothing fires within a second, tell the user rather than staying silent.
+  setTimeout(() => {
+    if(!spoke){
+      if(btn) flashSpeakBtn(btn, '&#128683;');
+    }
+  }, 1000);
+
+  try{
+    window.speechSynthesis.speak(utter);
+  } catch(err){
+    if(btn) flashSpeakBtn(btn, '&#128683;');
+  }
+}
+
+function renderCard(){
+  const w = deck[idx];
+  latinWordEl.textContent = w.latin;
+  pronWordEl.textContent = w.pron;
+  englishDefEl.textContent = w.def;
+  faceNumEl.textContent = '#' + w.n;
+  faceNumBackEl.textContent = '#' + w.n;
+  flashCountEl.textContent = (idx+1) + ' / ' + deck.length;
+  flashFillEl.style.width = (((idx+1)/deck.length)*100) + '%';
+  flipped = false;
+  cardEl.classList.remove('flipped');
+}
+
+// Moves to a new card index. If the card is currently showing its English
+// (back) face, snap it back to the front instantly first, THEN swap in the
+// new word's text -- otherwise the new word's English answer flashes into
+// view for a frame while the card is still mid-rotation.
+function goToCard(newIdx){
+  if(flipped){
+    cardEl.classList.add('no-transition');
+    cardEl.classList.remove('flipped');
+    flipped = false;
+    void cardEl.offsetWidth; // force reflow so the snap-back applies immediately
+    idx = newIdx;
+    renderCard();
+    void cardEl.offsetWidth;
+    cardEl.classList.remove('no-transition');
+  } else {
+    idx = newIdx;
+    renderCard();
+  }
+}
+
+document.getElementById('speak-btn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  speakLatin(deck[idx].latin, e.currentTarget);
+});
+
+document.getElementById('card-wrap').addEventListener('click', () => {
+  flipped = !flipped;
+  cardEl.classList.toggle('flipped', flipped);
+});
+document.getElementById('flip-btn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  flipped = !flipped;
+  cardEl.classList.toggle('flipped', flipped);
+});
+document.getElementById('next-btn').addEventListener('click', () => {
+  goToCard((idx+1) % deck.length);
+});
+document.getElementById('prev-btn').addEventListener('click', () => {
+  goToCard((idx-1+deck.length) % deck.length);
+});
+document.getElementById('shuffle-btn').addEventListener('click', () => {
+  for(let i = deck.length-1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [deck[i],deck[j]] = [deck[j],deck[i]];
+  }
+  goToCard(0);
+});
+renderCard();
+
+/* ---------- QUIZ MODE ---------- */
+let quizDeck = [];
+let quizIdx = 0;
+let correctCount = 0;
+let answeredCount = 0;
+let answeredCurrent = false;
+
+function shuffleQuizDeck(){
+  quizDeck = [...words];
+  for(let i = quizDeck.length-1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [quizDeck[i],quizDeck[j]] = [quizDeck[j],quizDeck[i]];
+  }
+  quizIdx = 0;
+  correctCount = 0;
+  answeredCount = 0;
+  renderQuiz();
+}
+
+const quizLatinEl = document.getElementById('quiz-latin');
+const quizPronEl = document.getElementById('quiz-pron');
+document.getElementById('quiz-speak-btn').onclick = (e) => {
+  speakLatin(quizDeck[quizIdx].latin, e.currentTarget);
+};
+const quizInputEl = document.getElementById('quiz-input');
+const quizFeedbackEl = document.getElementById('quiz-feedback');
+const quizCountEl = document.getElementById('quiz-count');
+const quizFillEl = document.getElementById('quiz-fill');
+const quizScoreEl = document.getElementById('quiz-score');
+
+function renderQuiz(){
+  const w = quizDeck[quizIdx];
+  quizLatinEl.textContent = w.latin;
+  quizPronEl.textContent = w.pron;
+  quizInputEl.value = '';
+  quizFeedbackEl.textContent = '';
+  quizFeedbackEl.className = 'feedback';
+  quizCountEl.textContent = (quizIdx+1) + ' / ' + quizDeck.length;
+  quizFillEl.style.width = (((quizIdx+1)/quizDeck.length)*100) + '%';
+  answeredCurrent = false;
+  quizInputEl.focus();
+}
+
+function normalize(s){
+  return s.toLowerCase().replace(/[^a-z, ]/g,'').split(',').map(x=>x.trim()).filter(Boolean);
+}
+
+function checkAnswer(){
+  if(answeredCurrent) { advanceQuiz(); return; }
+  const w = quizDeck[quizIdx];
+  const correctParts = normalize(w.def);
+  const userParts = normalize(quizInputEl.value);
+  const isCorrect = userParts.length > 0 && userParts.some(u => correctParts.some(c => c === u || c.includes(u) || u.includes(c)));
+
+  answeredCount++;
+  if(isCorrect){
+    correctCount++;
+    quizFeedbackEl.textContent = 'Correct! "' + w.def + '"';
+    quizFeedbackEl.className = 'feedback correct';
+  } else {
+    quizFeedbackEl.textContent = 'Not quite. Correct answer: "' + w.def + '"';
+    quizFeedbackEl.className = 'feedback wrong';
+  }
+  quizScoreEl.textContent = 'Score: ' + correctCount + ' correct / ' + answeredCount + ' answered';
+  answeredCurrent = true;
+  document.getElementById('quiz-check').textContent = 'Next word';
+}
+
+function getScoreMessage(percent){
+  if(percent >= 100){
+    return { title: "Perfect score!", msg: "Every single word, correct. You really know this unit cold." };
+  } else if(percent >= 90){
+    return { title: "Excellent work!", msg: "You've nearly mastered this whole list. Just a word or two to polish." };
+  } else if(percent >= 80){
+    return { title: "Great job!", msg: "Solid grasp of the vocabulary. Review the ones you missed and you'll have it locked in." };
+  } else if(percent >= 70){
+    return { title: "Good effort!", msg: "You're on the right track. A bit more practice and this will really stick." };
+  } else {
+    return { title: "Keep practicing!", msg: "This one needs a few more rounds. Go through the flashcards again, then try the quiz once more -- you'll improve fast." };
+  }
+}
+
+function advanceQuiz(){
+  quizIdx++;
+  document.getElementById('quiz-check').textContent = 'Check';
+  if(quizIdx >= quizDeck.length){
+    const percent = Math.round((correctCount / quizDeck.length) * 100);
+    saveScore(getPlayerName(), correctCount, quizDeck.length, percent);
+    const { title, msg } = getScoreMessage(percent);
+
+    quizLatinEl.textContent = title;
+    quizCountEl.textContent = quizDeck.length + ' / ' + quizDeck.length;
+    quizFillEl.style.width = '100%';
+    quizInputEl.style.display = 'none';
+    quizPronEl.textContent = percent + '% correct \u2014 ' + msg;
+    quizFeedbackEl.textContent = '';
+    quizFeedbackEl.className = 'feedback';
+    document.getElementById('quiz-check').style.display = 'none';
+    document.getElementById('quiz-skip').textContent = 'Restart';
+
+    // Repurpose the speaker button: instead of pronouncing a Latin word,
+    // it now reads the score message aloud.
+    const speakBtn = document.getElementById('quiz-speak-btn');
+    speakBtn.onclick = () => {
+      if(!('speechSynthesis' in window)){
+        alert(title + ' ' + percent + '% correct. ' + msg);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(title + '. ' + percent + ' percent correct. ' + msg);
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    };
+
+    document.getElementById('quiz-skip').onclick = () => {
+      quizInputEl.style.display = '';
+      document.getElementById('quiz-check').style.display = '';
+      document.getElementById('quiz-skip').textContent = 'Skip \u2192';
+      document.getElementById('quiz-skip').onclick = () => { advanceQuiz(); };
+      // Restore the speaker button to its normal pronounce-the-word behavior.
+      speakBtn.onclick = (e) => { speakLatin(quizDeck[quizIdx].latin, e.currentTarget); };
+      shuffleQuizDeck();
+    };
+    return;
+  }
+  renderQuiz();
+}
+
+document.getElementById('quiz-check').addEventListener('click', checkAnswer);
+document.getElementById('quiz-skip').addEventListener('click', () => { advanceQuiz(); });
+quizInputEl.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter'){ checkAnswer(); }
+});
+
+/* ---------- SCOREBOARD ---------- */
+const SCORE_KEY = 'latin-scores-unit4b';
+const NAME_KEY = 'latin-player-name';
+
+function getPlayerName(){
+  let name = localStorage.getItem(NAME_KEY);
+  if(!name){
+    name = (prompt('What\'s your name? (shown on the scoreboard)') || 'Player').trim().slice(0, 24) || 'Player';
+    localStorage.setItem(NAME_KEY, name);
+  }
+  return name;
+}
+
+function setPlayerName(){
+  const current = localStorage.getItem(NAME_KEY) || '';
+  const name = (prompt('Enter your name for the scoreboard:', current) || current || 'Player').trim().slice(0, 24) || 'Player';
+  localStorage.setItem(NAME_KEY, name);
+  document.getElementById('player-name-display').textContent = name;
+}
+
+function loadScores(){
+  try{
+    return JSON.parse(localStorage.getItem(SCORE_KEY) || '[]');
+  } catch(e){
+    return [];
+  }
+}
+
+function saveScore(name, correct, total, percent){
+  const scores = loadScores();
+  const now = new Date();
+  scores.push({
+    name, correct, total, percent,
+    ts: now.getTime(),
+    date: now.toLocaleDateString(),
+    time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  });
+  while(scores.length > 50) scores.shift();
+  localStorage.setItem(SCORE_KEY, JSON.stringify(scores));
+}
+
+function renderScoreboard(){
+  const content = document.getElementById('scores-content');
+  const scores = loadScores();
+  if(scores.length === 0){
+    content.innerHTML = '<div class="score-empty">No quiz attempts logged yet on this device.<br>Finish a quiz to appear here.</div>';
+    return;
+  }
+  const sorted = [...scores].sort((a,b) => b.percent - a.percent || (b.ts||0) - (a.ts||0));
+  const currentName = localStorage.getItem(NAME_KEY) || '';
+  let rows = sorted.slice(0, 20).map(s => {
+    const highlight = s.name === currentName ? ' you' : '';
+    return '<tr class="' + highlight.trim() + '">' +
+      '<td>' + escapeHtml(s.name) + '</td>' +
+      '<td>' + s.correct + ' / ' + s.total + '</td>' +
+      '<td class="score-percent">' + s.percent + '%</td>' +
+      '<td>' + s.date + '</td>' +
+      '<td>' + (s.time || '&mdash;') + '</td>' +
+    '</tr>';
+  }).join('');
+  content.innerHTML =
+    '<table class="score-table"><thead><tr>' +
+    '<th>Name</th><th>Score</th><th>%</th><th>Date</th><th>Time</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+document.getElementById('change-name-btn').addEventListener('click', setPlayerName);
+
+/* ---------- MODE SWITCH ---------- */
+const btnFlash = document.getElementById('btn-flash');
+const btnQuiz = document.getElementById('btn-quiz');
+const btnScores = document.getElementById('btn-scores');
+const flashView = document.getElementById('flash-view');
+const quizView = document.getElementById('quiz-view');
+const scoresView = document.getElementById('scores-view');
+
+function setActiveTab(activeBtn){
+  [btnFlash, btnQuiz, btnScores].forEach(b => b.classList.remove('active'));
+  activeBtn.classList.add('active');
+  [flashView, quizView, scoresView].forEach(v => v.style.display = 'none');
+}
+
+btnFlash.addEventListener('click', () => {
+  setActiveTab(btnFlash);
+  flashView.style.display = '';
+});
+btnQuiz.addEventListener('click', () => {
+  setActiveTab(btnQuiz);
+  quizView.style.display = '';
+  document.getElementById('player-name-display').textContent = getPlayerName();
+  if(quizDeck.length === 0) shuffleQuizDeck();
+});
+btnScores.addEventListener('click', () => {
+  setActiveTab(btnScores);
+  scoresView.style.display = '';
+  renderScoreboard();
+});
+</script>
+
+</body>
+</html>
