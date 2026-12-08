@@ -1,0 +1,6785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science: Moon, Eclipses & Planets | Basis Grade 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone: #2a1a08;
+    --stone-light: #45290c;
+    --gold: #f59e0b;
+    --gold-bright: #ffb340;
+    --plaster: #ece4d3;
+    --plaster-dim: #c9beaa;
+    --wine: #d9480f;
+    --wine-bright: #ff8a4c;
+    --green: #4f6b4a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(245,158,11,0.08), transparent 60%),
+      var(--stone);
+    color:var(--plaster);
+    font-family:'Source Serif 4', serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:32px 20px 60px;
+  }
+  header{
+    text-align:center;
+    max-width:640px;
+    margin-bottom:28px;
+  }
+  .kicker{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.12em;
+    color:var(--gold-bright);
+    margin:0 0 6px;
+  }
+  h1{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    font-size:clamp(24px,4vw,34px);
+    margin:0 0 8px;
+    color:var(--plaster);
+  }
+  .sub{
+    color:var(--plaster-dim);
+    font-size:15px;
+    margin:0;
+  }
+  .modebar{
+    display:flex;
+    gap:8px;
+    margin-bottom:26px;
+    background:var(--stone-light);
+    padding:5px;
+    border-radius:999px;
+    border:1px solid rgba(245,158,11,0.25);
+  }
+  .modebar button{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.03em;
+    padding:9px 20px;
+    border-radius:999px;
+    border:none;
+    background:transparent;
+    color:var(--plaster-dim);
+    cursor:pointer;
+    transition:background .2s, color .2s;
+  }
+  .modebar button.active{
+    background:var(--gold);
+    color:var(--stone);
+  }
+  .stage{
+    width:100%;
+    max-width:560px;
+  }
+  .progress{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:14px;
+    font-size:13px;
+    color:var(--plaster-dim);
+    font-family:'Cinzel',serif;
+    letter-spacing:0.05em;
+  }
+  .progress-track{
+    flex:1;
+    height:3px;
+    background:rgba(236,228,211,0.15);
+    margin:0 14px;
+    position:relative;
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    position:absolute;
+    left:0;top:0;bottom:0;
+    background:var(--gold);
+    transition:width .3s ease;
+  }
+
+  /* FLASHCARD MODE */
+  .card-wrap{
+    perspective:1400px;
+    height:280px;
+    margin-bottom:22px;
+    cursor:pointer;
+  }
+  .card{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition:transform .5s cubic-bezier(.4,.2,.2,1);
+  }
+  .card.flipped{ transform:rotateY(180deg); }
+  .card.no-transition{ transition:none !important; }
+  .face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    border-radius:6px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:32px;
+    border:1px solid rgba(245,158,11,0.3);
+  }
+  .face.front{
+    background:linear-gradient(160deg, var(--stone-light), var(--stone));
+    box-shadow: inset 0 0 0 1px rgba(236,228,211,0.04), 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .face.back{
+    background:linear-gradient(160deg, var(--wine-bright), var(--wine));
+    transform:rotateY(180deg);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .card-num{
+    font-family:'Cinzel',serif;
+    font-size:12px;
+    letter-spacing:0.1em;
+    color:var(--gold-bright);
+    position:absolute;
+    top:16px;
+    left:20px;
+  }
+  .latin{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    font-size:clamp(22px,5vw,30px);
+    color:var(--plaster);
+    line-height:1.3;
+  }
+  .hint{
+    margin-top:14px;
+    font-size:12px;
+    color:var(--plaster-dim);
+    letter-spacing:0.05em;
+  }
+  .pron{
+    font-family:'Source Serif 4',serif;
+    font-style:italic;
+    font-size:14px;
+    color:var(--gold-bright);
+    margin-top:8px;
+  }
+  .speak-btn{
+    background:none;
+    border:1px solid rgba(245,158,11,0.4);
+    color:var(--gold-bright);
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:15px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:12px;
+    transition:background .2s;
+  }
+  .speak-btn:hover{ background:rgba(245,158,11,0.15); }
+  .speak-btn:active{ transform:scale(0.94); }
+  .definition{
+    font-size:clamp(20px,4.5vw,26px);
+    color:var(--plaster);
+    font-style:italic;
+  }
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+  }
+  .controls button{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.05em;
+    background:var(--stone-light);
+    color:var(--plaster);
+    border:1px solid rgba(245,158,11,0.3);
+    padding:11px 20px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:background .2s, border-color .2s;
+  }
+  .controls button:hover{ border-color:var(--gold-bright); }
+  .controls button.primary{
+    background:var(--gold);
+    color:var(--stone);
+    border-color:var(--gold);
+    font-weight:700;
+  }
+  .controls button:disabled{
+    opacity:0.35;
+    cursor:default;
+  }
+  .shuffle-row{
+    display:flex;
+    justify-content:center;
+    margin-top:16px;
+  }
+  .shuffle-row button{
+    background:none;
+    border:none;
+    color:var(--plaster-dim);
+    font-size:13px;
+    font-family:'Source Serif 4',serif;
+    text-decoration:underline;
+    text-decoration-color:rgba(245,158,11,0.5);
+    cursor:pointer;
+  }
+
+  /* QUIZ MODE */
+  .quiz-box{
+    background:var(--stone-light);
+    border:1px solid rgba(245,158,11,0.25);
+    border-radius:6px;
+    padding:36px 30px;
+    margin-bottom:20px;
+    min-height:280px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .quiz-prompt{
+    font-size:13px;
+    color:var(--gold-bright);
+    font-family:'Cinzel',serif;
+    letter-spacing:0.08em;
+    margin-bottom:8px;
+  }
+  .quiz-latin{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    font-size:clamp(24px,5vw,30px);
+    margin-bottom:22px;
+  }
+  .quiz-box input{
+    width:100%;
+    font-family:'Source Serif 4',serif;
+    font-size:18px;
+    padding:12px 14px;
+    border-radius:4px;
+    border:1px solid rgba(236,228,211,0.25);
+    background:rgba(0,0,0,0.2);
+    color:var(--plaster);
+    margin-bottom:14px;
+  }
+  .quiz-box input:focus{
+    outline:none;
+    border-color:var(--gold-bright);
+  }
+  .feedback{
+    font-size:15px;
+    min-height:24px;
+    margin-bottom:6px;
+  }
+  .feedback.correct{ color:#8fbf7a; }
+  .feedback.wrong{ color:#d98a8a; }
+  .quiz-score{
+    text-align:center;
+    font-family:'Cinzel',serif;
+    letter-spacing:0.05em;
+    font-size:13px;
+    color:var(--plaster-dim);
+    margin-top:8px;
+  }
+  footer{
+    margin-top:36px;
+    font-size:12px;
+    color:rgba(236,228,211,0.35);
+    text-align:center;
+  }
+  .player-badge{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-size:13px;
+    color:var(--plaster-dim);
+    margin-bottom:16px;
+  }
+  .player-badge button{
+    background:none;
+    border:none;
+    color:var(--gold-bright);
+    text-decoration:underline;
+    cursor:pointer;
+    font-size:13px;
+    font-family:'Source Serif 4',serif;
+    padding:0;
+  }
+  .score-table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--stone-light);
+    border:1px solid rgba(245,158,11,0.25);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .score-table th, .score-table td{
+    padding:12px 14px;
+    text-align:left;
+    font-size:14px;
+  }
+  .score-table th{
+    font-family:'Cinzel',serif;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--gold-bright);
+    border-bottom:1px solid rgba(245,158,11,0.25);
+  }
+  .score-table tbody tr:not(:last-child) td{
+    border-bottom:1px solid rgba(236,228,211,0.08);
+  }
+  .score-table tbody tr.you{
+    background:rgba(245,158,11,0.12);
+  }
+  .score-percent{
+    font-weight:600;
+  }
+  .score-empty{
+    text-align:center;
+    color:var(--plaster-dim);
+    font-size:14px;
+    padding:40px 20px;
+    background:var(--stone-light);
+    border:1px dashed rgba(245,158,11,0.3);
+    border-radius:6px;
+  }
+  .score-actions{
+    display:flex;
+    justify-content:center;
+    margin-top:16px;
+  }
+  .score-actions button{
+    background:none;
+    border:none;
+    color:var(--plaster-dim);
+    font-size:13px;
+    font-family:'Source Serif 4',serif;
+    text-decoration:underline;
+    text-decoration-color:rgba(245,158,11,0.4);
+    cursor:pointer;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card{ transition:none; }
+  }
+
+  /* KID-THEME */
+  body{background:
+    radial-gradient(ellipse at 15% -10%, #f59e0b55, transparent 55%),
+    radial-gradient(ellipse at 100% 10%, #d9480f44, transparent 50%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 22px),
+    #2a1a08 !important;}
+  h1{background:linear-gradient(90deg,#ffb340,#ffffff 55%,#ff8a4c);-webkit-background-clip:text;background-clip:text;color:transparent !important;text-shadow:none;}
+  .kicker::before{content:"🔬 ";}
+  .kicker::after{content:" 🔬";}
+  button:hover{filter:brightness(1.12);}
+  @keyframes kt-pop{0%{transform:scale(.97)}100%{transform:scale(1)}}
+/* KID-BG */body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%20preserveAspectRatio%3D%22xMidYMax%20slice%22%3E%3Ccircle%20cx%3D%221275%22%20cy%3D%22261%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221515%22%20cy%3D%22667%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221589%22%20cy%3D%22255%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%22380%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22779%22%20cy%3D%22556%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22510%22%20cy%3D%2213%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22572%22%20cy%3D%22186%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221560%22%20cy%3D%22816%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221265%22%20cy%3D%22632%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%221%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221584%22%20cy%3D%22220%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22592%22%20cy%3D%22321%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221388%22%20cy%3D%22640%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221414%22%20cy%3D%22201%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%22369%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22298%22%20cy%3D%22270%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22617%22%20cy%3D%22837%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221388%22%20cy%3D%22724%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22634%22%20cy%3D%22363%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221426%22%20cy%3D%22323%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22967%22%20cy%3D%22721%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22524%22%20cy%3D%2223%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%22562%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22770%22%20cy%3D%22592%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%22724%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22402%22%20cy%3D%22121%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22705%22%20cy%3D%22524%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22513%22%20cy%3D%22794%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221207%22%20cy%3D%22766%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%22443%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22697%22%20cy%3D%22525%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22696%22%20cy%3D%22282%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221404%22%20cy%3D%22324%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22641%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221411%22%20cy%3D%22316%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221474%22%20cy%3D%2249%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221092%22%20cy%3D%22415%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221516%22%20cy%3D%22608%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22933%22%20cy%3D%22666%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22114%22%20cy%3D%22653%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22684%22%20cy%3D%22858%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221498%22%20cy%3D%22577%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22847%22%20cy%3D%22109%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22763%22%20cy%3D%22152%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22603%22%20cy%3D%22144%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22346%22%20cy%3D%22534%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221410%22%20cy%3D%22747%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22561%22%20cy%3D%22298%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22115%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22367%22%20cy%3D%22642%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22368%22%20cy%3D%2291%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221055%22%20cy%3D%22800%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221586%22%20cy%3D%22364%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22744%22%20cy%3D%22572%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22542%22%20cy%3D%22788%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22182%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221120%22%20cy%3D%22792%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221375%22%20cy%3D%22280%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221024%22%20cy%3D%22662%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22560%22%20cy%3D%22659%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22836%22%20cy%3D%22358%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22921%22%20cy%3D%22373%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22290%22%20cy%3D%22542%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22741%22%20cy%3D%22874%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221416%22%20cy%3D%2280%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221263%22%20cy%3D%22799%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221277%22%20cy%3D%22566%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%22200%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22903%22%20cy%3D%22639%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221554%22%20cy%3D%22702%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221471%22%20cy%3D%2242%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22339%22%20cy%3D%2255%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22649%22%20cy%3D%22185%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221122%22%20cy%3D%2236%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22719%22%20cy%3D%22389%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22418%22%20cy%3D%22243%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22717%22%20cy%3D%22415%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22235%22%20cy%3D%22705%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221126%22%20cy%3D%22628%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22604%22%20cy%3D%22558%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22360%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22838%22%20cy%3D%22832%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22291%22%20cy%3D%22160%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22976%22%20cy%3D%22203%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22186%22%20cy%3D%22359%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22221%22%20cy%3D%22333%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221289%22%20cy%3D%22897%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22884%22%20cy%3D%22231%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22982%22%20cy%3D%22725%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22325%22%20cy%3D%22610%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22616%22%20cy%3D%22508%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%22326%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22586%22%20cy%3D%22146%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22249%22%20cy%3D%22675%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%2240%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%22491%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22971%22%20cy%3D%22800%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221003%22%20cy%3D%22274%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22585%22%20cy%3D%22300%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22972%22%20cy%3D%22530%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221557%22%20cy%3D%22129%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221092%22%20cy%3D%22725%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22607%22%20cy%3D%22748%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22716%22%20cy%3D%22369%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%22258%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22703%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22879%22%20cy%3D%22797%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221178%22%20cy%3D%22705%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22974%22%20cy%3D%22401%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22952%22%20cy%3D%22849%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%22711%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22586%22%20cy%3D%22663%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22292%22%20cy%3D%22169%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22509%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%22314%22%20cy%3D%22435%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221500%22%20cy%3D%22235%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22679%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221479%22%20cy%3D%22439%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%221436%22%20cy%3D%22498%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%22224%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22230%22%20r%3D%22150%22%20fill%3D%22%23ffb340%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%221290%22%20cy%3D%22200%22%20r%3D%2228%22%20fill%3D%22%23000%22%20opacity%3D%22.15%22%2F%3E%3Ccircle%20cx%3D%221380%22%20cy%3D%22270%22%20r%3D%2220%22%20fill%3D%22%23000%22%20opacity%3D%22.15%22%2F%3E%3Ccircle%20cx%3D%221330%22%20cy%3D%22150%22%20r%3D%2214%22%20fill%3D%22%23000%22%20opacity%3D%22.15%22%2F%3E%3Ccircle%20cx%3D%221260%22%20cy%3D%22280%22%20r%3D%2216%22%20fill%3D%22%23000%22%20opacity%3D%22.15%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22760%22%20r%3D%2252%22%20fill%3D%22%23222%22%20opacity%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22734%22%20r%3D%2252%22%20fill%3D%22%23222%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M320%20682%20A52%2052%200%200%201%20320%20786%20A29%2052%200%200%200%20320%20682z%22%20fill%3D%22%23ffb340%22%2F%3E%3Ccircle%20cx%3D%22510%22%20cy%3D%22714%22%20r%3D%2252%22%20fill%3D%22%23222%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M510%20662%20A52%2052%200%200%201%20510%20766%20A0%2052%200%200%201%20510%20662z%22%20fill%3D%22%23ffb340%22%2F%3E%3Ccircle%20cx%3D%22700%22%20cy%3D%22702%22%20r%3D%2252%22%20fill%3D%22%23222%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M700%20650%20A52%2052%200%200%201%20700%20754%20A29%2052%200%200%201%20700%20650z%22%20fill%3D%22%23ffb340%22%2F%3E%3Ccircle%20cx%3D%22890%22%20cy%3D%22702%22%20r%3D%2252%22%20fill%3D%22%23222%22%20opacity%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22890%22%20cy%3D%22702%22%20r%3D%2252%22%20fill%3D%22%23ffb340%22%2F%3E%3Ccircle%20cx%3D%221080%22%20cy%3D%22714%22%20r%3D%2252%22%20fill%3D%22%23222%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M1080%20662%20A52%2052%200%200%200%201080%20766%20A29%2052%200%200%200%201080%20662z%22%20fill%3D%22%23ffb340%22%2F%3E%3Ccircle%20cx%3D%221270%22%20cy%3D%22734%22%20r%3D%2252%22%20fill%3D%22%23222%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M1270%20682%20A52%2052%200%200%200%201270%20786%20A0%2052%200%200%200%201270%20682z%22%20fill%3D%22%23ffb340%22%2F%3E%3Ccircle%20cx%3D%221460%22%20cy%3D%22760%22%20r%3D%2252%22%20fill%3D%22%23222%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M1460%20708%20A52%2052%200%200%200%201460%20812%20A29%2052%200%200%201%201460%20708z%22%20fill%3D%22%23ffb340%22%2F%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22190%22%20r%3D%2270%22%20fill%3D%22%232dd4bf%22%20opacity%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M225%20175%20q25%20-30%2055%20-8%20q12%2028%20-18%2038%20q-30%204%20-37%20-30z%22%20fill%3D%22%2334d399%22%2F%3E%3Cpath%20d%3D%22M520%20120%20L860%2040%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M520%20126%20L800%2070%22%20stroke%3D%22%23ffb340%22%20stroke-width%3D%222%22%20opacity%3D%22.5%22%2F%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22122%22%20r%3D%2210%22%20fill%3D%22%23fff%22%2F%3E%3Cg%20transform%3D%22translate%28760%20360%29%22%3E%3Ccircle%20r%3D%2242%22%20fill%3D%22%23f59e0b%22%20opacity%3D%22.85%22%2F%3E%3Cellipse%20rx%3D%2285%22%20ry%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20opacity%3D%22.6%22%20transform%3D%22rotate%28-18%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center bottom/cover no-repeat;opacity:.4}
+</style>
+</head>
+<body>
+
+<a href="index.html" style="align-self:flex-start;margin-left:2px;color:var(--gold-bright);font-family:'Cinzel',serif;font-size:12px;letter-spacing:0.08em;text-decoration:none;margin-bottom:18px;">&larr; ALL LESSONS</a>
+<header>
+  <p class="kicker">Science &middot; Moon, Eclipses &amp; Planets</p>
+  <h1>Moon, Eclipses &amp; Planets</h1>
+  <p class="sub" id="header-sub">Study cards and a multiple-choice quiz</p>
+</header>
+
+<div class="modebar">
+  <button id="btn-flash" class="active">Study cards</button>
+  <button id="btn-quiz">Quiz me</button>
+  <button id="btn-scores">Scoreboard</button>
+</div>
+
+<div class="stage">
+
+  <!-- STUDY CARDS -->
+  <div id="flash-view">
+    <div class="progress">
+      <span id="flash-count">1 / 14</span>
+      <div class="progress-track"><div class="progress-fill" id="flash-fill"></div></div>
+      <span>&nbsp;</span>
+    </div>
+
+    <div class="card-wrap tall" id="card-wrap">
+      <div class="card" id="card">
+        <div class="face front">
+          <span class="card-num" id="face-part">Part 1</span>
+          <div class="latin" id="front-text">Characterization</div>
+          <div class="hint">tap card to reveal the definition</div>
+        </div>
+        <div class="face back">
+          <span class="card-num" id="back-part">Part 1</span>
+          <div class="definition long" id="back-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="prev-btn">&larr; Prev</button>
+      <button id="flip-btn" class="primary">Flip</button>
+      <button id="next-btn">Next &rarr;</button>
+    </div>
+    <div class="shuffle-row">
+      <button id="shuffle-btn">Shuffle cards</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz-view" style="display:none;">
+    <div class="player-badge">
+      Playing as <strong id="player-name-display">Player</strong>
+      <button id="change-name-btn">change</button>
+    </div>
+
+    <div id="quiz-setup" class="quiz-box">
+      <p class="quiz-prompt">Choose a quiz</p>
+      <div class="quiz-latin" style="font-size:20px;margin-bottom:20px;">What do you want to practice?</div>
+      <div id="mode-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+
+    <div id="quiz-play" style="display:none;">
+      <div class="progress">
+        <span id="quiz-count">1 / 25</span>
+        <div class="progress-track"><div class="progress-fill" id="quiz-fill"></div></div>
+        <span>&nbsp;</span>
+      </div>
+      <div class="quiz-box">
+        <p class="quiz-prompt" id="quiz-part">Part 1 &middot; Characterization</p>
+        <div class="question-text" id="quiz-q"></div>
+        <div id="options" class="options"></div>
+        <div class="feedback" id="quiz-feedback"></div>
+        <div class="controls">
+          <button id="quiz-next" class="primary" style="display:none;">Next</button>
+        </div>
+      </div>
+      <div class="quiz-score" id="quiz-score">Score: 0 correct / 0 answered</div>
+    </div>
+
+    <div id="quiz-done" class="quiz-box" style="display:none;text-align:center;">
+      <p class="quiz-prompt" id="done-percent"></p>
+      <div class="quiz-latin" id="done-title"></div>
+      <p id="done-msg" style="color:var(--plaster-dim);font-size:15px;line-height:1.5;margin:0 0 20px;"></p>
+      <div id="done-missed" style="text-align:left;font-size:14px;color:var(--plaster-dim);margin-bottom:20px;"></div>
+      <div class="controls">
+        <button id="done-restart" class="primary">Try again</button>
+        <button id="done-menu">Change quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCOREBOARD -->
+  <div id="scores-view" style="display:none;">
+    <div id="scores-content"></div>
+  </div>
+
+</div>
+
+<footer>Based on the class notes: Moon phases &amp; eclipses, asteroids / comets / meteoroids, and The Planets in Our Solar System. Scoreboard is saved in this browser only.</footer>
+
+<style>
+  .card-wrap.tall{ height:340px; }
+  .definition.long{
+    font-size:clamp(15px,3.6vw,18px);
+    line-height:1.55;
+    font-style:normal;
+    white-space:pre-line;
+  }
+  .question-text{
+    font-family:'Source Serif 4',serif;
+    font-size:clamp(18px,4.2vw,21px);
+    line-height:1.45;
+    margin-bottom:20px;
+    color:var(--plaster);
+  }
+  .options{ display:flex; flex-direction:column; gap:10px; margin-bottom:14px; }
+  .opt{
+    font-family:'Source Serif 4',serif;
+    font-size:16px;
+    line-height:1.4;
+    text-align:left;
+    background:rgba(0,0,0,0.2);
+    color:var(--plaster);
+    border:1px solid rgba(245,158,11,0.3);
+    padding:12px 14px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:border-color .2s, background .2s;
+  }
+  .opt:hover:not(:disabled){ border-color:var(--gold-bright); background:rgba(245,158,11,0.12); }
+  .opt:disabled{ cursor:default; }
+  .opt.right{ border-color:#8fbf7a; background:rgba(143,191,122,0.16); }
+  .opt.wrong{ border-color:#d98a8a; background:rgba(217,138,138,0.16); }
+  .opt .key{
+    display:inline-block;
+    min-width:22px;
+    font-family:'Cinzel',serif;
+    font-size:12px;
+    color:var(--gold-bright);
+  }
+  .mode-pick{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-align:left;
+    background:rgba(0,0,0,0.2);
+    color:var(--plaster);
+    border:1px solid rgba(245,158,11,0.3);
+    padding:14px 16px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:border-color .2s, background .2s;
+  }
+  .mode-pick:hover{ border-color:var(--gold-bright); background:rgba(245,158,11,0.12); }
+  .mode-pick.primary-pick{ border-color:var(--gold); }
+</style>
+
+<script>
+/* ---------- CONTENT (from the Moon & Planets notes) ---------- */
+const PART_LABEL = {"moon": "Part 1 · The Moon: Basics", "phases": "Part 2 · The Eight Phases", "wax": "Part 3 · Waxing, Waning & Positions", "cycle": "Part 4 · Cycle Length, Shape & the Daytime Moon", "eclipse": "Part 5 · Eclipses", "small": "Part 6 · Asteroids, Comets & Meteoroids", "planets": "Part 7 · The Eight Planets", "compare": "Part 8 · Comparing Planets: Mass, Gravity & Density", "facts": "Part 9 · Planet Facts, Atmospheres & Greenhouse Effect", "misc": "Part 10 · Moons, Rings & Dwarf Planets"};
+
+const cards = [
+ {
+  "part": "moon",
+  "term": "Natural satellite",
+  "def": "An object that moves around a planet naturally. The Moon is Earth’s only natural satellite."
+ },
+ {
+  "part": "moon",
+  "term": "Orbit",
+  "def": "The path an object follows as it moves around another object. The Moon revolves around Earth in a nearly circular orbit."
+ },
+ {
+  "part": "moon",
+  "term": "Does the Moon make its own light?",
+  "def": "No. The Moon reflects light from the Sun. The Sun is the main source of light for the Moon."
+ },
+ {
+  "part": "moon",
+  "term": "Why does the Moon look bright?",
+  "def": "Sunlight shines on its surface and reflects toward Earth."
+ },
+ {
+  "part": "moon",
+  "term": "Reflection",
+  "def": "When light bounces off a surface."
+ },
+ {
+  "part": "moon",
+  "term": "Illuminated",
+  "def": "Lit up by a source of light."
+ },
+ {
+  "part": "moon",
+  "term": "Revolution",
+  "def": "The movement of one object around another object (the Moon around Earth; Earth around the Sun)."
+ },
+ {
+  "part": "moon",
+  "term": "Rotation",
+  "def": "The spinning of an object on its axis."
+ },
+ {
+  "part": "moon",
+  "term": "Which 3 objects cause the Moon’s changing look?",
+  "def": "The Sun, the Earth and the Moon. Their changing positions make the Moon’s appearance change."
+ },
+ {
+  "part": "moon",
+  "term": "Does the Moon change its real shape?",
+  "def": "No. It is always (approximately) a round ball. It only APPEARS to change because we see different portions of its sunlit side."
+ },
+ {
+  "part": "moon",
+  "term": "What does the Sun do to the Moon?",
+  "def": "The Sun always shines on one half of the Moon. The other half is in darkness."
+ },
+ {
+  "part": "moon",
+  "term": "Are phases caused by Earth’s shadow?",
+  "def": "NO. Phases are caused by the changing positions of the Sun, Earth and Moon. (Earth’s shadow causes a lunar eclipse.)"
+ },
+ {
+  "part": "moon",
+  "term": "Phase",
+  "def": "The appearance of the Moon as seen from Earth."
+ },
+ {
+  "part": "moon",
+  "term": "Lunar cycle",
+  "def": "The repeating pattern of the Moon’s phases. There are eight main phases."
+ },
+ {
+  "part": "phases",
+  "term": "1. New Moon",
+  "def": "Moon is (approximately) between the Sun and Earth. The lit side faces the Sun, the side facing Earth is dark, so the Moon is hard to see. Begins a new lunar cycle."
+ },
+ {
+  "part": "phases",
+  "term": "2. Waxing Crescent",
+  "def": "A small curved part becomes visible after New Moon. Looks like a thin crescent or curved fingernail. The lit part grows each night."
+ },
+ {
+  "part": "phases",
+  "term": "3. First Quarter",
+  "def": "About ONE WEEK after New Moon. Half of the Moon’s visible surface is lit. About one-quarter of the cycle is done."
+ },
+ {
+  "part": "phases",
+  "term": "4. Waxing Gibbous",
+  "def": "MORE than half lit, still growing. Looks almost full."
+ },
+ {
+  "part": "phases",
+  "term": "5. Full Moon",
+  "def": "Earth is (approximately) between the Sun and Moon. A complete bright circle. About TWO WEEKS after New Moon."
+ },
+ {
+  "part": "phases",
+  "term": "6. Waning Gibbous",
+  "def": "After Full Moon the lit part starts to shrink. More than half is still visible; it gets smaller each night."
+ },
+ {
+  "part": "phases",
+  "term": "7. Third Quarter (Last Quarter)",
+  "def": "About THREE WEEKS after New Moon. Half is lit again and the lit part is decreasing. About three-quarters of the cycle is done."
+ },
+ {
+  "part": "phases",
+  "term": "8. Waning Crescent",
+  "def": "Only a small curved part is lit and it keeps shrinking. After this, the Moon returns to New Moon and a new cycle begins."
+ },
+ {
+  "part": "phases",
+  "term": "Crescent",
+  "def": "A thin, curved shape."
+ },
+ {
+  "part": "phases",
+  "term": "Gibbous",
+  "def": "A shape that is more than half illuminated but less than full."
+ },
+ {
+  "part": "phases",
+  "term": "Order of the 8 phases",
+  "def": "New Moon → Waxing Crescent → First Quarter → Waxing Gibbous → Full Moon → Waning Gibbous → Third (Last) Quarter → Waning Crescent → (back to New Moon)"
+ },
+ {
+  "part": "wax",
+  "term": "Waxing",
+  "def": "When the illuminated part appears to INCREASE (growing). Waxing = Growing."
+ },
+ {
+  "part": "wax",
+  "term": "Waning",
+  "def": "When the illuminated part appears to DECREASE (shrinking). Waning = Shrinking."
+ },
+ {
+  "part": "wax",
+  "term": "Waxing phases",
+  "def": "Waxing Crescent and Waxing Gibbous (the Moon grows brighter and larger)."
+ },
+ {
+  "part": "wax",
+  "term": "Waning phases",
+  "def": "Waning Gibbous and Waning Crescent (the Moon appears to become smaller)."
+ },
+ {
+  "part": "wax",
+  "term": "Moon between Sun and Earth →",
+  "def": "New Moon"
+ },
+ {
+  "part": "wax",
+  "term": "Moving away from New Moon →",
+  "def": "Waxing Crescent"
+ },
+ {
+  "part": "wax",
+  "term": "Moon at a right angle to the Sun–Earth line (first one) →",
+  "def": "First Quarter"
+ },
+ {
+  "part": "wax",
+  "term": "Moving toward Full Moon →",
+  "def": "Waxing Gibbous"
+ },
+ {
+  "part": "wax",
+  "term": "Moon on the opposite side of Earth from the Sun →",
+  "def": "Full Moon (Earth is between Sun and Moon)"
+ },
+ {
+  "part": "wax",
+  "term": "Moving away from Full Moon →",
+  "def": "Waning Gibbous"
+ },
+ {
+  "part": "wax",
+  "term": "Next right-angle position →",
+  "def": "Third Quarter"
+ },
+ {
+  "part": "wax",
+  "term": "Moving toward New Moon →",
+  "def": "Waning Crescent"
+ },
+ {
+  "part": "wax",
+  "term": "Quarter phases: where is the Moon?",
+  "def": "At approximately a right angle to the Sun–Earth line."
+ },
+ {
+  "part": "wax",
+  "term": "Flashlight and ball example",
+  "def": "Shine a flashlight on a ball in a dark room and walk around it: you see different amounts of its lit surface. The Moon’s phases work in a similar way."
+ },
+ {
+  "part": "cycle",
+  "term": "27.3 days",
+  "def": "Time for the Moon to complete one orbit around Earth compared with distant stars."
+ },
+ {
+  "part": "cycle",
+  "term": "29.5 days",
+  "def": "Time for one full cycle of phases, from one New Moon to the next. Called a lunar month or synodic month."
+ },
+ {
+  "part": "cycle",
+  "term": "Why 29.5 and not 27.3?",
+  "def": "Earth is also moving around the Sun while the Moon orbits Earth, so the Moon must travel a little farther to get back to the same position relative to the Sun and Earth."
+ },
+ {
+  "part": "cycle",
+  "term": "Lunar month / synodic month",
+  "def": "The 29.5-day period of the Moon’s phase cycle."
+ },
+ {
+  "part": "cycle",
+  "term": "Why can we sometimes see the Moon in the daytime?",
+  "def": "The Moon is often above the horizon during the day, and it reflects sunlight, so it is bright enough to see against the blue sky. Whether we see it depends on its position in the sky and its phase."
+ },
+ {
+  "part": "cycle",
+  "term": "Phases vs lunar eclipse: cause",
+  "def": "Phases: the changing positions of the Sun, Earth and Moon. Lunar eclipse: Earth’s shadow falls on the Moon."
+ },
+ {
+  "part": "cycle",
+  "term": "Phases vs lunar eclipse: how often",
+  "def": "Phases: all through the month, a regular ~29.5-day cycle. Lunar eclipse: only occasionally, NOT every month."
+ },
+ {
+  "part": "eclipse",
+  "term": "Eclipse",
+  "def": "When one object blocks light from another."
+ },
+ {
+  "part": "eclipse",
+  "term": "Shadow",
+  "def": "A dark area formed when light is blocked."
+ },
+ {
+  "part": "eclipse",
+  "term": "Umbra",
+  "def": "The darkest part of a shadow."
+ },
+ {
+  "part": "eclipse",
+  "term": "Penumbra",
+  "def": "The lighter outer part of a shadow."
+ },
+ {
+  "part": "eclipse",
+  "term": "Alignment",
+  "def": "When objects line up in space."
+ },
+ {
+  "part": "eclipse",
+  "term": "Lunar eclipse",
+  "def": "Earth moves between the Sun and Moon, so Earth’s shadow falls on the Moon. Happens during a FULL Moon. Seen at night; safe to watch with naked eyes."
+ },
+ {
+  "part": "eclipse",
+  "term": "Solar eclipse",
+  "def": "The Moon comes between the Sun and Earth, so the Moon’s shadow falls on Earth. Happens during a NEW Moon. Seen in the daytime; needs special eye protection."
+ },
+ {
+  "part": "eclipse",
+  "term": "How a lunar eclipse happens",
+  "def": "The Sun, Earth and Moon line up; Earth blocks sunlight from reaching the Moon; Earth’s shadow falls on the Moon; it happens during a Full Moon."
+ },
+ {
+  "part": "eclipse",
+  "term": "Why does the Moon look red in a total lunar eclipse?",
+  "def": "Only reddish sunlight reaches it (it may look red or coppery)."
+ },
+ {
+  "part": "eclipse",
+  "term": "Total lunar eclipse",
+  "def": "The entire Moon passes into Earth’s dark shadow (umbra) and may look red."
+ },
+ {
+  "part": "eclipse",
+  "term": "Partial lunar eclipse",
+  "def": "Only part of the Moon enters Earth’s dark shadow."
+ },
+ {
+  "part": "eclipse",
+  "term": "Penumbral lunar eclipse",
+  "def": "The Moon passes through Earth’s lighter outer shadow (penumbra) and looks only slightly darker."
+ },
+ {
+  "part": "eclipse",
+  "term": "Hybrid lunar eclipse",
+  "def": "A rare type that is total in some places and partial in others (from the diagram)."
+ },
+ {
+  "part": "eclipse",
+  "term": "Solar vs Lunar: who is in the middle?",
+  "def": "Solar: the Moon is between Sun and Earth. Lunar: Earth is between Sun and Moon."
+ },
+ {
+  "part": "eclipse",
+  "term": "Solar vs Lunar: which Moon phase?",
+  "def": "Solar eclipse = New Moon. Lunar eclipse = Full Moon."
+ },
+ {
+  "part": "eclipse",
+  "term": "Solar vs Lunar: whose shadow?",
+  "def": "Solar: the Moon’s shadow falls on Earth. Lunar: Earth’s shadow falls on the Moon."
+ },
+ {
+  "part": "eclipse",
+  "term": "Solar vs Lunar: day or night, safety",
+  "def": "Solar: daytime, needs special eye protection. Lunar: night, safe to watch with naked eyes."
+ },
+ {
+  "part": "eclipse",
+  "term": "Who can see which eclipse?",
+  "def": "Solar eclipses are usually visible from a smaller area of Earth. Lunar eclipses can be seen from a much larger area of Earth."
+ },
+ {
+  "part": "eclipse",
+  "term": "Why no eclipse every month?",
+  "def": "Eclipses do not happen every month because the Moon’s orbit is tilted."
+ },
+ {
+  "part": "small",
+  "term": "Asteroids",
+  "def": "Rocky objects that travel around the Sun. Made mostly of rock and metal; come in different sizes; usually larger rocky objects."
+ },
+ {
+  "part": "small",
+  "term": "Where are most asteroids?",
+  "def": "In the asteroid belt between Mars and Jupiter (some orbit near Earth or elsewhere)."
+ },
+ {
+  "part": "small",
+  "term": "Where did asteroids come from?",
+  "def": "Leftovers from the formation of the solar system ~4.6 billion years ago. They never got built into planets."
+ },
+ {
+  "part": "small",
+  "term": "How the solar system formed",
+  "def": "About 4.6 billion years ago a big cloud of gas and dust collapsed. Most material fell to the center and formed the Sun; some dust became planets."
+ },
+ {
+  "part": "small",
+  "term": "Comets",
+  "def": "Made of ice, dust and rock; they travel around the Sun. Often called “dirty snowballs”. Can develop a glowing tail."
+ },
+ {
+  "part": "small",
+  "term": "What happens as a comet nears the Sun?",
+  "def": "Its ice heats up and releases gas and dust, creating a glowing cloud (coma) and a long tail. The tail points AWAY from the Sun."
+ },
+ {
+  "part": "small",
+  "term": "Kuiper Belt",
+  "def": "A wide disk beyond Neptune’s orbit. Home of short-period comets (less than 200 years to orbit the Sun)."
+ },
+ {
+  "part": "small",
+  "term": "Oort Cloud",
+  "def": "A huge sphere-shaped region at the outer edge of the solar system, starting about 50 times farther from the Sun than the Kuiper Belt. Home of long-period comets."
+ },
+ {
+  "part": "small",
+  "term": "Long-period comet record",
+  "def": "The comet with the longest known orbit takes more than 250,000 years for one trip around the Sun."
+ },
+ {
+  "part": "small",
+  "term": "What brings comets near Earth?",
+  "def": "The gravity of a planet or star pulls comets from the Kuiper Belt or Oort Cloud toward the Sun. Their paths are long, stretched ovals. We see them in the inner solar system."
+ },
+ {
+  "part": "small",
+  "term": "Parts of a comet",
+  "def": "Nucleus (solid center), coma (glowing cloud), ion tail (blue), dust tail (white/yellow). Solar wind and sunlight push the tails away from the Sun."
+ },
+ {
+  "part": "small",
+  "term": "Dust tail vs ion tail",
+  "def": "Dust tail: white/yellow, made of dust, broad and gently curved. Ion tail: bluish, made of electrically charged gas molecules (ions), always points directly away from the Sun."
+ },
+ {
+  "part": "small",
+  "term": "Comet tails and distance",
+  "def": "Both tails get longer the closer the comet gets to the Sun, and both always point away from the Sun."
+ },
+ {
+  "part": "small",
+  "term": "Meteoroid",
+  "def": "A small piece of rock or metal traveling through space. Can come from asteroids or comets."
+ },
+ {
+  "part": "small",
+  "term": "Meteor",
+  "def": "The streak of light made when a meteoroid enters Earth’s atmosphere and burns."
+ },
+ {
+  "part": "small",
+  "term": "Meteorite",
+  "def": "A piece of a meteoroid that survives and lands on Earth’s surface."
+ },
+ {
+  "part": "small",
+  "term": "Asteroid vs Comet vs Meteoroid",
+  "def": "Asteroid: rock and metal, usually larger. Comet: ice, dust and rock, can have a glowing tail. Meteoroid: small pieces of rock or metal, can become a meteor."
+ },
+ {
+  "part": "small",
+  "term": "Most objects entering the atmosphere…",
+  "def": "Most burn up, break apart or slow dramatically before reaching the ground."
+ },
+ {
+  "part": "planets",
+  "term": "What is a planet?",
+  "def": "A large, nearly round object in space that orbits the Sun, does not make its own light (reflects the Sun’s light), and has enough gravity to become nearly spherical."
+ },
+ {
+  "part": "planets",
+  "term": "How many planets?",
+  "def": "8 known planets in our solar system."
+ },
+ {
+  "part": "planets",
+  "term": "Order from the Sun",
+  "def": "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. Memory trick: My Very Excited Mother Just Served Us Noodles."
+ },
+ {
+  "part": "planets",
+  "term": "Inner planets (rocky)",
+  "def": "Mercury, Venus, Earth, Mars: closer to the Sun, solid surfaces made mainly of rock and metal."
+ },
+ {
+  "part": "planets",
+  "term": "Outer planets (giant)",
+  "def": "Jupiter, Saturn, Uranus, Neptune: farther from the Sun and much larger than the inner planets."
+ },
+ {
+  "part": "planets",
+  "term": "Mercury",
+  "def": "Smallest planet; closest to the Sun; rocky and cratered; almost no atmosphere; very weak gravity compared with Earth; extreme hot and cold temperatures."
+ },
+ {
+  "part": "planets",
+  "term": "Venus",
+  "def": "2nd from the Sun; HOTTEST planet; rocky; thick carbon dioxide atmosphere; very strong greenhouse effect; spins very slowly and in the opposite direction to most planets."
+ },
+ {
+  "part": "planets",
+  "term": "Earth",
+  "def": "Our home planet; only known planet with life; liquid water on its surface; nitrogen and oxygen atmosphere; one natural moon; suitable temperatures for life."
+ },
+ {
+  "part": "planets",
+  "term": "Mars",
+  "def": "The Red Planet; rocky with iron-rich dust; thin atmosphere; two small moons (Phobos and Deimos); very cold; scientists study it for signs of past life."
+ },
+ {
+  "part": "planets",
+  "term": "Jupiter",
+  "def": "Largest planet; a gas giant; mainly hydrogen and helium; Great Red Spot storm; many moons; very strong gravity; fastest rotation."
+ },
+ {
+  "part": "planets",
+  "term": "Saturn",
+  "def": "Famous for its beautiful rings; a gas giant; mainly hydrogen and helium; many moons; average density lower than water; strong gravity."
+ },
+ {
+  "part": "planets",
+  "term": "Uranus",
+  "def": "An ice giant; blue-green colour because of methane gas; extremely cold; rotates on its side; water, ammonia and methane inside; has rings and moons."
+ },
+ {
+  "part": "planets",
+  "term": "Neptune",
+  "def": "FARTHEST planet from the Sun; an ice giant; deep blue (because of methane); very strong winds; extremely cold; has rings and moons."
+ },
+ {
+  "part": "compare",
+  "term": "Mass",
+  "def": "The amount of matter an object contains."
+ },
+ {
+  "part": "compare",
+  "term": "Gravity",
+  "def": "The force that pulls objects toward a planet."
+ },
+ {
+  "part": "compare",
+  "term": "Weight",
+  "def": "The force of gravity acting on an object."
+ },
+ {
+  "part": "compare",
+  "term": "Size",
+  "def": "How big a planet is."
+ },
+ {
+  "part": "compare",
+  "term": "Mass vs weight on another planet",
+  "def": "Your MASS stays the same on another planet. Your WEIGHT changes because gravity is different. Stronger gravity = greater weight; weaker gravity = lower weight."
+ },
+ {
+  "part": "compare",
+  "term": "Weight example",
+  "def": "An object that weighs 60 N on Earth weighs about 22.8 N on Mars (60 × 0.38)."
+ },
+ {
+  "part": "compare",
+  "term": "Mass compared with Earth",
+  "def": "Mercury 0.055 · Venus 0.815 · Earth 1.00 · Mars 0.107 · Jupiter 318 · Saturn 95 · Uranus 14.5 · Neptune 17.1"
+ },
+ {
+  "part": "compare",
+  "term": "Gravity compared with Earth",
+  "def": "Mercury 0.38 · Venus 0.90 · Earth 1.00 · Mars 0.38 · Jupiter 2.53 · Saturn 1.06 · Uranus 0.89 · Neptune 1.14"
+ },
+ {
+  "part": "compare",
+  "term": "Diameter (km)",
+  "def": "Mercury 4,879 · Venus 12,104 · Earth 12,742 · Mars 6,779 · Jupiter 139,820 · Saturn 116,460 · Uranus 50,724 · Neptune 49,244"
+ },
+ {
+  "part": "compare",
+  "term": "Average distance from Sun (million km)",
+  "def": "Mercury 57.9 · Venus 108.2 · Earth 149.6 · Mars 227.9 · Jupiter 778.6 · Saturn 1,433.5 · Uranus 2,872.5 · Neptune 4,495.1"
+ },
+ {
+  "part": "compare",
+  "term": "Density",
+  "def": "How much matter is packed into a certain amount of space. Density = Mass ÷ Volume."
+ },
+ {
+  "part": "compare",
+  "term": "Density examples",
+  "def": "Earth: high density (lots of rock and metal). Saturn: very low average density (mostly hydrogen and helium), lower than water, so it would float in an imaginary ocean big enough."
+ },
+ {
+  "part": "compare",
+  "term": "Gravity depends on…",
+  "def": "1) the MASS of the planet and 2) the DISTANCE from the planet’s centre."
+ },
+ {
+  "part": "compare",
+  "term": "Saturn gravity challenge",
+  "def": "Saturn has more than 90× Earth’s mass but only slightly stronger gravity at its cloud tops, because Saturn is much larger so its cloud tops are much farther from its centre."
+ },
+ {
+  "part": "compare",
+  "term": "Rocky planets vs giant planets",
+  "def": "Rocky: Mercury–Mars; smaller; solid surface; rock and metal; closer to the Sun; few or no moons; no rings. Giant: Jupiter–Neptune; much larger; no solid surface; gases and/or ices; farther from the Sun; many moons; all four have rings."
+ },
+ {
+  "part": "compare",
+  "term": "Three planet groups",
+  "def": "Rocky: Mercury, Venus, Earth, Mars. Gas giants: Jupiter, Saturn. Ice giants: Uranus, Neptune. (Gas and ice giants have no solid surface like Earth.)"
+ },
+ {
+  "part": "compare",
+  "term": "Solid",
+  "def": "Has a fixed shape (rock, metal)."
+ },
+ {
+  "part": "compare",
+  "term": "Liquid",
+  "def": "Flows and takes the shape of its container (water)."
+ },
+ {
+  "part": "compare",
+  "term": "Gas",
+  "def": "Spreads out and fills the available space (oxygen, carbon dioxide)."
+ },
+ {
+  "part": "compare",
+  "term": "Materials / state on each planet",
+  "def": "Mercury & Venus: solid rock and metal · Earth: solid rock, liquid water, gases · Mars: solid rock, ice, gases · Jupiter & Saturn: mostly gases with deep liquid-like layers · Uranus & Neptune: gases and hot dense fluids (water, ammonia, methane)."
+ },
+ {
+  "part": "facts",
+  "term": "Smallest / Largest planet",
+  "def": "Smallest: Mercury. Largest: Jupiter."
+ },
+ {
+  "part": "facts",
+  "term": "Hottest / Coldest atmosphere",
+  "def": "Hottest: Venus. Coldest planetary atmosphere: Uranus."
+ },
+ {
+  "part": "facts",
+  "term": "Closest / Farthest from the Sun",
+  "def": "Closest: Mercury. Farthest: Neptune."
+ },
+ {
+  "part": "facts",
+  "term": "Famous rings / Red Planet / Known life",
+  "def": "Rings: Saturn. Red Planet: Mars. Known life: Earth."
+ },
+ {
+  "part": "facts",
+  "term": "Strongest gravity / Fastest rotation / Slowest rotation",
+  "def": "Strongest surface gravity: Jupiter. Fastest rotation: Jupiter. Slowest rotation: Venus."
+ },
+ {
+  "part": "facts",
+  "term": "Why is Venus hotter than Mercury?",
+  "def": "Venus has an extremely thick carbon dioxide atmosphere. CO₂ traps heat, giving a very strong greenhouse effect, even though Mercury is closer to the Sun."
+ },
+ {
+  "part": "facts",
+  "term": "Rotation (planets)",
+  "def": "A planet spinning around its own axis. Earth: about 24 hours."
+ },
+ {
+  "part": "facts",
+  "term": "Revolution (planets)",
+  "def": "A planet traveling around the Sun. Earth: about 365.25 days."
+ },
+ {
+  "part": "facts",
+  "term": "Jupiter’s day",
+  "def": "Jupiter has the shortest day of all eight planets: about 9.9 hours."
+ },
+ {
+  "part": "facts",
+  "term": "Venus’s day",
+  "def": "About 243 Earth days to rotate once, in the opposite direction to most planets."
+ },
+ {
+  "part": "facts",
+  "term": "Neptune’s year",
+  "def": "About 165 Earth years to orbit the Sun."
+ },
+ {
+  "part": "facts",
+  "term": "Atmosphere",
+  "def": "The layer of gases surrounding a planet."
+ },
+ {
+  "part": "facts",
+  "term": "Atmospheres of each planet",
+  "def": "Mercury: almost none · Venus: very thick CO₂ · Earth: nitrogen and oxygen · Mars: thin CO₂ · Jupiter & Saturn: hydrogen and helium · Uranus & Neptune: hydrogen, helium and methane."
+ },
+ {
+  "part": "facts",
+  "term": "Greenhouse effect",
+  "def": "Certain gases trap heat in a planet’s atmosphere. Venus is an extreme example."
+ },
+ {
+  "part": "facts",
+  "term": "Natural greenhouse effect",
+  "def": "Helps keep Earth warm enough for life."
+ },
+ {
+  "part": "facts",
+  "term": "Enhanced greenhouse effect",
+  "def": "Additional warming caused by increasing greenhouse gases."
+ },
+ {
+  "part": "facts",
+  "term": "Why are outer planets different?",
+  "def": "Near the young Sun it was very hot, so only materials with high melting/boiling points stayed solid (rocky inner planets). Farther out it was cooler, so water, ammonia and methane ices formed and the giant planets gathered huge amounts of gas."
+ },
+ {
+  "part": "misc",
+  "term": "Moon (general)",
+  "def": "A natural satellite that orbits a planet."
+ },
+ {
+  "part": "misc",
+  "term": "Jupiter’s four large moons",
+  "def": "Io, Europa, Ganymede and Callisto."
+ },
+ {
+  "part": "misc",
+  "term": "Ganymede",
+  "def": "The largest moon in the solar system (a moon of Jupiter)."
+ },
+ {
+  "part": "misc",
+  "term": "Water on moons?",
+  "def": "Scientists believe liquid water could exist beneath the icy surfaces of some moons."
+ },
+ {
+  "part": "misc",
+  "term": "Ring system",
+  "def": "A giant spinning circle of cosmic debris (millions of pieces of ice, rock and dust) orbiting a planet. Pieces can be as small as sand grains or as large as mountains."
+ },
+ {
+  "part": "misc",
+  "term": "Which planets have rings?",
+  "def": "All four giant planets: Jupiter, Saturn, Uranus and Neptune. Saturn’s are by far the brightest and most spectacular."
+ },
+ {
+  "part": "misc",
+  "term": "Rings around tiny rocks",
+  "def": "Scientists have spotted rings around tiny space rocks called minor planets, using an event where an object blocks a star."
+ },
+ {
+  "part": "misc",
+  "term": "Dwarf planet",
+  "def": "Similar to a planet (orbits the Sun, almost round) but neither a planet nor a natural satellite. Its path is shared with other objects like asteroids and comets."
+ },
+ {
+  "part": "misc",
+  "term": "When was “dwarf planet” adopted?",
+  "def": "2006, after other objects farther away than Neptune were discovered."
+ },
+ {
+  "part": "misc",
+  "term": "How many dwarf planets?",
+  "def": "Dozens in the solar system, but only five have been recognized through direct observation."
+ }
+];
+
+// a = correct answer, w = three wrong answers, why = shown after answering
+const questions = [
+ {
+  "part": "moon",
+  "q": "The Moon is Earth’s only…",
+  "a": "natural satellite",
+  "w": [
+   "planet",
+   "star",
+   "comet"
+  ],
+  "why": "The Moon is Earth’s only natural satellite."
+ },
+ {
+  "part": "moon",
+  "q": "What is a natural satellite?",
+  "a": "An object that moves around a planet naturally",
+  "w": [
+   "A machine launched into space",
+   "A bright star",
+   "A rock that falls to Earth"
+  ],
+  "why": "A natural satellite is an object that moves around a planet naturally."
+ },
+ {
+  "part": "moon",
+  "q": "The path the Moon follows around Earth is called its…",
+  "a": "orbit",
+  "w": [
+   "rotation",
+   "phase",
+   "shadow"
+  ],
+  "why": "An orbit is the path an object follows around another object."
+ },
+ {
+  "part": "moon",
+  "q": "Does the Moon produce its own light?",
+  "a": "No, it reflects light from the Sun",
+  "w": [
+   "Yes, it glows by itself",
+   "Yes, but only at night",
+   "No, it reflects light from Earth"
+  ],
+  "why": "The Moon does not produce its own light; it reflects the Sun’s light."
+ },
+ {
+  "part": "moon",
+  "q": "What is the main source of light for the Moon?",
+  "a": "The Sun",
+  "w": [
+   "Earth",
+   "The stars",
+   "Its own surface"
+  ],
+  "why": "The Sun is the main light source for the Moon."
+ },
+ {
+  "part": "moon",
+  "q": "Why does the Moon look bright?",
+  "a": "Sunlight shines on its surface and reflects toward Earth",
+  "w": [
+   "It makes its own light",
+   "Earth’s light shines on it",
+   "It is made of glowing gas"
+  ],
+  "why": "Sunlight reflects off the Moon toward Earth."
+ },
+ {
+  "part": "moon",
+  "q": "When can the Moon be seen?",
+  "a": "During the day and at night, depending on its position in the sky",
+  "w": [
+   "Only at night",
+   "Only during the day",
+   "Only during a full Moon"
+  ],
+  "why": "The Moon can be seen day or night depending on its position."
+ },
+ {
+  "part": "moon",
+  "q": "Which three objects’ positions change the Moon’s appearance?",
+  "a": "The Sun, the Earth and the Moon",
+  "w": [
+   "The Sun, Mars and the Moon",
+   "Earth, the Moon and Jupiter",
+   "The Sun, Venus and Earth"
+  ],
+  "why": "The movement and positions of the Sun, Earth and Moon cause the phases."
+ },
+ {
+  "part": "moon",
+  "q": "The Moon revolves around ____ while ____ revolves around the Sun.",
+  "a": "Earth; Earth",
+  "w": [
+   "the Sun; Earth",
+   "Earth; Mars",
+   "Mars; the Sun"
+  ],
+  "why": "The Moon revolves around Earth while Earth revolves around the Sun."
+ },
+ {
+  "part": "moon",
+  "q": "How much of the Moon does the Sun always shine on?",
+  "a": "One half",
+  "w": [
+   "The whole Moon",
+   "One quarter",
+   "Three quarters"
+  ],
+  "why": "The Sun always lights one half of the Moon; the other half is dark."
+ },
+ {
+  "part": "moon",
+  "q": "Does the Moon actually change its shape or size?",
+  "a": "No, it only appears to change",
+  "w": [
+   "Yes, it grows and shrinks",
+   "Yes, Earth’s shadow squeezes it",
+   "Yes, but only at New Moon"
+  ],
+  "why": "The Moon stays the same; we see different portions of its sunlit side."
+ },
+ {
+  "part": "moon",
+  "q": "What shape is the Moon (really)?",
+  "a": "Approximately spherical (a round ball)",
+  "w": [
+   "A flat disk",
+   "A crescent",
+   "A half circle"
+  ],
+  "why": "The Moon is always approximately spherical."
+ },
+ {
+  "part": "moon",
+  "q": "Why does the Moon APPEAR to change shape?",
+  "a": "We see different portions of its sunlit side",
+  "w": [
+   "Earth’s shadow covers parts of it",
+   "It really shrinks and grows",
+   "Clouds cover parts of it"
+  ],
+  "why": "The Moon looks different because we see different amounts of its lit half."
+ },
+ {
+  "part": "moon",
+  "q": "Are the phases of the Moon caused by Earth’s shadow?",
+  "a": "No, they are caused by the changing positions of the Sun, Earth and Moon",
+  "w": [
+   "Yes, Earth’s shadow covers the Moon",
+   "Yes, the Sun’s shadow covers the Moon",
+   "No, they are caused by clouds"
+  ],
+  "why": "Phases are NOT caused by Earth’s shadow."
+ },
+ {
+  "part": "moon",
+  "q": "What is a phase of the Moon?",
+  "a": "The appearance of the Moon as seen from Earth",
+  "w": [
+   "A shadow on the Moon",
+   "The Moon’s orbit",
+   "A kind of eclipse"
+  ],
+  "why": "Phase: the appearance of the Moon as seen from Earth."
+ },
+ {
+  "part": "moon",
+  "q": "What is the lunar cycle?",
+  "a": "The repeating pattern of the Moon’s phases",
+  "w": [
+   "The Moon’s spin on its axis",
+   "The path of the Moon around the Sun",
+   "The tilt of the Moon’s orbit"
+  ],
+  "why": "The lunar cycle is the repeating pattern of phases."
+ },
+ {
+  "part": "moon",
+  "q": "How many main phases are in the lunar cycle?",
+  "a": "Eight",
+  "w": [
+   "Four",
+   "Six",
+   "Twelve"
+  ],
+  "why": "The Moon has eight main phases."
+ },
+ {
+  "part": "moon",
+  "q": "Reflection means…",
+  "a": "When light bounces off a surface",
+  "w": [
+   "When light is blocked",
+   "When an object spins",
+   "When an object lines up"
+  ],
+  "why": "Reflection: light bounces off a surface."
+ },
+ {
+  "part": "moon",
+  "q": "If something is illuminated it is…",
+  "a": "Lit up by a source of light",
+  "w": [
+   "In a shadow",
+   "Spinning on its axis",
+   "Moving around a planet"
+  ],
+  "why": "Illuminated means lit up by a source of light."
+ },
+ {
+  "part": "moon",
+  "q": "Which word means “the spinning of an object on its axis”?",
+  "a": "Rotation",
+  "w": [
+   "Revolution",
+   "Orbit",
+   "Reflection"
+  ],
+  "why": "Rotation is spinning on an axis."
+ },
+ {
+  "part": "moon",
+  "q": "Which word means “the movement of one object around another object”?",
+  "a": "Revolution",
+  "w": [
+   "Rotation",
+   "Reflection",
+   "Illumination"
+  ],
+  "why": "Revolution: movement around another object."
+ },
+ {
+  "part": "moon",
+  "q": "Which word describes the Moon going around Earth?",
+  "a": "Revolving (revolution)",
+  "w": [
+   "Rotating only",
+   "Reflecting",
+   "Eclipsing"
+  ],
+  "why": "The Moon revolves around Earth."
+ },
+ {
+  "part": "moon",
+  "q": "Which statement about the Moon is TRUE?",
+  "a": "It reflects light from the Sun",
+  "w": [
+   "It makes its own light",
+   "It is a star",
+   "It is bigger than Earth"
+  ],
+  "why": "The Moon reflects sunlight."
+ },
+ {
+  "part": "moon",
+  "q": "The Sun is a…",
+  "a": "star",
+  "w": [
+   "planet",
+   "moon",
+   "comet"
+  ],
+  "why": "The Sun is a star."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase marks the beginning of a new lunar cycle?",
+  "a": "New Moon",
+  "w": [
+   "Full Moon",
+   "First Quarter",
+   "Waning Crescent"
+  ],
+  "why": "New Moon begins a new lunar cycle."
+ },
+ {
+  "part": "phases",
+  "q": "During a New Moon, where is the Moon?",
+  "a": "Approximately between the Sun and Earth",
+  "w": [
+   "On the opposite side of Earth from the Sun",
+   "At a right angle to the Sun–Earth line",
+   "Behind the Sun"
+  ],
+  "why": "At New Moon the Moon is approximately between the Sun and Earth."
+ },
+ {
+  "part": "phases",
+  "q": "At New Moon, why is the Moon hard to see?",
+  "a": "The side facing Earth gets very little direct sunlight",
+  "w": [
+   "Earth’s shadow covers it",
+   "It stops reflecting light",
+   "It moves behind clouds"
+  ],
+  "why": "The lit side faces the Sun, the side facing Earth is dark."
+ },
+ {
+  "part": "phases",
+  "q": "At New Moon, which side of the Moon is lit?",
+  "a": "The side facing the Sun",
+  "w": [
+   "The side facing Earth",
+   "Both sides",
+   "Neither side"
+  ],
+  "why": "The side facing the Sun is illuminated."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase looks like a thin crescent or curved fingernail and is GROWING?",
+  "a": "Waxing Crescent",
+  "w": [
+   "Waning Crescent",
+   "New Moon",
+   "Waxing Gibbous"
+  ],
+  "why": "Waxing Crescent: small curved portion that grows each night."
+ },
+ {
+  "part": "phases",
+  "q": "About how long after New Moon does the Moon reach First Quarter?",
+  "a": "About one week",
+  "w": [
+   "About two weeks",
+   "About three weeks",
+   "About one day"
+  ],
+  "why": "First Quarter is about one week after New Moon."
+ },
+ {
+  "part": "phases",
+  "q": "At First Quarter, how much of the Moon’s visible surface is lit?",
+  "a": "Half",
+  "w": [
+   "A thin crescent",
+   "More than half",
+   "All of it"
+  ],
+  "why": "Half of the visible surface is illuminated."
+ },
+ {
+  "part": "phases",
+  "q": "Why is it called “First Quarter”?",
+  "a": "The Moon has completed about one quarter of its phase cycle",
+  "w": [
+   "A quarter of the Moon is lit",
+   "It happens every 25 days",
+   "It is the fourth phase"
+  ],
+  "why": "About one-quarter of the cycle is done (about one week)."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase has more than half lit and is still growing?",
+  "a": "Waxing Gibbous",
+  "w": [
+   "Waning Gibbous",
+   "First Quarter",
+   "Waxing Crescent"
+  ],
+  "why": "Waxing Gibbous: more than half lit and increasing."
+ },
+ {
+  "part": "phases",
+  "q": "The word “gibbous” means…",
+  "a": "More than half but not completely full",
+  "w": [
+   "A thin curved shape",
+   "Exactly half",
+   "Completely dark"
+  ],
+  "why": "Gibbous: more than half illuminated but less than full."
+ },
+ {
+  "part": "phases",
+  "q": "The word “crescent” means…",
+  "a": "A thin, curved shape",
+  "w": [
+   "More than half lit",
+   "Completely round",
+   "Completely dark"
+  ],
+  "why": "Crescent: a thin, curved shape."
+ },
+ {
+  "part": "phases",
+  "q": "During a Full Moon, where is Earth?",
+  "a": "Approximately between the Sun and the Moon",
+  "w": [
+   "Between the Moon and Mars",
+   "Far from the Sun and Moon",
+   "The Moon is between Earth and the Sun"
+  ],
+  "why": "At Full Moon Earth is approximately between the Sun and Moon."
+ },
+ {
+  "part": "phases",
+  "q": "About how long after New Moon does Full Moon happen?",
+  "a": "About two weeks",
+  "w": [
+   "About one week",
+   "About three weeks",
+   "About four days"
+  ],
+  "why": "Full Moon is usually about two weeks after New Moon."
+ },
+ {
+  "part": "phases",
+  "q": "During a Full Moon the Moon appears as…",
+  "a": "A complete bright circle",
+  "w": [
+   "A thin crescent",
+   "A half circle",
+   "Totally dark"
+  ],
+  "why": "The side facing Earth is almost completely illuminated."
+ },
+ {
+  "part": "phases",
+  "q": "After the Full Moon, the lit part…",
+  "a": "Begins to decrease",
+  "w": [
+   "Keeps growing",
+   "Stays the same",
+   "Turns red"
+  ],
+  "why": "After Full Moon the illuminated portion begins to decrease."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase is more than half lit but getting SMALLER each night?",
+  "a": "Waning Gibbous",
+  "w": [
+   "Waxing Gibbous",
+   "Third Quarter",
+   "Waning Crescent"
+  ],
+  "why": "Waning Gibbous: more than half visible but decreasing."
+ },
+ {
+  "part": "phases",
+  "q": "About how long after New Moon is the Third (Last) Quarter?",
+  "a": "About three weeks",
+  "w": [
+   "About one week",
+   "About two weeks",
+   "About four days"
+  ],
+  "why": "Third Quarter happens about three weeks after New Moon."
+ },
+ {
+  "part": "phases",
+  "q": "Why is it called “Third Quarter”?",
+  "a": "The Moon has completed about three-quarters of its cycle",
+  "w": [
+   "Three quarters of the Moon is lit",
+   "It is the third day of the cycle",
+   "It happens every third week of the year"
+  ],
+  "why": "About three-quarters of the phase cycle has been completed."
+ },
+ {
+  "part": "phases",
+  "q": "Another name for the Third Quarter phase is…",
+  "a": "Last Quarter",
+  "w": [
+   "First Quarter",
+   "Half Crescent",
+   "Final Gibbous"
+  ],
+  "why": "Third Quarter is also called Last Quarter."
+ },
+ {
+  "part": "phases",
+  "q": "At Third Quarter, the illuminated portion is…",
+  "a": "Half of the visible surface and decreasing",
+  "w": [
+   "Half of the visible surface and increasing",
+   "A thin crescent",
+   "More than half"
+  ],
+  "why": "Half is lit again and decreasing."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase has only a small curved part lit, and the lit part keeps shrinking?",
+  "a": "Waning Crescent",
+  "w": [
+   "Waxing Crescent",
+   "Waning Gibbous",
+   "New Moon"
+  ],
+  "why": "Waning Crescent: small curved part, decreasing."
+ },
+ {
+  "part": "phases",
+  "q": "What happens after the Waning Crescent phase?",
+  "a": "The Moon returns to New Moon and a new cycle begins",
+  "w": [
+   "The Moon becomes full",
+   "The Moon stops moving",
+   "A lunar eclipse always occurs"
+  ],
+  "why": "After Waning Crescent comes New Moon again."
+ },
+ {
+  "part": "phases",
+  "q": "Which two phases look like half-circles (half lit)?",
+  "a": "First Quarter and Third Quarter",
+  "w": [
+   "New Moon and Full Moon",
+   "Waxing and Waning Crescent",
+   "Waxing and Waning Gibbous"
+  ],
+  "why": "Both quarter phases show half of the visible surface lit."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase is the opposite of Full Moon in the cycle?",
+  "a": "New Moon",
+  "w": [
+   "First Quarter",
+   "Waxing Crescent",
+   "Third Quarter"
+  ],
+  "why": "New Moon and Full Moon are opposite points in the cycle."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase happens halfway through the lunar cycle?",
+  "a": "Full Moon",
+  "w": [
+   "New Moon",
+   "First Quarter",
+   "Third Quarter"
+  ],
+  "why": "Full Moon is about two weeks (half of 29.5 days) after New Moon."
+ },
+ {
+  "part": "wax",
+  "q": "The word “waxing” means…",
+  "a": "Growing or increasing",
+  "w": [
+   "Shrinking or decreasing",
+   "Spinning",
+   "Disappearing"
+  ],
+  "why": "Waxing = growing."
+ },
+ {
+  "part": "wax",
+  "q": "The word “waning” means…",
+  "a": "Decreasing or shrinking",
+  "w": [
+   "Growing or increasing",
+   "Orbiting",
+   "Reflecting"
+  ],
+  "why": "Waning = shrinking."
+ },
+ {
+  "part": "wax",
+  "q": "During a waxing Moon, the illuminated portion…",
+  "a": "Increases",
+  "w": [
+   "Decreases",
+   "Stays the same",
+   "Turns dark"
+  ],
+  "why": "Waxing: illuminated portion increases."
+ },
+ {
+  "part": "wax",
+  "q": "During a waning Moon, the illuminated portion…",
+  "a": "Decreases",
+  "w": [
+   "Increases",
+   "Stays the same",
+   "Moves to the other side of Earth"
+  ],
+  "why": "Waning: illuminated portion decreases."
+ },
+ {
+  "part": "wax",
+  "q": "Which two phases are waxing phases?",
+  "a": "Waxing Crescent and Waxing Gibbous",
+  "w": [
+   "Waning Crescent and Waning Gibbous",
+   "New Moon and Full Moon",
+   "First and Third Quarter"
+  ],
+  "why": "Waxing = Waxing Crescent + Waxing Gibbous."
+ },
+ {
+  "part": "wax",
+  "q": "Which two phases are waning phases?",
+  "a": "Waning Gibbous and Waning Crescent",
+  "w": [
+   "Waxing Crescent and Waxing Gibbous",
+   "New Moon and Full Moon",
+   "First and Third Quarter"
+  ],
+  "why": "Waning = Waning Gibbous + Waning Crescent."
+ },
+ {
+  "part": "wax",
+  "q": "Waxing = ____ and Waning = ____",
+  "a": "Growing; Shrinking",
+  "w": [
+   "Shrinking; Growing",
+   "Spinning; Orbiting",
+   "Bright; Dark"
+  ],
+  "why": "Remember: Waxing = Growing. Waning = Shrinking."
+ },
+ {
+  "part": "wax",
+  "q": "Where is the Moon when we see a New Moon?",
+  "a": "Between the Sun and Earth",
+  "w": [
+   "On the opposite side of Earth from the Sun",
+   "At a right angle to the Sun–Earth line",
+   "Behind Earth’s shadow"
+  ],
+  "why": "New Moon: Moon between Sun and Earth."
+ },
+ {
+  "part": "wax",
+  "q": "Where is the Moon when we see a Full Moon?",
+  "a": "On the opposite side of Earth from the Sun",
+  "w": [
+   "Between the Sun and Earth",
+   "At a right angle to the Sun–Earth line",
+   "Moving toward New Moon"
+  ],
+  "why": "Full Moon: Earth is between the Sun and Moon."
+ },
+ {
+  "part": "wax",
+  "q": "Where is the Moon during the quarter phases?",
+  "a": "At approximately a right angle to the Sun–Earth line",
+  "w": [
+   "Between the Sun and Earth",
+   "On the opposite side of Earth from the Sun",
+   "Inside Earth’s shadow"
+  ],
+  "why": "Quarter phases: the Moon is at about a right angle."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is “moving away from New Moon.” Which phase do we see?",
+  "a": "Waxing Crescent",
+  "w": [
+   "Waning Crescent",
+   "Waxing Gibbous",
+   "First Quarter"
+  ],
+  "why": "Moving away from New Moon → Waxing Crescent."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is “moving toward Full Moon.” Which phase do we see?",
+  "a": "Waxing Gibbous",
+  "w": [
+   "Waning Gibbous",
+   "Waxing Crescent",
+   "Third Quarter"
+  ],
+  "why": "Moving toward Full Moon → Waxing Gibbous."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is “moving away from Full Moon.” Which phase do we see?",
+  "a": "Waning Gibbous",
+  "w": [
+   "Waxing Gibbous",
+   "Waning Crescent",
+   "First Quarter"
+  ],
+  "why": "Moving away from Full Moon → Waning Gibbous."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is “moving toward New Moon.” Which phase do we see?",
+  "a": "Waning Crescent",
+  "w": [
+   "Waxing Crescent",
+   "Waning Gibbous",
+   "Third Quarter"
+  ],
+  "why": "Moving toward New Moon → Waning Crescent."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is at the “next right-angle position” after Full Moon. Which phase?",
+  "a": "Third Quarter",
+  "w": [
+   "First Quarter",
+   "Waning Crescent",
+   "Waxing Gibbous"
+  ],
+  "why": "Next right-angle position → Third Quarter."
+ },
+ {
+  "part": "wax",
+  "q": "In the diagram, the label “New Moon (not visible)” means…",
+  "a": "The lit side faces away from Earth so we cannot see it",
+  "w": [
+   "The Moon has disappeared forever",
+   "Earth’s shadow hides the Moon",
+   "The Moon is behind the Sun’s light"
+  ],
+  "why": "At New Moon we see almost none of the lit side."
+ },
+ {
+  "part": "wax",
+  "q": "In the diagram, “Full Moon (entire illuminated side visible)” means we see…",
+  "a": "The whole lit side of the Moon",
+  "w": [
+   "Only a thin crescent",
+   "Half of the lit side",
+   "None of the lit side"
+  ],
+  "why": "At Full Moon we see the entire illuminated side."
+ },
+ {
+  "part": "wax",
+  "q": "Which phase is described as “mostly visible” and still growing?",
+  "a": "Waxing Gibbous",
+  "w": [
+   "Waning Gibbous",
+   "Full Moon",
+   "First Quarter"
+  ],
+  "why": "Waxing Gibbous (mostly visible)."
+ },
+ {
+  "part": "wax",
+  "q": "Which phases are described as “only a small part visible”?",
+  "a": "Waxing Crescent and Waning Crescent",
+  "w": [
+   "Waxing Gibbous and Waning Gibbous",
+   "First and Third Quarter",
+   "New Moon and Full Moon"
+  ],
+  "why": "Both crescent phases show a small part."
+ },
+ {
+  "part": "cycle",
+  "q": "About how many days does the Moon take to orbit Earth once (compared with distant stars)?",
+  "a": "About 27.3 days",
+  "w": [
+   "About 29.5 days",
+   "About 24 hours",
+   "About 365 days"
+  ],
+  "why": "The orbit takes ~27.3 days."
+ },
+ {
+  "part": "cycle",
+  "q": "About how many days from one New Moon to the next?",
+  "a": "About 29.5 days",
+  "w": [
+   "About 27.3 days",
+   "About 14 days",
+   "About 365 days"
+  ],
+  "why": "The phase cycle takes ~29.5 days."
+ },
+ {
+  "part": "cycle",
+  "q": "The 29.5-day period is called a…",
+  "a": "Lunar month (synodic month)",
+  "w": [
+   "Lunar eclipse",
+   "Solar year",
+   "Moon orbit"
+  ],
+  "why": "The 29.5-day period is the lunar (synodic) month."
+ },
+ {
+  "part": "cycle",
+  "q": "Why is the phase cycle (29.5 days) longer than the orbit (27.3 days)?",
+  "a": "Earth is also moving around the Sun, so the Moon must travel a little farther",
+  "w": [
+   "The Moon slows down",
+   "The Moon spins backward",
+   "Earth’s shadow slows the Moon"
+  ],
+  "why": "The Moon must go a bit farther to return to the same position relative to Sun and Earth."
+ },
+ {
+  "part": "cycle",
+  "q": "Which is longer?",
+  "a": "The phase cycle (29.5 days)",
+  "w": [
+   "The orbit compared with the stars (27.3 days)",
+   "They are exactly the same",
+   "The Moon’s rotation"
+  ],
+  "why": "29.5 days > 27.3 days."
+ },
+ {
+  "part": "cycle",
+  "q": "Half of the Moon is lit by sunlight at any given time. What do we see from Earth?",
+  "a": "Different portions of the lit half as the Moon moves around Earth",
+  "w": [
+   "Always the whole lit half",
+   "Always the same half",
+   "Only the dark half"
+  ],
+  "why": "We see different portions of the illuminated half."
+ },
+ {
+  "part": "cycle",
+  "q": "The flashlight-and-ball example shows that…",
+  "a": "You see different amounts of the lit surface as you move around the ball (like the Moon’s phases)",
+  "w": [
+   "The ball makes its own light",
+   "The flashlight changes the ball’s shape",
+   "The ball is in Earth’s shadow"
+  ],
+  "why": "Moving around a lit ball shows different amounts of its lit surface."
+ },
+ {
+  "part": "cycle",
+  "q": "Why can we sometimes see the Moon during the day?",
+  "a": "The Moon is often above the horizon during the day and reflects sunlight",
+  "w": [
+   "It is a star",
+   "Earth’s shadow lights it",
+   "It makes its own light"
+  ],
+  "why": "The Moon is bright enough to see against the blue sky."
+ },
+ {
+  "part": "cycle",
+  "q": "Whether we can see the Moon depends on…",
+  "a": "Its position in the sky and its phase",
+  "w": [
+   "Only its phase",
+   "Only the time of day",
+   "Whether Earth is spinning"
+  ],
+  "why": "Position in the sky and phase both matter."
+ },
+ {
+  "part": "cycle",
+  "q": "Which does NOT require Earth’s shadow to cover the Moon?",
+  "a": "Phases of the Moon",
+  "w": [
+   "A lunar eclipse",
+   "Earth’s shadow darkening the Moon",
+   "A total lunar eclipse"
+  ],
+  "why": "Phases do not need Earth’s shadow."
+ },
+ {
+  "part": "cycle",
+  "q": "Phases of the Moon happen…",
+  "a": "Throughout the month in a regular cycle",
+  "w": [
+   "Only occasionally",
+   "Only at night",
+   "Only once a year"
+  ],
+  "why": "Phases follow a regular ~29.5-day cycle."
+ },
+ {
+  "part": "cycle",
+  "q": "Lunar eclipses happen…",
+  "a": "Only occasionally; not every month",
+  "w": [
+   "Every month",
+   "Every day",
+   "Every Full Moon without exception"
+  ],
+  "why": "A lunar eclipse does not happen every month."
+ },
+ {
+  "part": "eclipse",
+  "q": "What is an eclipse?",
+  "a": "When one object blocks light from another",
+  "w": [
+   "When a planet spins",
+   "When two objects collide",
+   "When the Moon changes shape"
+  ],
+  "why": "Eclipse: one object blocks light from another."
+ },
+ {
+  "part": "eclipse",
+  "q": "What is a shadow?",
+  "a": "A dark area formed when light is blocked",
+  "w": [
+   "A bright area from reflection",
+   "The path of an orbit",
+   "A kind of planet"
+  ],
+  "why": "A shadow is a dark area formed when light is blocked."
+ },
+ {
+  "part": "eclipse",
+  "q": "The umbra is…",
+  "a": "The darkest part of a shadow",
+  "w": [
+   "The lighter outer part of a shadow",
+   "A bright ring around the Sun",
+   "The Moon’s orbit"
+  ],
+  "why": "Umbra: darkest part of a shadow."
+ },
+ {
+  "part": "eclipse",
+  "q": "The penumbra is…",
+  "a": "The lighter outer part of a shadow",
+  "w": [
+   "The darkest part of a shadow",
+   "The Sun’s outer layer",
+   "A planet’s ring"
+  ],
+  "why": "Penumbra: lighter outer part of a shadow."
+ },
+ {
+  "part": "eclipse",
+  "q": "Alignment means…",
+  "a": "When objects line up in space",
+  "w": [
+   "When objects spin",
+   "When objects collide",
+   "When light bounces off a surface"
+  ],
+  "why": "Alignment: objects line up in space."
+ },
+ {
+  "part": "eclipse",
+  "q": "A lunar eclipse happens when…",
+  "a": "Earth moves between the Sun and Moon and Earth’s shadow falls on the Moon",
+  "w": [
+   "The Moon moves between the Sun and Earth",
+   "The Moon’s shadow falls on Earth",
+   "The Sun moves behind the Moon"
+  ],
+  "why": "Lunar eclipse: Earth’s shadow on the Moon."
+ },
+ {
+  "part": "eclipse",
+  "q": "A solar eclipse happens when…",
+  "a": "The Moon comes between the Sun and Earth and its shadow falls on Earth",
+  "w": [
+   "Earth is between the Sun and Moon",
+   "Earth’s shadow falls on the Moon",
+   "Mars passes in front of the Sun"
+  ],
+  "why": "Solar eclipse: the Moon’s shadow on Earth."
+ },
+ {
+  "part": "eclipse",
+  "q": "A lunar eclipse happens during which Moon phase?",
+  "a": "Full Moon",
+  "w": [
+   "New Moon",
+   "First Quarter",
+   "Waning Crescent"
+  ],
+  "why": "Lunar eclipse = Full Moon."
+ },
+ {
+  "part": "eclipse",
+  "q": "A solar eclipse happens during which Moon phase?",
+  "a": "New Moon",
+  "w": [
+   "Full Moon",
+   "Third Quarter",
+   "Waxing Gibbous"
+  ],
+  "why": "Solar eclipse = New Moon."
+ },
+ {
+  "part": "eclipse",
+  "q": "Which eclipse is seen during the daytime?",
+  "a": "Solar eclipse",
+  "w": [
+   "Lunar eclipse",
+   "Both are seen only at night",
+   "Neither"
+  ],
+  "why": "Solar eclipses are seen in the daytime."
+ },
+ {
+  "part": "eclipse",
+  "q": "Which eclipse is seen at night?",
+  "a": "Lunar eclipse",
+  "w": [
+   "Solar eclipse",
+   "Neither",
+   "Only a penumbral solar eclipse"
+  ],
+  "why": "Lunar eclipses are seen at night."
+ },
+ {
+  "part": "eclipse",
+  "q": "Which eclipse requires special eye protection?",
+  "a": "Solar eclipse",
+  "w": [
+   "Lunar eclipse",
+   "Both are completely safe",
+   "Neither needs protection"
+  ],
+  "why": "Never look at a solar eclipse without special eye protection."
+ },
+ {
+  "part": "eclipse",
+  "q": "Which eclipse is safe to watch with naked eyes?",
+  "a": "Lunar eclipse",
+  "w": [
+   "Solar eclipse",
+   "Both are unsafe",
+   "Neither is safe"
+  ],
+  "why": "Lunar eclipses are safe to watch with naked eyes."
+ },
+ {
+  "part": "eclipse",
+  "q": "In a solar eclipse, whose shadow falls on what?",
+  "a": "The Moon’s shadow falls on Earth",
+  "w": [
+   "Earth’s shadow falls on the Moon",
+   "The Sun’s shadow falls on Earth",
+   "Earth’s shadow falls on the Sun"
+  ],
+  "why": "Solar: Moon’s shadow falls on Earth."
+ },
+ {
+  "part": "eclipse",
+  "q": "In a lunar eclipse, whose shadow falls on what?",
+  "a": "Earth’s shadow falls on the Moon",
+  "w": [
+   "The Moon’s shadow falls on Earth",
+   "The Sun’s shadow falls on the Moon",
+   "The Moon’s shadow falls on the Sun"
+  ],
+  "why": "Lunar: Earth’s shadow falls on the Moon."
+ },
+ {
+  "part": "eclipse",
+  "q": "In a solar eclipse, which object is in the middle?",
+  "a": "The Moon",
+  "w": [
+   "Earth",
+   "The Sun",
+   "Mars"
+  ],
+  "why": "Sun – Moon – Earth."
+ },
+ {
+  "part": "eclipse",
+  "q": "In a lunar eclipse, which object is in the middle?",
+  "a": "Earth",
+  "w": [
+   "The Moon",
+   "The Sun",
+   "Mars"
+  ],
+  "why": "Sun – Earth – Moon."
+ },
+ {
+  "part": "eclipse",
+  "q": "Why does the Moon look red during a total lunar eclipse?",
+  "a": "Only reddish sunlight reaches it",
+  "w": [
+   "It is on fire",
+   "It is very close to Mars",
+   "The Sun turns it red"
+  ],
+  "why": "Only reddish sunlight reaches the Moon."
+ },
+ {
+  "part": "eclipse",
+  "q": "During a total lunar eclipse…",
+  "a": "The entire Moon passes into Earth’s dark shadow",
+  "w": [
+   "Only part of the Moon enters the shadow",
+   "The Moon passes through only the faint outer shadow",
+   "The Moon’s shadow covers Earth"
+  ],
+  "why": "Total: whole Moon in the umbra; it may look red."
+ },
+ {
+  "part": "eclipse",
+  "q": "During a partial lunar eclipse…",
+  "a": "Only part of the Moon enters Earth’s dark shadow",
+  "w": [
+   "The entire Moon enters the dark shadow",
+   "The Moon only passes through the faint outer shadow",
+   "No part of the Moon enters any shadow"
+  ],
+  "why": "Partial: only part of the Moon is in the umbra."
+ },
+ {
+  "part": "eclipse",
+  "q": "During a penumbral lunar eclipse…",
+  "a": "The Moon passes through Earth’s lighter outer shadow and looks slightly darker",
+  "w": [
+   "The Moon turns completely red",
+   "Half of the Moon is in the dark shadow",
+   "The Moon’s shadow lands on Earth"
+  ],
+  "why": "Penumbral: faint outer shadow, subtle dimming."
+ },
+ {
+  "part": "eclipse",
+  "q": "Which lunar eclipse is rare and is total in some places and partial in others?",
+  "a": "Hybrid lunar eclipse",
+  "w": [
+   "Penumbral lunar eclipse",
+   "Partial lunar eclipse",
+   "Solar eclipse"
+  ],
+  "why": "Hybrid lunar eclipse (diagram)."
+ },
+ {
+  "part": "eclipse",
+  "q": "Which type of lunar eclipse makes the Moon look only slightly darker?",
+  "a": "Penumbral",
+  "w": [
+   "Total",
+   "Partial",
+   "Hybrid"
+  ],
+  "why": "Penumbral eclipses cause a subtle dimming."
+ },
+ {
+  "part": "eclipse",
+  "q": "Which type of lunar eclipse may make the Moon look red or coppery?",
+  "a": "Total",
+  "w": [
+   "Penumbral",
+   "Partial",
+   "None of them"
+  ],
+  "why": "Total lunar eclipse."
+ },
+ {
+  "part": "eclipse",
+  "q": "In Earth’s shadow, the dark center part is called the…",
+  "a": "Umbra",
+  "w": [
+   "Penumbra",
+   "Corona",
+   "Alignment"
+  ],
+  "why": "Earth’s shadow (umbra) is the dark part."
+ },
+ {
+  "part": "eclipse",
+  "q": "Which eclipse can be seen from a much larger area of Earth?",
+  "a": "Lunar eclipse",
+  "w": [
+   "Solar eclipse",
+   "They are seen from exactly the same area",
+   "Neither can be seen from Earth"
+  ],
+  "why": "Lunar eclipses are visible from a larger area."
+ },
+ {
+  "part": "eclipse",
+  "q": "Solar eclipses are usually visible from…",
+  "a": "A smaller area of Earth",
+  "w": [
+   "A much larger area of Earth",
+   "The whole Earth at once",
+   "Only the Moon"
+  ],
+  "why": "Solar eclipses are usually visible from a smaller area."
+ },
+ {
+  "part": "eclipse",
+  "q": "Why don’t eclipses happen every month?",
+  "a": "The Moon’s orbit is tilted",
+  "w": [
+   "Earth stops spinning",
+   "The Sun moves away",
+   "The Moon is too small"
+  ],
+  "why": "The Moon’s orbit is tilted."
+ },
+ {
+  "part": "eclipse",
+  "q": "Which is TRUE of a lunar eclipse but NOT of the phases of the Moon?",
+  "a": "Earth’s shadow causes the darkening of the Moon",
+  "w": [
+   "It repeats about every 29.5 days",
+   "It depends on the Sun, Earth and Moon positions",
+   "It involves the Moon reflecting sunlight"
+  ],
+  "why": "Only an eclipse involves Earth’s shadow on the Moon."
+ },
+ {
+  "part": "eclipse",
+  "q": "Which is TRUE of Moon phases but NOT of a lunar eclipse?",
+  "a": "They follow a regular cycle of about 29.5 days",
+  "w": [
+   "They happen only occasionally",
+   "They require Earth’s shadow",
+   "They do not happen every month"
+  ],
+  "why": "Phases follow a regular ~29.5-day cycle."
+ },
+ {
+  "part": "eclipse",
+  "q": "In the lunar eclipse diagram, the darker shadow is labeled…",
+  "a": "Earth’s shadow (umbra)",
+  "w": [
+   "Lighter shadow (penumbra)",
+   "Moon’s shadow",
+   "Sun’s corona"
+  ],
+  "why": "Umbra = darkest part; penumbra = lighter shadow."
+ },
+ {
+  "part": "eclipse",
+  "q": "Which of these happens during a NEW Moon?",
+  "a": "A solar eclipse can happen",
+  "w": [
+   "A lunar eclipse can happen",
+   "The Moon is on the opposite side of Earth from the Sun",
+   "The whole lit side is visible"
+  ],
+  "why": "Solar eclipses occur at New Moon."
+ },
+ {
+  "part": "small",
+  "q": "Asteroids are made mostly of…",
+  "a": "Rock and metal",
+  "w": [
+   "Ice, dust and rock",
+   "Hydrogen and helium",
+   "Liquid water"
+  ],
+  "why": "Asteroids are mostly rock and metal."
+ },
+ {
+  "part": "small",
+  "q": "Comets are made of…",
+  "a": "Ice, dust and rock",
+  "w": [
+   "Rock and metal only",
+   "Hydrogen and helium",
+   "Liquid water only"
+  ],
+  "why": "Comets are made of ice, dust and rock."
+ },
+ {
+  "part": "small",
+  "q": "Where is the asteroid belt?",
+  "a": "Between Mars and Jupiter",
+  "w": [
+   "Between Earth and Mars",
+   "Between Saturn and Uranus",
+   "Beyond Neptune"
+  ],
+  "why": "Most asteroids are found between Mars and Jupiter."
+ },
+ {
+  "part": "small",
+  "q": "Where did asteroids come from?",
+  "a": "They are leftovers from the formation of the solar system",
+  "w": [
+   "They broke off Earth",
+   "They are pieces of the Sun",
+   "They are old comets only"
+  ],
+  "why": "Asteroids never became planets; they are leftovers."
+ },
+ {
+  "part": "small",
+  "q": "How long ago did the solar system begin?",
+  "a": "About 4.6 billion years ago",
+  "w": [
+   "About 4.6 million years ago",
+   "About 460 years ago",
+   "About 46 billion years ago"
+  ],
+  "why": "About 4.6 billion years ago a cloud of gas and dust collapsed."
+ },
+ {
+  "part": "small",
+  "q": "What formed from most of the collapsing gas and dust cloud?",
+  "a": "The Sun",
+  "w": [
+   "Earth",
+   "Jupiter",
+   "The asteroid belt"
+  ],
+  "why": "Most of the material fell to the center and formed the Sun."
+ },
+ {
+  "part": "small",
+  "q": "Comets are often called…",
+  "a": "Dirty snowballs",
+  "w": [
+   "Flying rocks",
+   "Fire stars",
+   "Space balloons"
+  ],
+  "why": "Comets contain ice, dust and rock."
+ },
+ {
+  "part": "small",
+  "q": "What happens when a comet gets close to the Sun?",
+  "a": "Its ice heats up, releasing gas and dust that form a glowing cloud and tail",
+  "w": [
+   "It freezes solid",
+   "It turns into an asteroid",
+   "Nothing happens"
+  ],
+  "why": "Heated ice releases gas and dust."
+ },
+ {
+  "part": "small",
+  "q": "A comet’s tail usually points…",
+  "a": "Away from the Sun",
+  "w": [
+   "Toward the Sun",
+   "Toward Earth",
+   "Behind the comet along its orbit"
+  ],
+  "why": "Tails point away from the Sun."
+ },
+ {
+  "part": "small",
+  "q": "The Kuiper Belt is…",
+  "a": "A wide disk beyond the orbit of Neptune",
+  "w": [
+   "A ring around Saturn",
+   "The belt between Mars and Jupiter",
+   "A tail of a comet"
+  ],
+  "why": "The Kuiper Belt lies beyond Neptune."
+ },
+ {
+  "part": "small",
+  "q": "Comets from the Kuiper Belt are called…",
+  "a": "Short-period comets",
+  "w": [
+   "Long-period comets",
+   "Meteors",
+   "Dwarf comets"
+  ],
+  "why": "Kuiper Belt comets take less than 200 years to orbit."
+ },
+ {
+  "part": "small",
+  "q": "Short-period comets take…",
+  "a": "Less than 200 years to orbit the Sun",
+  "w": [
+   "More than 250,000 years",
+   "Exactly one year",
+   "About 29.5 days"
+  ],
+  "why": "Short-period: under 200 years."
+ },
+ {
+  "part": "small",
+  "q": "The Oort Cloud is…",
+  "a": "A huge sphere-shaped region at the outer edge of the solar system",
+  "w": [
+   "A flat disk beyond Neptune",
+   "A ring of Saturn",
+   "A cloud in Earth’s atmosphere"
+  ],
+  "why": "The Oort Cloud is a huge sphere."
+ },
+ {
+  "part": "small",
+  "q": "Comets from the Oort Cloud are called…",
+  "a": "Long-period comets",
+  "w": [
+   "Short-period comets",
+   "Meteoroids",
+   "Asteroids"
+  ],
+  "why": "Oort Cloud comets take much longer to orbit."
+ },
+ {
+  "part": "small",
+  "q": "The Oort Cloud begins about how much farther from the Sun than the Kuiper Belt?",
+  "a": "About 50 times farther",
+  "w": [
+   "About 5 times farther",
+   "About the same distance",
+   "About half as far"
+  ],
+  "why": "It begins ~50 times farther from the Sun."
+ },
+ {
+  "part": "small",
+  "q": "The comet with the longest known orbit takes about…",
+  "a": "More than 250,000 years",
+  "w": [
+   "About 200 years",
+   "About 29.5 days",
+   "About 4.6 billion years"
+  ],
+  "why": "More than 250,000 years for one trip around the Sun."
+ },
+ {
+  "part": "small",
+  "q": "What can pull a comet from the Kuiper Belt or Oort Cloud toward the Sun?",
+  "a": "The gravity of a planet or star",
+  "w": [
+   "Earth’s shadow",
+   "The Moon’s phases",
+   "Wind on Earth"
+  ],
+  "why": "Gravity redirects comets toward the Sun."
+ },
+ {
+  "part": "small",
+  "q": "The path of a comet pulled toward the Sun looks like…",
+  "a": "A long, stretched oval",
+  "w": [
+   "A perfect circle",
+   "A straight line forever",
+   "A small circle around Earth"
+  ],
+  "why": "The paths look like long, stretched ovals."
+ },
+ {
+  "part": "small",
+  "q": "When can we see a comet in our skies?",
+  "a": "When it is in the inner solar system",
+  "w": [
+   "Only when it is in the Oort Cloud",
+   "Only when it hits Earth",
+   "Only at New Moon"
+  ],
+  "why": "We see it in the inner solar system coming or going."
+ },
+ {
+  "part": "small",
+  "q": "Which part of a comet is the solid center?",
+  "a": "Nucleus",
+  "w": [
+   "Coma",
+   "Ion tail",
+   "Dust tail"
+  ],
+  "why": "Nucleus = solid center; coma = glowing cloud."
+ },
+ {
+  "part": "small",
+  "q": "The glowing cloud around a comet’s nucleus is called the…",
+  "a": "Coma",
+  "w": [
+   "Nucleus",
+   "Ion tail",
+   "Umbra"
+  ],
+  "why": "The coma is the cloud around the nucleus."
+ },
+ {
+  "part": "small",
+  "q": "What pushes a comet’s dust and gas into a tail?",
+  "a": "Sunlight and particles from the Sun (solar wind)",
+  "w": [
+   "Earth’s gravity",
+   "The Moon",
+   "Jupiter’s rings"
+  ],
+  "why": "Solar wind and sunlight push material away from the Sun."
+ },
+ {
+  "part": "small",
+  "q": "How many tails does a comet have?",
+  "a": "Two (a dust tail and an ion tail)",
+  "w": [
+   "One",
+   "Three",
+   "None"
+  ],
+  "why": "Comets have a dust tail and an ion tail."
+ },
+ {
+  "part": "small",
+  "q": "The DUST tail of a comet is…",
+  "a": "White/yellow, made of dust, and gently curved",
+  "w": [
+   "Blue and made of charged gas",
+   "Red and made of ice",
+   "Black and made of metal"
+  ],
+  "why": "Dust tail: white/yellow, broad and gently curving."
+ },
+ {
+  "part": "small",
+  "q": "The ION tail of a comet is…",
+  "a": "Bluish and made of electrically charged gas molecules (ions)",
+  "w": [
+   "White and made of dust",
+   "Yellow and made of rock",
+   "Red and made of metal"
+  ],
+  "why": "Ion tail: bluish, ions."
+ },
+ {
+  "part": "small",
+  "q": "Which tail always points directly away from the Sun?",
+  "a": "Ion tail",
+  "w": [
+   "Dust tail",
+   "Neither",
+   "Both point toward the Sun"
+  ],
+  "why": "The ion tail always points directly away from the Sun."
+ },
+ {
+  "part": "small",
+  "q": "As a comet gets closer to the Sun, its tails…",
+  "a": "Get longer",
+  "w": [
+   "Get shorter",
+   "Disappear and point toward the Sun",
+   "Stay exactly the same"
+  ],
+  "why": "Both tails get longer as it gets closer to the Sun."
+ },
+ {
+  "part": "small",
+  "q": "Both comet tails always point…",
+  "a": "Away from the Sun",
+  "w": [
+   "Toward the Sun",
+   "Along the comet’s orbit",
+   "Toward Earth"
+  ],
+  "why": "Both are directed away from the Sun."
+ },
+ {
+  "part": "small",
+  "q": "Meteoroids are…",
+  "a": "Small pieces of rock or metal traveling through space",
+  "w": [
+   "Large planets",
+   "Balls of ice and gas",
+   "Streaks of light"
+  ],
+  "why": "Meteoroids are small pieces of rock or metal."
+ },
+ {
+  "part": "small",
+  "q": "Meteoroids can come from…",
+  "a": "Asteroids or comets",
+  "w": [
+   "The Sun only",
+   "The Moon only",
+   "Earth only"
+  ],
+  "why": "Meteoroids can come from asteroids or comets."
+ },
+ {
+  "part": "small",
+  "q": "A streak of light made when a meteoroid enters Earth’s atmosphere and burns is a…",
+  "a": "Meteor",
+  "w": [
+   "Meteoroid",
+   "Meteorite",
+   "Comet"
+  ],
+  "why": "Meteor: the streak of light."
+ },
+ {
+  "part": "small",
+  "q": "A piece that survives the trip and lands on Earth is a…",
+  "a": "Meteorite",
+  "w": [
+   "Meteor",
+   "Meteoroid",
+   "Asteroid"
+  ],
+  "why": "Meteorite: lands on Earth’s surface."
+ },
+ {
+  "part": "small",
+  "q": "A small rock traveling in space is a…",
+  "a": "Meteoroid",
+  "w": [
+   "Meteor",
+   "Meteorite",
+   "Coma"
+  ],
+  "why": "Meteoroid: small rock in space."
+ },
+ {
+  "part": "small",
+  "q": "Put these in order, from space to the ground:",
+  "a": "Meteoroid → Meteor → Meteorite",
+  "w": [
+   "Meteorite → Meteor → Meteoroid",
+   "Meteor → Meteoroid → Meteorite",
+   "Meteoroid → Meteorite → Meteor"
+  ],
+  "why": "Same object, different name depending on where it is."
+ },
+ {
+  "part": "small",
+  "q": "Which space object is usually the LARGEST rocky object?",
+  "a": "Asteroid",
+  "w": [
+   "Meteoroid",
+   "Meteor",
+   "Meteorite"
+  ],
+  "why": "Asteroids are usually larger rocky objects than meteoroids."
+ },
+ {
+  "part": "small",
+  "q": "Which space object can develop a glowing tail?",
+  "a": "Comet",
+  "w": [
+   "Asteroid",
+   "Meteoroid",
+   "Moon"
+  ],
+  "why": "Comets develop a glowing tail near the Sun."
+ },
+ {
+  "part": "small",
+  "q": "Which space object “can become a meteor”?",
+  "a": "Meteoroid",
+  "w": [
+   "Asteroid",
+   "Comet’s tail",
+   "Dwarf planet"
+  ],
+  "why": "A meteoroid can become a meteor."
+ },
+ {
+  "part": "small",
+  "q": "What happens to most objects entering Earth’s atmosphere?",
+  "a": "They burn, break apart or slow dramatically before reaching the ground",
+  "w": [
+   "They all reach the ground",
+   "They bounce back to space",
+   "They turn into comets"
+  ],
+  "why": "Most never reach the ground."
+ },
+ {
+  "part": "small",
+  "q": "Which pair is correct (what is it made of)?",
+  "a": "Comet: ice, dust and rock",
+  "w": [
+   "Asteroid: ice, dust and rock",
+   "Comet: rock and metal",
+   "Meteoroid: ice and gas"
+  ],
+  "why": "Comet = ice, dust and rock; asteroid = rock and metal."
+ },
+ {
+  "part": "small",
+  "q": "Which one is NOT made mostly of rock and metal?",
+  "a": "Comet",
+  "w": [
+   "Asteroid",
+   "Meteoroid",
+   "Meteorite"
+  ],
+  "why": "Comets are ice, dust and rock."
+ },
+ {
+  "part": "planets",
+  "q": "A planet is a large, nearly round object that…",
+  "a": "Orbits the Sun, reflects light, and has enough gravity to be nearly spherical",
+  "w": [
+   "Makes its own light",
+   "Orbits a planet",
+   "Has no gravity"
+  ],
+  "why": "Definition of a planet."
+ },
+ {
+  "part": "planets",
+  "q": "Does a planet produce its own light?",
+  "a": "No, it reflects light from the Sun",
+  "w": [
+   "Yes",
+   "Only gas giants do",
+   "Only Venus does"
+  ],
+  "why": "Planets reflect the Sun’s light."
+ },
+ {
+  "part": "planets",
+  "q": "How many known planets are in our solar system?",
+  "a": "Eight",
+  "w": [
+   "Nine",
+   "Seven",
+   "Ten"
+  ],
+  "why": "There are 8 known planets."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is 3rd from the Sun?",
+  "a": "Earth",
+  "w": [
+   "Venus",
+   "Mars",
+   "Mercury"
+  ],
+  "why": "Mercury, Venus, Earth…"
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is 4th from the Sun?",
+  "a": "Mars",
+  "w": [
+   "Earth",
+   "Jupiter",
+   "Venus"
+  ],
+  "why": "Mars is the 4th planet."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is 5th from the Sun?",
+  "a": "Jupiter",
+  "w": [
+   "Mars",
+   "Saturn",
+   "Uranus"
+  ],
+  "why": "Jupiter is the 5th planet."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is 6th from the Sun?",
+  "a": "Saturn",
+  "w": [
+   "Jupiter",
+   "Uranus",
+   "Neptune"
+  ],
+  "why": "Saturn is the 6th planet."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is 7th from the Sun?",
+  "a": "Uranus",
+  "w": [
+   "Saturn",
+   "Neptune",
+   "Jupiter"
+  ],
+  "why": "Uranus is the 7th planet."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is 2nd from the Sun?",
+  "a": "Venus",
+  "w": [
+   "Mercury",
+   "Earth",
+   "Mars"
+  ],
+  "why": "Venus is the 2nd planet."
+ },
+ {
+  "part": "planets",
+  "q": "The memory trick “My Very Excited Mother Just Served Us Noodles” gives the…",
+  "a": "Planets in order from the Sun",
+  "w": [
+   "Phases of the Moon",
+   "Types of eclipses",
+   "Parts of a comet"
+  ],
+  "why": "M-V-E-M-J-S-U-N = Mercury … Neptune."
+ },
+ {
+  "part": "planets",
+  "q": "In “My Very Excited Mother Just Served Us Noodles,” what does “Just” stand for?",
+  "a": "Jupiter",
+  "w": [
+   "Venus",
+   "Mars",
+   "Saturn"
+  ],
+  "why": "M V E M J S U N."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is between Earth and Jupiter?",
+  "a": "Mars",
+  "w": [
+   "Venus",
+   "Saturn",
+   "Mercury"
+  ],
+  "why": "Earth, Mars, Jupiter."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is between Jupiter and Uranus?",
+  "a": "Saturn",
+  "w": [
+   "Mars",
+   "Neptune",
+   "Venus"
+  ],
+  "why": "Jupiter, Saturn, Uranus."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is between Mercury and Earth?",
+  "a": "Venus",
+  "w": [
+   "Mars",
+   "Jupiter",
+   "Saturn"
+  ],
+  "why": "Mercury, Venus, Earth."
+ },
+ {
+  "part": "planets",
+  "q": "The four inner planets are called…",
+  "a": "Rocky planets",
+  "w": [
+   "Gas giants",
+   "Ice giants",
+   "Dwarf planets"
+  ],
+  "why": "Inner planets: Mercury, Venus, Earth, Mars."
+ },
+ {
+  "part": "planets",
+  "q": "The four outer planets are called…",
+  "a": "Giant planets",
+  "w": [
+   "Rocky planets",
+   "Dwarf planets",
+   "Asteroids"
+  ],
+  "why": "Outer planets: Jupiter, Saturn, Uranus, Neptune."
+ },
+ {
+  "part": "planets",
+  "q": "Inner planets have surfaces made mainly of…",
+  "a": "Solid rock and metal",
+  "w": [
+   "Hydrogen and helium",
+   "Liquid water",
+   "Ice only"
+  ],
+  "why": "Inner planets: solid rock and metal."
+ },
+ {
+  "part": "compare",
+  "q": "Mass is…",
+  "a": "The amount of matter an object contains",
+  "w": [
+   "The force of gravity on an object",
+   "How big a planet is",
+   "The force that pulls objects toward a planet"
+  ],
+  "why": "Mass: amount of matter."
+ },
+ {
+  "part": "compare",
+  "q": "Gravity is…",
+  "a": "The force that pulls objects toward a planet",
+  "w": [
+   "The amount of matter in an object",
+   "How big a planet is",
+   "How far a planet is from the Sun"
+  ],
+  "why": "Gravity: force that pulls objects toward a planet."
+ },
+ {
+  "part": "compare",
+  "q": "Weight is…",
+  "a": "The force of gravity acting on an object",
+  "w": [
+   "The amount of matter in an object",
+   "How big an object is",
+   "How dense an object is"
+  ],
+  "why": "Weight: force of gravity on an object."
+ },
+ {
+  "part": "compare",
+  "q": "Size means…",
+  "a": "How big a planet is",
+  "w": [
+   "The amount of matter in a planet",
+   "The force of gravity",
+   "How fast it spins"
+  ],
+  "why": "Size: how big a planet is."
+ },
+ {
+  "part": "compare",
+  "q": "If you travel to another planet, your MASS…",
+  "a": "Stays the same",
+  "w": [
+   "Increases",
+   "Decreases",
+   "Becomes zero"
+  ],
+  "why": "Mass does not change when you travel."
+ },
+ {
+  "part": "compare",
+  "q": "If you travel to another planet, your WEIGHT…",
+  "a": "Changes because gravity is different",
+  "w": [
+   "Stays the same",
+   "Is always zero",
+   "Is always doubled"
+  ],
+  "why": "Weight depends on gravity."
+ },
+ {
+  "part": "compare",
+  "q": "Stronger gravity means…",
+  "a": "Greater weight",
+  "w": [
+   "Lower weight",
+   "The same weight",
+   "Less mass"
+  ],
+  "why": "Stronger gravity = greater weight."
+ },
+ {
+  "part": "compare",
+  "q": "Weaker gravity means…",
+  "a": "Lower weight",
+  "w": [
+   "Greater weight",
+   "More mass",
+   "Higher density"
+  ],
+  "why": "Weaker gravity = lower weight."
+ },
+ {
+  "part": "compare",
+  "q": "A planet with more mass generally has…",
+  "a": "Stronger gravity, but size and density also matter",
+  "w": [
+   "Weaker gravity",
+   "No gravity",
+   "The same gravity as Earth"
+  ],
+  "why": "More mass generally means stronger gravity."
+ },
+ {
+  "part": "compare",
+  "q": "Which TWO things does gravity depend on?",
+  "a": "The mass of the planet and the distance from the planet’s centre",
+  "w": [
+   "The colour and the temperature",
+   "The number of moons and the rings",
+   "The day length and the year length"
+  ],
+  "why": "Gravity depends on mass and distance from the centre."
+ },
+ {
+  "part": "compare",
+  "q": "Gravity becomes ____ as you move farther from a planet.",
+  "a": "Weaker",
+  "w": [
+   "Stronger",
+   "The same",
+   "Zero immediately"
+  ],
+  "why": "Gravity weakens with distance."
+ },
+ {
+  "part": "compare",
+  "q": "Saturn has more than 90 times Earth’s mass but only slightly stronger gravity at its cloud tops. Why?",
+  "a": "Saturn is much larger, so its cloud tops are much farther from its centre",
+  "w": [
+   "Saturn has no mass",
+   "Saturn spins fast",
+   "Saturn is closer to the Sun"
+  ],
+  "why": "Distance from the centre matters."
+ },
+ {
+  "part": "compare",
+  "q": "Density tells us…",
+  "a": "How much matter is packed into a certain amount of space",
+  "w": [
+   "How big a planet is",
+   "How far a planet is from the Sun",
+   "How fast a planet spins"
+  ],
+  "why": "Density: matter per space."
+ },
+ {
+  "part": "compare",
+  "q": "Density = ?",
+  "a": "Mass ÷ Volume",
+  "w": [
+   "Mass × Volume",
+   "Volume ÷ Mass",
+   "Mass + Volume"
+  ],
+  "why": "Density = Mass ÷ Volume."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet has a high density because it contains a lot of rock and metal?",
+  "a": "Earth",
+  "w": [
+   "Saturn",
+   "Jupiter",
+   "Neptune"
+  ],
+  "why": "Earth’s density is high."
+ },
+ {
+  "part": "compare",
+  "q": "Why does Saturn have a very low average density?",
+  "a": "It is mainly made of hydrogen and helium",
+  "w": [
+   "It is made of solid iron",
+   "It has no atmosphere",
+   "It is very close to the Sun"
+  ],
+  "why": "Saturn is mostly hydrogen and helium."
+ },
+ {
+  "part": "compare",
+  "q": "Saturn’s average density is lower than…",
+  "a": "Water",
+  "w": [
+   "Earth",
+   "Iron",
+   "Rock"
+  ],
+  "why": "Theoretically Saturn would float in a big enough ocean."
+ },
+ {
+  "part": "compare",
+  "q": "Which statement about Saturn is true?",
+  "a": "It would float in an imaginary ocean big enough to hold it",
+  "w": [
+   "It would sink very fast",
+   "It has the highest density of all planets",
+   "It is made mostly of rock"
+  ],
+  "why": "Saturn’s average density is lower than water."
+ },
+ {
+  "part": "compare",
+  "q": "Which is a feature of ROCKY planets?",
+  "a": "Solid surface, closer to the Sun, few or no moons",
+  "w": [
+   "No solid surface, many moons",
+   "Very large, all have rings",
+   "Mostly gases and icy materials"
+  ],
+  "why": "Rocky planets: smaller, solid, closer, few moons, no rings."
+ },
+ {
+  "part": "compare",
+  "q": "Which is a feature of GIANT planets?",
+  "a": "Much larger, no solid surface, many moons, all have rings",
+  "w": [
+   "Small with solid surfaces",
+   "Closer to the Sun, no rings",
+   "Few or no moons"
+  ],
+  "why": "Giant planets: larger, farther, many moons, rings."
+ },
+ {
+  "part": "compare",
+  "q": "Do the rocky planets have ring systems?",
+  "a": "No",
+  "w": [
+   "Yes, all four",
+   "Only Earth",
+   "Only Mars"
+  ],
+  "why": "Rocky planets have no ring systems."
+ },
+ {
+  "part": "compare",
+  "q": "How many of the giant planets have rings?",
+  "a": "All four",
+  "w": [
+   "Only Saturn",
+   "Two",
+   "None"
+  ],
+  "why": "All four giant planets have rings."
+ },
+ {
+  "part": "compare",
+  "q": "Which planets are the GAS giants?",
+  "a": "Jupiter and Saturn",
+  "w": [
+   "Uranus and Neptune",
+   "Mercury and Venus",
+   "Earth and Mars"
+  ],
+  "why": "Gas giants: Jupiter, Saturn."
+ },
+ {
+  "part": "compare",
+  "q": "Which planets are the ICE giants?",
+  "a": "Uranus and Neptune",
+  "w": [
+   "Jupiter and Saturn",
+   "Mars and Venus",
+   "Earth and Mercury"
+  ],
+  "why": "Ice giants: Uranus, Neptune."
+ },
+ {
+  "part": "compare",
+  "q": "Which planets are the ROCKY planets?",
+  "a": "Mercury, Venus, Earth and Mars",
+  "w": [
+   "Jupiter, Saturn, Uranus and Neptune",
+   "Earth, Mars, Jupiter and Saturn",
+   "Venus, Earth, Uranus and Neptune"
+  ],
+  "why": "Rocky: Mercury, Venus, Earth, Mars."
+ },
+ {
+  "part": "compare",
+  "q": "Which planets do NOT have a solid surface like Earth’s?",
+  "a": "Gas giants and ice giants",
+  "w": [
+   "Rocky planets",
+   "Only Mars",
+   "Only Mercury"
+  ],
+  "why": "Gas and ice giants have no solid surface."
+ },
+ {
+  "part": "compare",
+  "q": "A solid…",
+  "a": "Has a fixed shape",
+  "w": [
+   "Flows and takes the shape of its container",
+   "Spreads out to fill space",
+   "Has no mass"
+  ],
+  "why": "Solid: fixed shape."
+ },
+ {
+  "part": "compare",
+  "q": "A liquid…",
+  "a": "Flows and takes the shape of its container",
+  "w": [
+   "Has a fixed shape",
+   "Spreads out and fills the available space",
+   "Cannot be poured"
+  ],
+  "why": "Liquid: takes the shape of its container."
+ },
+ {
+  "part": "compare",
+  "q": "A gas…",
+  "a": "Spreads out and fills the available space",
+  "w": [
+   "Has a fixed shape",
+   "Flows but keeps its own shape",
+   "Is always cold"
+  ],
+  "why": "Gas: fills the available space."
+ },
+ {
+  "part": "compare",
+  "q": "Which is an example of a gas?",
+  "a": "Oxygen",
+  "w": [
+   "Water",
+   "Rock",
+   "Metal"
+  ],
+  "why": "Gases: oxygen, carbon dioxide."
+ },
+ {
+  "part": "compare",
+  "q": "Which is an example of a liquid?",
+  "a": "Water",
+  "w": [
+   "Oxygen",
+   "Rock",
+   "Carbon dioxide"
+  ],
+  "why": "Liquid: water."
+ },
+ {
+  "part": "compare",
+  "q": "Which is an example of a solid?",
+  "a": "Rock",
+  "w": [
+   "Water",
+   "Oxygen",
+   "Carbon dioxide"
+  ],
+  "why": "Solids: rock, metal."
+ },
+ {
+  "part": "compare",
+  "q": "Which planets are made mainly of solid rock and metal?",
+  "a": "Mercury and Venus",
+  "w": [
+   "Jupiter and Saturn",
+   "Uranus and Neptune",
+   "Mars and Jupiter"
+  ],
+  "why": "Mercury and Venus: solid rock and metal."
+ },
+ {
+  "part": "compare",
+  "q": "What are Earth’s main materials / states of matter?",
+  "a": "Solid rock, liquid water and gases",
+  "w": [
+   "Only gases",
+   "Solid rock and metal only",
+   "Hot dense fluids"
+  ],
+  "why": "Earth: solid rock, liquid water, gases."
+ },
+ {
+  "part": "compare",
+  "q": "What are Mars’s main materials / states of matter?",
+  "a": "Solid rock, ice and gases",
+  "w": [
+   "Mostly gases with liquid-like layers",
+   "Only solid rock and metal",
+   "Hot dense fluids"
+  ],
+  "why": "Mars: solid rock, ice and gases."
+ },
+ {
+  "part": "compare",
+  "q": "Jupiter and Saturn are mostly…",
+  "a": "Gases, with deep liquid-like layers",
+  "w": [
+   "Solid rock and metal",
+   "Solid rock, ice and gases",
+   "Hot dense fluids of water, ammonia and methane"
+  ],
+  "why": "Jupiter and Saturn: mostly gases with deep liquid-like layers."
+ },
+ {
+  "part": "compare",
+  "q": "Uranus and Neptune have…",
+  "a": "Gases and hot, dense fluids (water, ammonia and methane)",
+  "w": [
+   "Only solid rock",
+   "Only liquid water",
+   "Solid rock and metal"
+  ],
+  "why": "Uranus and Neptune: gases and hot dense fluids."
+ },
+ {
+  "part": "facts",
+  "q": "Why is Venus hotter than Mercury even though Mercury is closer to the Sun?",
+  "a": "Venus has a thick carbon dioxide atmosphere that traps heat",
+  "w": [
+   "Venus is bigger",
+   "Venus has no atmosphere",
+   "Venus spins fastest"
+  ],
+  "why": "Strong greenhouse effect on Venus."
+ },
+ {
+  "part": "facts",
+  "q": "Which gas mainly makes up Venus’s atmosphere?",
+  "a": "Carbon dioxide",
+  "w": [
+   "Oxygen",
+   "Hydrogen",
+   "Methane"
+  ],
+  "why": "Venus: very thick CO₂ atmosphere."
+ },
+ {
+  "part": "facts",
+  "q": "The greenhouse effect is when…",
+  "a": "Certain gases trap heat in a planet’s atmosphere",
+  "w": [
+   "Plants grow in glass houses",
+   "The Sun gets hotter",
+   "A planet spins faster"
+  ],
+  "why": "Greenhouse effect: gases trap heat."
+ },
+ {
+  "part": "facts",
+  "q": "Which planet is an excellent example of an EXTREME greenhouse effect?",
+  "a": "Venus",
+  "w": [
+   "Mars",
+   "Mercury",
+   "Neptune"
+  ],
+  "why": "Venus."
+ },
+ {
+  "part": "facts",
+  "q": "The natural greenhouse effect…",
+  "a": "Helps keep Earth warm enough for life",
+  "w": [
+   "Makes Earth too hot for life",
+   "Only happens on Venus",
+   "Causes eclipses"
+  ],
+  "why": "Natural greenhouse effect keeps Earth warm."
+ },
+ {
+  "part": "facts",
+  "q": "The enhanced greenhouse effect is…",
+  "a": "Additional warming caused by increasing greenhouse gases",
+  "w": [
+   "The natural warming of Earth",
+   "Cooling caused by clouds",
+   "The warming of the Moon"
+  ],
+  "why": "Enhanced = extra warming from more greenhouse gases."
+ },
+ {
+  "part": "facts",
+  "q": "An atmosphere is…",
+  "a": "The layer of gases surrounding a planet",
+  "w": [
+   "A planet’s solid surface",
+   "A ring of ice",
+   "A planet’s orbit"
+  ],
+  "why": "Atmosphere: layer of gases around a planet."
+ },
+ {
+  "part": "facts",
+  "q": "Which planet has almost no atmosphere?",
+  "a": "Mercury",
+  "w": [
+   "Venus",
+   "Earth",
+   "Jupiter"
+  ],
+  "why": "Mercury: almost no atmosphere."
+ },
+ {
+  "part": "facts",
+  "q": "Earth’s atmosphere is mainly…",
+  "a": "Nitrogen and oxygen",
+  "w": [
+   "Carbon dioxide",
+   "Hydrogen and helium",
+   "Methane"
+  ],
+  "why": "Earth: nitrogen and oxygen."
+ },
+ {
+  "part": "facts",
+  "q": "Mars has…",
+  "a": "A thin carbon dioxide atmosphere",
+  "w": [
+   "A very thick carbon dioxide atmosphere",
+   "Mainly nitrogen and oxygen",
+   "Mainly hydrogen and helium"
+  ],
+  "why": "Mars: thin CO₂ atmosphere."
+ },
+ {
+  "part": "facts",
+  "q": "Jupiter’s and Saturn’s atmospheres are mainly…",
+  "a": "Hydrogen and helium",
+  "w": [
+   "Nitrogen and oxygen",
+   "Carbon dioxide",
+   "Methane only"
+  ],
+  "why": "Jupiter and Saturn: hydrogen and helium."
+ },
+ {
+  "part": "facts",
+  "q": "Uranus’s and Neptune’s atmospheres contain hydrogen, helium and…",
+  "a": "Methane",
+  "w": [
+   "Oxygen",
+   "Carbon dioxide",
+   "Nitrogen"
+  ],
+  "why": "Uranus and Neptune: hydrogen, helium and methane."
+ },
+ {
+  "part": "facts",
+  "q": "Which planet is the HOTTEST?",
+  "a": "Venus",
+  "w": [
+   "Mercury",
+   "Mars",
+   "Jupiter"
+  ],
+  "why": "Venus is the hottest planet."
+ },
+ {
+  "part": "facts",
+  "q": "Which planet has the COLDEST atmosphere?",
+  "a": "Uranus",
+  "w": [
+   "Neptune",
+   "Mars",
+   "Saturn"
+  ],
+  "why": "Coldest planetary atmosphere: Uranus."
+ },
+ {
+  "part": "facts",
+  "q": "Rotation is…",
+  "a": "A planet spinning around its own axis",
+  "w": [
+   "A planet traveling around the Sun",
+   "The path of a comet",
+   "The Moon’s phases"
+  ],
+  "why": "Rotation: spinning on its axis."
+ },
+ {
+  "part": "facts",
+  "q": "Revolution is…",
+  "a": "A planet traveling around the Sun",
+  "w": [
+   "A planet spinning on its axis",
+   "A moon spinning",
+   "A planet’s shadow"
+  ],
+  "why": "Revolution: traveling around the Sun."
+ },
+ {
+  "part": "facts",
+  "q": "About how long does Earth take to rotate once?",
+  "a": "About 24 hours",
+  "w": [
+   "About 365.25 days",
+   "About 29.5 days",
+   "About 27.3 days"
+  ],
+  "why": "Earth’s rotation ≈ 24 hours."
+ },
+ {
+  "part": "facts",
+  "q": "About how long does Earth take to revolve once around the Sun?",
+  "a": "About 365.25 days",
+  "w": [
+   "About 24 hours",
+   "About 29.5 days",
+   "About 165 years"
+  ],
+  "why": "Earth’s revolution ≈ 365.25 days."
+ },
+ {
+  "part": "facts",
+  "q": "Which planet has the shortest day (about 9.9 hours)?",
+  "a": "Jupiter",
+  "w": [
+   "Mercury",
+   "Earth",
+   "Venus"
+  ],
+  "why": "Jupiter has the fastest rotation."
+ },
+ {
+  "part": "facts",
+  "q": "About how long does Venus take to rotate once?",
+  "a": "About 243 Earth days",
+  "w": [
+   "About 24 hours",
+   "About 9.9 hours",
+   "About 165 Earth years"
+  ],
+  "why": "Venus rotates very slowly."
+ },
+ {
+  "part": "facts",
+  "q": "Which planet takes about 165 Earth years to orbit the Sun?",
+  "a": "Neptune",
+  "w": [
+   "Uranus",
+   "Saturn",
+   "Jupiter"
+  ],
+  "why": "Neptune’s year ≈ 165 Earth years."
+ },
+ {
+  "part": "facts",
+  "q": "Which planet has the slowest rotation?",
+  "a": "Venus",
+  "w": [
+   "Mercury",
+   "Mars",
+   "Neptune"
+  ],
+  "why": "Venus rotates slowest."
+ },
+ {
+  "part": "facts",
+  "q": "Which planet rotates in the opposite direction to most planets?",
+  "a": "Venus",
+  "w": [
+   "Earth",
+   "Jupiter",
+   "Neptune"
+  ],
+  "why": "Venus spins backward compared with most planets."
+ },
+ {
+  "part": "facts",
+  "q": "Early in the solar system, why were the planets near the Sun rocky?",
+  "a": "The region was very hot, so only materials with high melting and boiling points stayed solid",
+  "w": [
+   "It was very cold so ice formed",
+   "There was no gas at all",
+   "They were hit by many comets"
+  ],
+  "why": "Only high-melting-point materials stayed solid near the young Sun."
+ },
+ {
+  "part": "facts",
+  "q": "Why could the outer planets form water, ammonia and methane ices?",
+  "a": "Temperatures were lower farther from the young Sun",
+  "w": [
+   "They are closer to the Sun",
+   "They are made of rock",
+   "They have no gravity"
+  ],
+  "why": "Farther out it was cooler."
+ },
+ {
+  "part": "facts",
+  "q": "Why were the giant planets able to become so big?",
+  "a": "They gathered enormous amounts of gas and other materials",
+  "w": [
+   "They were hit by Earth",
+   "They were made from the Moon",
+   "They had no gravity"
+  ],
+  "why": "Giant planets gathered huge amounts of gas."
+ },
+ {
+  "part": "misc",
+  "q": "A moon is…",
+  "a": "A natural satellite that orbits a planet",
+  "w": [
+   "A small star",
+   "A planet that orbits another planet",
+   "A rock that burns in the atmosphere"
+  ],
+  "why": "A moon orbits a planet."
+ },
+ {
+  "part": "misc",
+  "q": "Which are Jupiter’s four famous large moons?",
+  "a": "Io, Europa, Ganymede and Callisto",
+  "w": [
+   "Phobos, Deimos, Titan and Triton",
+   "Io, Europa, Titan and Triton",
+   "Callisto, Phobos, Ganymede and Luna"
+  ],
+  "why": "Io, Europa, Ganymede, Callisto."
+ },
+ {
+  "part": "misc",
+  "q": "What is the largest moon in the solar system?",
+  "a": "Ganymede",
+  "w": [
+   "Io",
+   "Europa",
+   "Callisto"
+  ],
+  "why": "Ganymede is the largest moon."
+ },
+ {
+  "part": "misc",
+  "q": "Ganymede is a moon of which planet?",
+  "a": "Jupiter",
+  "w": [
+   "Saturn",
+   "Mars",
+   "Neptune"
+  ],
+  "why": "Ganymede orbits Jupiter."
+ },
+ {
+  "part": "misc",
+  "q": "Scientists believe liquid water could exist…",
+  "a": "Beneath the icy surfaces of some moons",
+  "w": [
+   "On the surface of Mercury",
+   "Inside the Sun",
+   "On every comet"
+  ],
+  "why": "Liquid water may exist beneath the ice of some moons."
+ },
+ {
+  "part": "misc",
+  "q": "What are Mars’s two small moons?",
+  "a": "Phobos and Deimos",
+  "w": [
+   "Io and Europa",
+   "Titan and Triton",
+   "Ganymede and Callisto"
+  ],
+  "why": "Mars has two small moons: Phobos and Deimos."
+ },
+ {
+  "part": "misc",
+  "q": "A ring system is…",
+  "a": "A giant spinning circle of cosmic debris (ice, rock and dust) around a planet",
+  "w": [
+   "A circle of stars",
+   "A ring of fire inside a planet",
+   "A solid metal band"
+  ],
+  "why": "Rings are millions of pieces of ice, rock and dust."
+ },
+ {
+  "part": "misc",
+  "q": "Planetary rings are made of…",
+  "a": "Millions of pieces of ice, rock and dust",
+  "w": [
+   "One solid ring",
+   "Liquid water",
+   "Only hydrogen gas"
+  ],
+  "why": "Ring pieces range from sand grain to mountain-size."
+ },
+ {
+  "part": "misc",
+  "q": "How big can the chunks in a ring system be?",
+  "a": "As small as grains of sand or as large as mountains",
+  "w": [
+   "Only as small as dust",
+   "Always planet-sized",
+   "Always the same size"
+  ],
+  "why": "Chunks vary from sand grains to mountains."
+ },
+ {
+  "part": "misc",
+  "q": "Which planets have rings?",
+  "a": "All four giant planets: Jupiter, Saturn, Uranus and Neptune",
+  "w": [
+   "Only Saturn",
+   "Earth and Mars",
+   "All eight planets"
+  ],
+  "why": "All four giant planets have rings."
+ },
+ {
+  "part": "misc",
+  "q": "Which planet has the brightest and most spectacular rings?",
+  "a": "Saturn",
+  "w": [
+   "Jupiter",
+   "Uranus",
+   "Neptune"
+  ],
+  "why": "Saturn’s rings are by far the brightest."
+ },
+ {
+  "part": "misc",
+  "q": "Scientists have found rings around tiny space rocks called…",
+  "a": "Minor planets",
+  "w": [
+   "Comets",
+   "Meteors",
+   "Moons of Mars"
+  ],
+  "why": "Rings were spotted around minor planets."
+ },
+ {
+  "part": "misc",
+  "q": "How did scientists spot rings around minor planets?",
+  "a": "By watching an object block a star",
+  "w": [
+   "By landing on them",
+   "By hearing radio noise",
+   "By looking at the Moon"
+  ],
+  "why": "They used an event where an object blocks a star."
+ },
+ {
+  "part": "misc",
+  "q": "A dwarf planet is…",
+  "a": "Similar to a planet but neither a planet nor a natural satellite",
+  "w": [
+   "A small moon",
+   "A tiny star",
+   "A large comet"
+  ],
+  "why": "Dwarf planets are neither planets nor satellites."
+ },
+ {
+  "part": "misc",
+  "q": "What do dwarf planets have in common with regular planets?",
+  "a": "They have enough mass and gravity to be almost round and orbit the Sun",
+  "w": [
+   "They have no gravity",
+   "They orbit planets",
+   "They make their own light"
+  ],
+  "why": "Dwarf planets orbit the Sun and are almost round."
+ },
+ {
+  "part": "misc",
+  "q": "How is a dwarf planet’s path different from a planet’s?",
+  "a": "It is shared with other objects like asteroids and comets",
+  "w": [
+   "It orbits Earth",
+   "It orbits Jupiter only",
+   "It does not move"
+  ],
+  "why": "Dwarf planet paths are characterized by other objects."
+ },
+ {
+  "part": "misc",
+  "q": "When was the term “dwarf planet” adopted?",
+  "a": "2006",
+  "w": [
+   "1906",
+   "1996",
+   "2026"
+  ],
+  "why": "Adopted in 2006."
+ },
+ {
+  "part": "misc",
+  "q": "Why was the term “dwarf planet” adopted?",
+  "a": "Other objects were discovered farther away than Neptune",
+  "w": [
+   "The Moon was discovered",
+   "Mercury shrank",
+   "Venus was found to be hotter"
+  ],
+  "why": "Discovery of objects beyond Neptune."
+ },
+ {
+  "part": "misc",
+  "q": "How many dwarf planets have been recognized through direct observation?",
+  "a": "Only five (though there are dozens)",
+  "w": [
+   "Exactly eight",
+   "Over one hundred",
+   "None"
+  ],
+  "why": "Dozens exist; only five recognized through direct observation."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is the smallest planet in the solar system?",
+  "a": "Mercury",
+  "w": [
+   "Jupiter",
+   "Saturn",
+   "Neptune"
+  ],
+  "why": "Mercury is the smallest planet in the solar system."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is the closest planet to the Sun?",
+  "a": "Mercury",
+  "w": [
+   "Jupiter",
+   "Saturn",
+   "Uranus"
+  ],
+  "why": "Mercury is the closest planet to the Sun."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has a rocky surface with many craters and almost no atmosphere?",
+  "a": "Mercury",
+  "w": [
+   "Earth",
+   "Neptune",
+   "Saturn"
+  ],
+  "why": "Mercury has a rocky surface with many craters and almost no atmosphere."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has extreme hot and cold temperatures?",
+  "a": "Mercury",
+  "w": [
+   "Jupiter",
+   "Uranus",
+   "Saturn"
+  ],
+  "why": "Mercury has extreme hot and cold temperatures."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is the hottest planet in the solar system?",
+  "a": "Venus",
+  "w": [
+   "Neptune",
+   "Earth",
+   "Mercury"
+  ],
+  "why": "Venus is the hottest planet in the solar system."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has a very thick atmosphere mainly of carbon dioxide?",
+  "a": "Venus",
+  "w": [
+   "Jupiter",
+   "Mars",
+   "Earth"
+  ],
+  "why": "Venus has a very thick atmosphere mainly of carbon dioxide."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has a very strong greenhouse effect?",
+  "a": "Venus",
+  "w": [
+   "Mercury",
+   "Saturn",
+   "Neptune"
+  ],
+  "why": "Venus has a very strong greenhouse effect."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet spins very slowly, in the opposite direction to most planets?",
+  "a": "Venus",
+  "w": [
+   "Saturn",
+   "Jupiter",
+   "Uranus"
+  ],
+  "why": "Venus spins very slowly, in the opposite direction to most planets."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is the second planet from the Sun?",
+  "a": "Venus",
+  "w": [
+   "Uranus",
+   "Neptune",
+   "Saturn"
+  ],
+  "why": "Venus is the second planet from the Sun."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is the only known planet with life?",
+  "a": "Earth",
+  "w": [
+   "Uranus",
+   "Venus",
+   "Saturn"
+  ],
+  "why": "Earth is the only known planet with life."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has liquid water on its surface?",
+  "a": "Earth",
+  "w": [
+   "Mercury",
+   "Saturn",
+   "Neptune"
+  ],
+  "why": "Earth has liquid water on its surface."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has an atmosphere rich in nitrogen and oxygen?",
+  "a": "Earth",
+  "w": [
+   "Mercury",
+   "Neptune",
+   "Venus"
+  ],
+  "why": "Earth has an atmosphere rich in nitrogen and oxygen."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has exactly one natural moon?",
+  "a": "Earth",
+  "w": [
+   "Venus",
+   "Saturn",
+   "Mercury"
+  ],
+  "why": "Earth has exactly one natural moon."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is our home planet and the third planet from the Sun?",
+  "a": "Earth",
+  "w": [
+   "Neptune",
+   "Jupiter",
+   "Mars"
+  ],
+  "why": "Earth is our home planet and the third planet from the Sun."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is known as the Red Planet?",
+  "a": "Mars",
+  "w": [
+   "Jupiter",
+   "Saturn",
+   "Venus"
+  ],
+  "why": "Mars is known as the Red Planet."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has a rocky surface with iron-rich dust?",
+  "a": "Mars",
+  "w": [
+   "Saturn",
+   "Venus",
+   "Earth"
+  ],
+  "why": "Mars has a rocky surface with iron-rich dust."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has two small moons, Phobos and Deimos?",
+  "a": "Mars",
+  "w": [
+   "Jupiter",
+   "Mercury",
+   "Uranus"
+  ],
+  "why": "Mars has two small moons, Phobos and Deimos."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is studied by scientists for signs of past life?",
+  "a": "Mars",
+  "w": [
+   "Jupiter",
+   "Uranus",
+   "Earth"
+  ],
+  "why": "Mars is studied by scientists for signs of past life."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has a thin carbon dioxide atmosphere?",
+  "a": "Mars",
+  "w": [
+   "Jupiter",
+   "Saturn",
+   "Mercury"
+  ],
+  "why": "Mars has a thin carbon dioxide atmosphere."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is the largest planet in the solar system?",
+  "a": "Jupiter",
+  "w": [
+   "Uranus",
+   "Earth",
+   "Neptune"
+  ],
+  "why": "Jupiter is the largest planet in the solar system."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has a huge storm called the Great Red Spot?",
+  "a": "Jupiter",
+  "w": [
+   "Neptune",
+   "Venus",
+   "Saturn"
+  ],
+  "why": "Jupiter has a huge storm called the Great Red Spot."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has the fastest rotation (shortest day, about 9.9 hours)?",
+  "a": "Jupiter",
+  "w": [
+   "Earth",
+   "Mercury",
+   "Uranus"
+  ],
+  "why": "Jupiter has the fastest rotation (shortest day, about 9.9 hours)."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has the strongest surface gravity of the eight planets?",
+  "a": "Jupiter",
+  "w": [
+   "Saturn",
+   "Mercury",
+   "Mars"
+  ],
+  "why": "Jupiter has the strongest surface gravity of the eight planets."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has about 318 times Earth’s mass?",
+  "a": "Jupiter",
+  "w": [
+   "Mercury",
+   "Earth",
+   "Mars"
+  ],
+  "why": "Jupiter has about 318 times Earth’s mass."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is famous for its beautiful rings?",
+  "a": "Saturn",
+  "w": [
+   "Mercury",
+   "Neptune",
+   "Uranus"
+  ],
+  "why": "Saturn is famous for its beautiful rings."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has an average density lower than water?",
+  "a": "Saturn",
+  "w": [
+   "Venus",
+   "Neptune",
+   "Mercury"
+  ],
+  "why": "Saturn has an average density lower than water."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has the brightest and most spectacular rings of all?",
+  "a": "Saturn",
+  "w": [
+   "Mars",
+   "Neptune",
+   "Uranus"
+  ],
+  "why": "Saturn has the brightest and most spectacular rings of all."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is the sixth planet from the Sun?",
+  "a": "Saturn",
+  "w": [
+   "Mars",
+   "Mercury",
+   "Jupiter"
+  ],
+  "why": "Saturn is the sixth planet from the Sun."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet rotates on its side?",
+  "a": "Uranus",
+  "w": [
+   "Saturn",
+   "Venus",
+   "Earth"
+  ],
+  "why": "Uranus rotates on its side."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has the coldest planetary atmosphere?",
+  "a": "Uranus",
+  "w": [
+   "Earth",
+   "Mercury",
+   "Neptune"
+  ],
+  "why": "Uranus has the coldest planetary atmosphere."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has a blue-green colour because of methane gas?",
+  "a": "Uranus",
+  "w": [
+   "Earth",
+   "Mercury",
+   "Mars"
+  ],
+  "why": "Uranus has a blue-green colour because of methane gas."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is the seventh planet from the Sun?",
+  "a": "Uranus",
+  "w": [
+   "Neptune",
+   "Mercury",
+   "Venus"
+  ],
+  "why": "Uranus is the seventh planet from the Sun."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is the farthest planet from the Sun?",
+  "a": "Neptune",
+  "w": [
+   "Venus",
+   "Saturn",
+   "Mercury"
+  ],
+  "why": "Neptune is the farthest planet from the Sun."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet has very strong winds and a deep blue colour?",
+  "a": "Neptune",
+  "w": [
+   "Mercury",
+   "Uranus",
+   "Mars"
+  ],
+  "why": "Neptune has very strong winds and a deep blue colour."
+ },
+ {
+  "part": "planets",
+  "q": "Which planet is the eighth planet from the Sun?",
+  "a": "Neptune",
+  "w": [
+   "Saturn",
+   "Jupiter",
+   "Venus"
+  ],
+  "why": "Neptune is the eighth planet from the Sun."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Mercury?",
+  "a": "It is the smallest planet.",
+  "w": [
+   "It has the Great Red Spot.",
+   "It has very strong gravity.",
+   "It has one natural moon."
+  ],
+  "why": "Mercury: It is the smallest planet."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Mercury?",
+  "a": "It is the closest planet to the Sun.",
+  "w": [
+   "It has water, ammonia and methane deep inside.",
+   "It has rings and moons.",
+   "It is the only known planet with life."
+  ],
+  "why": "Mercury: It is the closest planet to the Sun."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Mercury?",
+  "a": "It has almost no atmosphere.",
+  "w": [
+   "It is a gas giant.",
+   "It is an ice giant.",
+   "It is the largest planet."
+  ],
+  "why": "Mercury: It has almost no atmosphere."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Mercury?",
+  "a": "It has a rocky surface with many craters.",
+  "w": [
+   "It spins very slowly in the opposite direction to most planets.",
+   "It is the largest planet.",
+   "It is a gas giant."
+  ],
+  "why": "Mercury: It has a rocky surface with many craters."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Mercury?",
+  "a": "It has extreme hot and cold temperatures.",
+  "w": [
+   "It has one natural moon.",
+   "It is the hottest planet.",
+   "It is called the Red Planet."
+  ],
+  "why": "Mercury: It has extreme hot and cold temperatures."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Venus?",
+  "a": "It is the hottest planet.",
+  "w": [
+   "It is deep blue because of methane.",
+   "It is the farthest planet from the Sun.",
+   "It is famous for its rings."
+  ],
+  "why": "Venus: It is the hottest planet."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Venus?",
+  "a": "It has a thick carbon dioxide atmosphere.",
+  "w": [
+   "It has two small moons.",
+   "It is the smallest planet.",
+   "It has one natural moon."
+  ],
+  "why": "Venus: It has a thick carbon dioxide atmosphere."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Venus?",
+  "a": "It has a very strong greenhouse effect.",
+  "w": [
+   "It has liquid water on its surface.",
+   "It is the largest planet.",
+   "It is deep blue because of methane."
+  ],
+  "why": "Venus: It has a very strong greenhouse effect."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Venus?",
+  "a": "It spins very slowly in the opposite direction to most planets.",
+  "w": [
+   "It has a low average density, lower than water.",
+   "It is an ice giant.",
+   "It is famous for its rings."
+  ],
+  "why": "Venus: It spins very slowly in the opposite direction to most planets."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Venus?",
+  "a": "It is a rocky planet.",
+  "w": [
+   "It has extreme hot and cold temperatures.",
+   "It is the closest planet to the Sun.",
+   "It is the only known planet with life."
+  ],
+  "why": "Venus: It is a rocky planet."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Earth?",
+  "a": "It is the only known planet with life.",
+  "w": [
+   "It has a very strong greenhouse effect.",
+   "It has the Great Red Spot.",
+   "It is called the Red Planet."
+  ],
+  "why": "Earth: It is the only known planet with life."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Earth?",
+  "a": "It has liquid water on its surface.",
+  "w": [
+   "It is the smallest planet.",
+   "It has rings and moons.",
+   "It has a low average density, lower than water."
+  ],
+  "why": "Earth: It has liquid water on its surface."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Earth?",
+  "a": "It has one natural moon.",
+  "w": [
+   "It has a thin atmosphere.",
+   "It has very strong winds.",
+   "It has two small moons."
+  ],
+  "why": "Earth: It has one natural moon."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Earth?",
+  "a": "It has an atmosphere rich in nitrogen and oxygen.",
+  "w": [
+   "It is the largest planet.",
+   "It has almost no atmosphere.",
+   "It has a very strong greenhouse effect."
+  ],
+  "why": "Earth: It has an atmosphere rich in nitrogen and oxygen."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Earth?",
+  "a": "It is a rocky planet.",
+  "w": [
+   "It is famous for its rings.",
+   "It is an ice giant.",
+   "It spins very slowly in the opposite direction to most planets."
+  ],
+  "why": "Earth: It is a rocky planet."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Mars?",
+  "a": "It is called the Red Planet.",
+  "w": [
+   "It is the smallest planet.",
+   "It has a low average density, lower than water.",
+   "It has an atmosphere rich in nitrogen and oxygen."
+  ],
+  "why": "Mars: It is called the Red Planet."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Mars?",
+  "a": "It has two small moons.",
+  "w": [
+   "It has an atmosphere rich in nitrogen and oxygen.",
+   "It has a low average density, lower than water.",
+   "It has the Great Red Spot."
+  ],
+  "why": "Mars: It has two small moons."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Mars?",
+  "a": "It has a thin atmosphere.",
+  "w": [
+   "It is the hottest planet.",
+   "It is famous for its rings.",
+   "It has the fastest rotation."
+  ],
+  "why": "Mars: It has a thin atmosphere."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Mars?",
+  "a": "It has very cold temperatures.",
+  "w": [
+   "It has very strong winds.",
+   "It is famous for its rings.",
+   "It is the hottest planet."
+  ],
+  "why": "Mars: It has very cold temperatures."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Mars?",
+  "a": "It is a rocky planet.",
+  "w": [
+   "It is deep blue because of methane.",
+   "It is the largest planet.",
+   "It has a thick carbon dioxide atmosphere."
+  ],
+  "why": "Mars: It is a rocky planet."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Jupiter?",
+  "a": "It is the largest planet.",
+  "w": [
+   "It is an ice giant.",
+   "It has extreme hot and cold temperatures.",
+   "It is a rocky planet."
+  ],
+  "why": "Jupiter: It is the largest planet."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Jupiter?",
+  "a": "It is a gas giant.",
+  "w": [
+   "It has a very strong greenhouse effect.",
+   "It has very strong winds.",
+   "It has a low average density, lower than water."
+  ],
+  "why": "Jupiter: It is a gas giant."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Jupiter?",
+  "a": "It has the Great Red Spot.",
+  "w": [
+   "It has a very strong greenhouse effect.",
+   "It has water, ammonia and methane deep inside.",
+   "It has a thick carbon dioxide atmosphere."
+  ],
+  "why": "Jupiter: It has the Great Red Spot."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Jupiter?",
+  "a": "It has the fastest rotation.",
+  "w": [
+   "It is the hottest planet.",
+   "It has water, ammonia and methane deep inside.",
+   "It is an ice giant."
+  ],
+  "why": "Jupiter: It has the fastest rotation."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Jupiter?",
+  "a": "It has very strong gravity.",
+  "w": [
+   "It has very cold temperatures.",
+   "It has a thick carbon dioxide atmosphere.",
+   "It rotates on its side."
+  ],
+  "why": "Jupiter: It has very strong gravity."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Jupiter?",
+  "a": "It is mainly hydrogen and helium.",
+  "w": [
+   "It has one natural moon.",
+   "It has two small moons.",
+   "It has a low average density, lower than water."
+  ],
+  "why": "Jupiter: It is mainly hydrogen and helium."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Saturn?",
+  "a": "It is famous for its rings.",
+  "w": [
+   "It has almost no atmosphere.",
+   "It has an atmosphere rich in nitrogen and oxygen.",
+   "It is the closest planet to the Sun."
+  ],
+  "why": "Saturn: It is famous for its rings."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Saturn?",
+  "a": "It is a gas giant.",
+  "w": [
+   "It has a rocky surface with many craters.",
+   "It is the closest planet to the Sun.",
+   "It has a thin atmosphere."
+  ],
+  "why": "Saturn: It is a gas giant."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Saturn?",
+  "a": "It has a low average density, lower than water.",
+  "w": [
+   "It spins very slowly in the opposite direction to most planets.",
+   "It has a very strong greenhouse effect.",
+   "It rotates on its side."
+  ],
+  "why": "Saturn: It has a low average density, lower than water."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Saturn?",
+  "a": "It is mainly hydrogen and helium.",
+  "w": [
+   "It is an ice giant.",
+   "It has one natural moon.",
+   "It spins very slowly in the opposite direction to most planets."
+  ],
+  "why": "Saturn: It is mainly hydrogen and helium."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Uranus?",
+  "a": "It is an ice giant.",
+  "w": [
+   "It has an atmosphere rich in nitrogen and oxygen.",
+   "It is the farthest planet from the Sun.",
+   "It is a gas giant."
+  ],
+  "why": "Uranus: It is an ice giant."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Uranus?",
+  "a": "It rotates on its side.",
+  "w": [
+   "It has two small moons.",
+   "It is a rocky planet.",
+   "It has a thin atmosphere."
+  ],
+  "why": "Uranus: It rotates on its side."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Uranus?",
+  "a": "It is blue-green because of methane.",
+  "w": [
+   "It is the hottest planet.",
+   "It is mainly hydrogen and helium.",
+   "It has almost no atmosphere."
+  ],
+  "why": "Uranus: It is blue-green because of methane."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Uranus?",
+  "a": "It has water, ammonia and methane deep inside.",
+  "w": [
+   "It has extreme hot and cold temperatures.",
+   "It has a very strong greenhouse effect.",
+   "It has two small moons."
+  ],
+  "why": "Uranus: It has water, ammonia and methane deep inside."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Uranus?",
+  "a": "It has rings and moons.",
+  "w": [
+   "It has very cold temperatures.",
+   "It has the Great Red Spot.",
+   "It has very strong winds."
+  ],
+  "why": "Uranus: It has rings and moons."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Neptune?",
+  "a": "It is an ice giant.",
+  "w": [
+   "It is a gas giant.",
+   "It has almost no atmosphere.",
+   "It spins very slowly in the opposite direction to most planets."
+  ],
+  "why": "Neptune: It is an ice giant."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Neptune?",
+  "a": "It is the farthest planet from the Sun.",
+  "w": [
+   "It has a thick carbon dioxide atmosphere.",
+   "It is mainly hydrogen and helium.",
+   "It is the smallest planet."
+  ],
+  "why": "Neptune: It is the farthest planet from the Sun."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Neptune?",
+  "a": "It has very strong winds.",
+  "w": [
+   "It has almost no atmosphere.",
+   "It spins very slowly in the opposite direction to most planets.",
+   "It has an atmosphere rich in nitrogen and oxygen."
+  ],
+  "why": "Neptune: It has very strong winds."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Neptune?",
+  "a": "It is deep blue because of methane.",
+  "w": [
+   "It is called the Red Planet.",
+   "It has a very strong greenhouse effect.",
+   "It is the closest planet to the Sun."
+  ],
+  "why": "Neptune: It is deep blue because of methane."
+ },
+ {
+  "part": "planets",
+  "q": "Which statement is TRUE about Neptune?",
+  "a": "It has rings and moons.",
+  "w": [
+   "It is the closest planet to the Sun.",
+   "It is the hottest planet.",
+   "It is a rocky planet."
+  ],
+  "why": "Neptune: It has rings and moons."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the mass of Mercury is about…",
+  "a": "0.055",
+  "w": [
+   "0.107",
+   "95",
+   "14.5"
+  ],
+  "why": "Mercury: 0.055 × Earth’s mass."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the gravity of Mercury is about…",
+  "a": "0.38",
+  "w": [
+   "1.00",
+   "0.90",
+   "2.53"
+  ],
+  "why": "Mercury: gravity 0.38 × Earth’s."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the mass of Venus is about…",
+  "a": "0.815",
+  "w": [
+   "1.00",
+   "318",
+   "0.107"
+  ],
+  "why": "Venus: 0.815 × Earth’s mass."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the gravity of Venus is about…",
+  "a": "0.90",
+  "w": [
+   "1.14",
+   "0.89",
+   "1.00"
+  ],
+  "why": "Venus: gravity 0.90 × Earth’s."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the mass of Mars is about…",
+  "a": "0.107",
+  "w": [
+   "95",
+   "0.055",
+   "14.5"
+  ],
+  "why": "Mars: 0.107 × Earth’s mass."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the gravity of Mars is about…",
+  "a": "0.38",
+  "w": [
+   "1.06",
+   "2.53",
+   "0.89"
+  ],
+  "why": "Mars: gravity 0.38 × Earth’s."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the mass of Jupiter is about…",
+  "a": "318",
+  "w": [
+   "0.055",
+   "17.1",
+   "95"
+  ],
+  "why": "Jupiter: 318 × Earth’s mass."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the gravity of Jupiter is about…",
+  "a": "2.53",
+  "w": [
+   "1.14",
+   "0.38",
+   "1.06"
+  ],
+  "why": "Jupiter: gravity 2.53 × Earth’s."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the mass of Saturn is about…",
+  "a": "95",
+  "w": [
+   "0.055",
+   "14.5",
+   "1.00"
+  ],
+  "why": "Saturn: 95 × Earth’s mass."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the gravity of Saturn is about…",
+  "a": "1.06",
+  "w": [
+   "1.00",
+   "0.90",
+   "0.38"
+  ],
+  "why": "Saturn: gravity 1.06 × Earth’s."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the mass of Uranus is about…",
+  "a": "14.5",
+  "w": [
+   "0.055",
+   "0.107",
+   "318"
+  ],
+  "why": "Uranus: 14.5 × Earth’s mass."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the gravity of Uranus is about…",
+  "a": "0.89",
+  "w": [
+   "1.00",
+   "0.38",
+   "0.90"
+  ],
+  "why": "Uranus: gravity 0.89 × Earth’s."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the mass of Neptune is about…",
+  "a": "17.1",
+  "w": [
+   "14.5",
+   "1.00",
+   "95"
+  ],
+  "why": "Neptune: 17.1 × Earth’s mass."
+ },
+ {
+  "part": "compare",
+  "q": "Compared with Earth (1.00), the gravity of Neptune is about…",
+  "a": "1.14",
+  "w": [
+   "0.38",
+   "2.53",
+   "0.89"
+  ],
+  "why": "Neptune: gravity 1.14 × Earth’s."
+ },
+ {
+  "part": "compare",
+  "q": "Which TWO planets have gravity of about 0.38 compared with Earth?",
+  "a": "Mercury and Mars",
+  "w": [
+   "Venus and Uranus",
+   "Jupiter and Saturn",
+   "Neptune and Venus"
+  ],
+  "why": "Mercury and Mars: 0.38."
+ },
+ {
+  "part": "compare",
+  "q": "Which planets have LESS gravity than Earth?",
+  "a": "Mercury, Venus, Mars and Uranus",
+  "w": [
+   "Jupiter, Saturn and Neptune",
+   "Mercury and Jupiter only",
+   "Venus, Saturn and Neptune"
+  ],
+  "why": "Gravity < 1.00: Mercury .38, Venus .90, Mars .38, Uranus .89."
+ },
+ {
+  "part": "compare",
+  "q": "Which planets have MORE gravity than Earth?",
+  "a": "Jupiter, Saturn and Neptune",
+  "w": [
+   "Mercury, Venus and Mars",
+   "Venus, Uranus and Mars",
+   "Mercury, Mars and Neptune"
+  ],
+  "why": "Gravity > 1.00: Jupiter 2.53, Saturn 1.06, Neptune 1.14."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet has the strongest gravity?",
+  "a": "Jupiter",
+  "w": [
+   "Saturn",
+   "Neptune",
+   "Earth"
+  ],
+  "why": "Jupiter 2.53."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet has the least mass?",
+  "a": "Mercury",
+  "w": [
+   "Mars",
+   "Venus",
+   "Earth"
+  ],
+  "why": "Mercury: 0.055 of Earth’s mass."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet has the most mass?",
+  "a": "Jupiter",
+  "w": [
+   "Saturn",
+   "Neptune",
+   "Uranus"
+  ],
+  "why": "Jupiter: 318 × Earth."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet has more mass: Uranus or Neptune?",
+  "a": "Neptune (17.1)",
+  "w": [
+   "Uranus (14.5)",
+   "They are equal",
+   "Saturn (95)"
+  ],
+  "why": "Neptune 17.1 > Uranus 14.5."
+ },
+ {
+  "part": "compare",
+  "q": "Which has more mass: Mars or Mercury?",
+  "a": "Mars (0.107)",
+  "w": [
+   "Mercury (0.055)",
+   "They are equal",
+   "Venus (0.815)"
+  ],
+  "why": "Mars 0.107 > Mercury 0.055."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet has about 95 times Earth’s mass?",
+  "a": "Saturn",
+  "w": [
+   "Jupiter",
+   "Neptune",
+   "Uranus"
+  ],
+  "why": "Saturn: 95."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet’s mass is about 0.815 of Earth’s?",
+  "a": "Venus",
+  "w": [
+   "Mars",
+   "Mercury",
+   "Neptune"
+  ],
+  "why": "Venus: 0.815."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 60 N on Earth. About how much does it weigh on Mars?",
+  "a": "22.8 N",
+  "w": [
+   "53.4 N",
+   "54 N",
+   "151.8 N"
+  ],
+  "why": "60 × 0.38 = 22.8 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 100 N on Earth. About how much does it weigh on Mercury?",
+  "a": "38 N",
+  "w": [
+   "114 N",
+   "90 N",
+   "106 N"
+  ],
+  "why": "100 × 0.38 = 38 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 100 N on Earth. About how much does it weigh on Jupiter?",
+  "a": "253 N",
+  "w": [
+   "89 N",
+   "114 N",
+   "106 N"
+  ],
+  "why": "100 × 2.53 = 253 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 50 N on Earth. About how much does it weigh on Mars?",
+  "a": "19 N",
+  "w": [
+   "45 N",
+   "57 N",
+   "44.5 N"
+  ],
+  "why": "50 × 0.38 = 19 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 200 N on Earth. About how much does it weigh on Venus?",
+  "a": "180 N",
+  "w": [
+   "76 N",
+   "228 N",
+   "506 N"
+  ],
+  "why": "200 × 0.90 = 180 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 100 N on Earth. About how much does it weigh on Neptune?",
+  "a": "114 N",
+  "w": [
+   "106 N",
+   "253 N",
+   "90 N"
+  ],
+  "why": "100 × 1.14 = 114 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 100 N on Earth. About how much does it weigh on Saturn?",
+  "a": "106 N",
+  "w": [
+   "114 N",
+   "89 N",
+   "90 N"
+  ],
+  "why": "100 × 1.06 = 106 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 100 N on Earth. About how much does it weigh on Uranus?",
+  "a": "89 N",
+  "w": [
+   "106 N",
+   "38 N",
+   "253 N"
+  ],
+  "why": "100 × 0.89 = 89 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 50 N on Earth. About how much does it weigh on Jupiter?",
+  "a": "126.5 N",
+  "w": [
+   "57 N",
+   "19 N",
+   "45 N"
+  ],
+  "why": "50 × 2.53 = 126.5 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 200 N on Earth. About how much does it weigh on Mercury?",
+  "a": "76 N",
+  "w": [
+   "228 N",
+   "180 N",
+   "506 N"
+  ],
+  "why": "200 × 0.38 = 76 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 300 N on Earth. About how much does it weigh on Mars?",
+  "a": "114 N",
+  "w": [
+   "270 N",
+   "759 N",
+   "318 N"
+  ],
+  "why": "300 × 0.38 = 114 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 40 N on Earth. About how much does it weigh on Neptune?",
+  "a": "45.6 N",
+  "w": [
+   "15.2 N",
+   "42.4 N",
+   "101.2 N"
+  ],
+  "why": "40 × 1.14 = 45.6 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 10 N on Earth. About how much does it weigh on Jupiter?",
+  "a": "25.3 N",
+  "w": [
+   "8.9 N",
+   "10.6 N",
+   "3.8 N"
+  ],
+  "why": "10 × 2.53 = 25.3 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 500 N on Earth. About how much does it weigh on Venus?",
+  "a": "450 N",
+  "w": [
+   "530 N",
+   "570 N",
+   "190 N"
+  ],
+  "why": "500 × 0.90 = 450 N."
+ },
+ {
+  "part": "compare",
+  "q": "An object weighs 38 N on Mercury. About how much does it weigh on Earth?",
+  "a": "100 N",
+  "w": [
+   "14.4 N",
+   "38 N",
+   "0.38 N"
+  ],
+  "why": "38 ÷ 0.38 = 100 N."
+ },
+ {
+  "part": "compare",
+  "q": "On which planet would the same object weigh the MOST?",
+  "a": "Jupiter",
+  "w": [
+   "Mars",
+   "Mercury",
+   "Uranus"
+  ],
+  "why": "Jupiter’s gravity is 2.53, the greatest."
+ },
+ {
+  "part": "compare",
+  "q": "On which planet would the same object weigh the LEAST (of Mercury, Venus, Earth, Mars)?",
+  "a": "Mercury or Mars (both 0.38)",
+  "w": [
+   "Venus",
+   "Earth",
+   "Jupiter"
+  ],
+  "why": "Gravity 0.38 on Mercury and Mars."
+ },
+ {
+  "part": "compare",
+  "q": "Your mass on Mars compared with Earth is…",
+  "a": "The same",
+  "w": [
+   "About 38% of it",
+   "About 2.5 times",
+   "Zero"
+  ],
+  "why": "Mass stays the same; weight changes."
+ },
+ {
+  "part": "compare",
+  "q": "The diameter of Mercury is about…",
+  "a": "4,879 km",
+  "w": [
+   "50,724 km",
+   "116,460 km",
+   "12,742 km"
+  ],
+  "why": "Mercury: 4,879 km."
+ },
+ {
+  "part": "compare",
+  "q": "Mercury’s average distance from the Sun is about…",
+  "a": "57.9 million km",
+  "w": [
+   "1,433.5 million km",
+   "149.6 million km",
+   "227.9 million km"
+  ],
+  "why": "Mercury: 57.9 million km."
+ },
+ {
+  "part": "compare",
+  "q": "The diameter of Venus is about…",
+  "a": "12,104 km",
+  "w": [
+   "50,724 km",
+   "139,820 km",
+   "49,244 km"
+  ],
+  "why": "Venus: 12,104 km."
+ },
+ {
+  "part": "compare",
+  "q": "Venus’s average distance from the Sun is about…",
+  "a": "108.2 million km",
+  "w": [
+   "149.6 million km",
+   "227.9 million km",
+   "778.6 million km"
+  ],
+  "why": "Venus: 108.2 million km."
+ },
+ {
+  "part": "compare",
+  "q": "The diameter of Earth is about…",
+  "a": "12,742 km",
+  "w": [
+   "50,724 km",
+   "6,779 km",
+   "12,104 km"
+  ],
+  "why": "Earth: 12,742 km."
+ },
+ {
+  "part": "compare",
+  "q": "Earth’s average distance from the Sun is about…",
+  "a": "149.6 million km",
+  "w": [
+   "2,872.5 million km",
+   "778.6 million km",
+   "108.2 million km"
+  ],
+  "why": "Earth: 149.6 million km."
+ },
+ {
+  "part": "compare",
+  "q": "The diameter of Mars is about…",
+  "a": "6,779 km",
+  "w": [
+   "12,104 km",
+   "139,820 km",
+   "49,244 km"
+  ],
+  "why": "Mars: 6,779 km."
+ },
+ {
+  "part": "compare",
+  "q": "Mars’s average distance from the Sun is about…",
+  "a": "227.9 million km",
+  "w": [
+   "1,433.5 million km",
+   "149.6 million km",
+   "108.2 million km"
+  ],
+  "why": "Mars: 227.9 million km."
+ },
+ {
+  "part": "compare",
+  "q": "The diameter of Jupiter is about…",
+  "a": "139,820 km",
+  "w": [
+   "12,104 km",
+   "49,244 km",
+   "6,779 km"
+  ],
+  "why": "Jupiter: 139,820 km."
+ },
+ {
+  "part": "compare",
+  "q": "Jupiter’s average distance from the Sun is about…",
+  "a": "778.6 million km",
+  "w": [
+   "149.6 million km",
+   "57.9 million km",
+   "2,872.5 million km"
+  ],
+  "why": "Jupiter: 778.6 million km."
+ },
+ {
+  "part": "compare",
+  "q": "The diameter of Saturn is about…",
+  "a": "116,460 km",
+  "w": [
+   "12,742 km",
+   "12,104 km",
+   "4,879 km"
+  ],
+  "why": "Saturn: 116,460 km."
+ },
+ {
+  "part": "compare",
+  "q": "Saturn’s average distance from the Sun is about…",
+  "a": "1,433.5 million km",
+  "w": [
+   "227.9 million km",
+   "4,495.1 million km",
+   "149.6 million km"
+  ],
+  "why": "Saturn: 1,433.5 million km."
+ },
+ {
+  "part": "compare",
+  "q": "The diameter of Uranus is about…",
+  "a": "50,724 km",
+  "w": [
+   "12,104 km",
+   "6,779 km",
+   "116,460 km"
+  ],
+  "why": "Uranus: 50,724 km."
+ },
+ {
+  "part": "compare",
+  "q": "Uranus’s average distance from the Sun is about…",
+  "a": "2,872.5 million km",
+  "w": [
+   "1,433.5 million km",
+   "778.6 million km",
+   "227.9 million km"
+  ],
+  "why": "Uranus: 2,872.5 million km."
+ },
+ {
+  "part": "compare",
+  "q": "The diameter of Neptune is about…",
+  "a": "49,244 km",
+  "w": [
+   "116,460 km",
+   "12,742 km",
+   "139,820 km"
+  ],
+  "why": "Neptune: 49,244 km."
+ },
+ {
+  "part": "compare",
+  "q": "Neptune’s average distance from the Sun is about…",
+  "a": "4,495.1 million km",
+  "w": [
+   "227.9 million km",
+   "149.6 million km",
+   "57.9 million km"
+  ],
+  "why": "Neptune: 4,495.1 million km."
+ },
+ {
+  "part": "compare",
+  "q": "Which is larger in diameter: Uranus or Neptune?",
+  "a": "Uranus",
+  "w": [
+   "Neptune",
+   "They are exactly equal",
+   "Neither: both are the same as Earth"
+  ],
+  "why": "Uranus 50,724 km vs Neptune 49,244 km."
+ },
+ {
+  "part": "compare",
+  "q": "Which is larger in diameter: Venus or Earth?",
+  "a": "Earth",
+  "w": [
+   "Venus",
+   "They are exactly equal",
+   "Neither: both are the same as Earth"
+  ],
+  "why": "Earth 12,742 km vs Venus 12,104 km."
+ },
+ {
+  "part": "compare",
+  "q": "Which is larger in diameter: Saturn or Jupiter?",
+  "a": "Jupiter",
+  "w": [
+   "Saturn",
+   "They are exactly equal",
+   "Neither: both are the same as Earth"
+  ],
+  "why": "Jupiter 139,820 km vs Saturn 116,460 km."
+ },
+ {
+  "part": "compare",
+  "q": "Which is larger in diameter: Mars or Mercury?",
+  "a": "Mars",
+  "w": [
+   "Mercury",
+   "They are exactly equal",
+   "Neither: both are the same as Earth"
+  ],
+  "why": "Mars 6,779 km vs Mercury 4,879 km."
+ },
+ {
+  "part": "compare",
+  "q": "Which is larger in diameter: Earth or Mars?",
+  "a": "Earth",
+  "w": [
+   "Mars",
+   "They are exactly equal",
+   "Neither: both are the same as Earth"
+  ],
+  "why": "Earth 12,742 km vs Mars 6,779 km."
+ },
+ {
+  "part": "compare",
+  "q": "Which is larger in diameter: Saturn or Uranus?",
+  "a": "Saturn",
+  "w": [
+   "Uranus",
+   "They are exactly equal",
+   "Neither: both are the same as Earth"
+  ],
+  "why": "Saturn 116,460 km vs Uranus 50,724 km."
+ },
+ {
+  "part": "compare",
+  "q": "Which is farther from the Sun: Venus or Mars?",
+  "a": "Mars",
+  "w": [
+   "Venus",
+   "They are the same distance",
+   "Neither; both are closer than Mercury"
+  ],
+  "why": "Mars 227.9 vs Venus 108.2 million km."
+ },
+ {
+  "part": "compare",
+  "q": "Which is farther from the Sun: Saturn or Uranus?",
+  "a": "Uranus",
+  "w": [
+   "Saturn",
+   "They are the same distance",
+   "Neither; both are closer than Mercury"
+  ],
+  "why": "Uranus 2,872.5 vs Saturn 1,433.5 million km."
+ },
+ {
+  "part": "compare",
+  "q": "Which is farther from the Sun: Earth or Jupiter?",
+  "a": "Jupiter",
+  "w": [
+   "Earth",
+   "They are the same distance",
+   "Neither; both are closer than Mercury"
+  ],
+  "why": "Jupiter 778.6 vs Earth 149.6 million km."
+ },
+ {
+  "part": "compare",
+  "q": "Which is farther from the Sun: Uranus or Neptune?",
+  "a": "Neptune",
+  "w": [
+   "Uranus",
+   "They are the same distance",
+   "Neither; both are closer than Mercury"
+  ],
+  "why": "Neptune 4,495.1 vs Uranus 2,872.5 million km."
+ },
+ {
+  "part": "compare",
+  "q": "Which is farther from the Sun: Mercury or Venus?",
+  "a": "Venus",
+  "w": [
+   "Mercury",
+   "They are the same distance",
+   "Neither; both are closer than Mercury"
+  ],
+  "why": "Venus 108.2 vs Mercury 57.9 million km."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet has the largest diameter?",
+  "a": "Jupiter (139,820 km)",
+  "w": [
+   "Saturn (116,460 km)",
+   "Neptune (49,244 km)",
+   "Earth (12,742 km)"
+  ],
+  "why": "Jupiter is the largest."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet has the smallest diameter?",
+  "a": "Mercury (4,879 km)",
+  "w": [
+   "Mars (6,779 km)",
+   "Venus (12,104 km)",
+   "Earth (12,742 km)"
+  ],
+  "why": "Mercury is the smallest."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet is closest to the Sun (57.9 million km)?",
+  "a": "Mercury",
+  "w": [
+   "Venus",
+   "Earth",
+   "Mars"
+  ],
+  "why": "Mercury is closest."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet is farthest from the Sun (4,495.1 million km)?",
+  "a": "Neptune",
+  "w": [
+   "Uranus",
+   "Saturn",
+   "Jupiter"
+  ],
+  "why": "Neptune is farthest."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet is closest to Earth in diameter?",
+  "a": "Venus (12,104 km)",
+  "w": [
+   "Mars (6,779 km)",
+   "Mercury (4,879 km)",
+   "Neptune (49,244 km)"
+  ],
+  "why": "Venus 12,104 km vs Earth 12,742 km."
+ },
+ {
+  "part": "compare",
+  "q": "Which two planets are closest to each other in diameter (about 50,000 km)?",
+  "a": "Uranus and Neptune",
+  "w": [
+   "Jupiter and Saturn",
+   "Venus and Earth",
+   "Mars and Mercury"
+  ],
+  "why": "Uranus 50,724 km, Neptune 49,244 km."
+ },
+ {
+  "part": "compare",
+  "q": "The Sun-to-Earth average distance is about…",
+  "a": "149.6 million km",
+  "w": [
+   "108.2 million km",
+   "227.9 million km",
+   "778.6 million km"
+  ],
+  "why": "Earth: 149.6 million km."
+ },
+ {
+  "part": "compare",
+  "q": "An object has a mass of 10 g and a volume of 2 cm³. What is its density?",
+  "a": "5 g/cm³",
+  "w": [
+   "1 g/cm³",
+   "6 g/cm³",
+   "20 g/cm³"
+  ],
+  "why": "Density = mass ÷ volume = 10 ÷ 2 = 5."
+ },
+ {
+  "part": "compare",
+  "q": "An object has a mass of 20 g and a volume of 4 cm³. What is its density?",
+  "a": "5 g/cm³",
+  "w": [
+   "1 g/cm³",
+   "25 g/cm³",
+   "6 g/cm³"
+  ],
+  "why": "Density = mass ÷ volume = 20 ÷ 4 = 5."
+ },
+ {
+  "part": "compare",
+  "q": "An object has a mass of 12 g and a volume of 3 cm³. What is its density?",
+  "a": "4 g/cm³",
+  "w": [
+   "25 g/cm³",
+   "10 g/cm³",
+   "8 g/cm³"
+  ],
+  "why": "Density = mass ÷ volume = 12 ÷ 3 = 4."
+ },
+ {
+  "part": "compare",
+  "q": "An object has a mass of 30 g and a volume of 5 cm³. What is its density?",
+  "a": "6 g/cm³",
+  "w": [
+   "60 g/cm³",
+   "25 g/cm³",
+   "1 g/cm³"
+  ],
+  "why": "Density = mass ÷ volume = 30 ÷ 5 = 6."
+ },
+ {
+  "part": "compare",
+  "q": "An object has a mass of 8 g and a volume of 4 cm³. What is its density?",
+  "a": "2 g/cm³",
+  "w": [
+   "60 g/cm³",
+   "4 g/cm³",
+   "12 g/cm³"
+  ],
+  "why": "Density = mass ÷ volume = 8 ÷ 4 = 2."
+ },
+ {
+  "part": "compare",
+  "q": "An object has a mass of 100 g and a volume of 20 cm³. What is its density?",
+  "a": "5 g/cm³",
+  "w": [
+   "12 g/cm³",
+   "4 g/cm³",
+   "1 g/cm³"
+  ],
+  "why": "Density = mass ÷ volume = 100 ÷ 20 = 5."
+ },
+ {
+  "part": "compare",
+  "q": "An object has a mass of 6 g and a volume of 3 cm³. What is its density?",
+  "a": "2 g/cm³",
+  "w": [
+   "8 g/cm³",
+   "6 g/cm³",
+   "4 g/cm³"
+  ],
+  "why": "Density = mass ÷ volume = 6 ÷ 3 = 2."
+ },
+ {
+  "part": "compare",
+  "q": "An object has a mass of 50 g and a volume of 10 cm³. What is its density?",
+  "a": "5 g/cm³",
+  "w": [
+   "1 g/cm³",
+   "25 g/cm³",
+   "2 g/cm³"
+  ],
+  "why": "Density = mass ÷ volume = 50 ÷ 10 = 5."
+ },
+ {
+  "part": "compare",
+  "q": "Which planet has the LOWEST average density?",
+  "a": "Saturn (lower than water)",
+  "w": [
+   "Earth",
+   "Mercury",
+   "Venus"
+  ],
+  "why": "Saturn is mainly hydrogen and helium."
+ },
+ {
+  "part": "compare",
+  "q": "Which would FLOAT in an imaginary ocean big enough to hold it?",
+  "a": "Saturn",
+  "w": [
+   "Earth",
+   "Mercury",
+   "Mars"
+  ],
+  "why": "Saturn’s density is lower than water."
+ },
+ {
+  "part": "compare",
+  "q": "Why is Earth’s density high?",
+  "a": "It contains large amounts of rock and metal",
+  "w": [
+   "It is mostly hydrogen",
+   "It is mostly ice",
+   "It has no mass"
+  ],
+  "why": "Rock and metal are dense."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right AFTER New Moon?",
+  "a": "Waxing Crescent",
+  "w": [
+   "Waning Gibbous",
+   "First Quarter",
+   "Full Moon"
+  ],
+  "why": "…New Moon → Waxing Crescent."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right BEFORE New Moon?",
+  "a": "Waning Crescent",
+  "w": [
+   "Waxing Crescent",
+   "First Quarter",
+   "Waning Gibbous"
+  ],
+  "why": "…Waning Crescent → New Moon."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right AFTER Waxing Crescent?",
+  "a": "First Quarter",
+  "w": [
+   "Waning Gibbous",
+   "Full Moon",
+   "Waxing Gibbous"
+  ],
+  "why": "…Waxing Crescent → First Quarter."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right BEFORE Waxing Crescent?",
+  "a": "New Moon",
+  "w": [
+   "Waning Crescent",
+   "First Quarter",
+   "Waning Gibbous"
+  ],
+  "why": "…New Moon → Waxing Crescent."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right AFTER First Quarter?",
+  "a": "Waxing Gibbous",
+  "w": [
+   "Third Quarter",
+   "New Moon",
+   "Waxing Crescent"
+  ],
+  "why": "…First Quarter → Waxing Gibbous."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right BEFORE First Quarter?",
+  "a": "Waxing Crescent",
+  "w": [
+   "Waxing Gibbous",
+   "Full Moon",
+   "Third Quarter"
+  ],
+  "why": "…Waxing Crescent → First Quarter."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right AFTER Waxing Gibbous?",
+  "a": "Full Moon",
+  "w": [
+   "Third Quarter",
+   "Waning Crescent",
+   "Waxing Crescent"
+  ],
+  "why": "…Waxing Gibbous → Full Moon."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right BEFORE Waxing Gibbous?",
+  "a": "First Quarter",
+  "w": [
+   "Waning Gibbous",
+   "Waxing Crescent",
+   "New Moon"
+  ],
+  "why": "…First Quarter → Waxing Gibbous."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right AFTER Full Moon?",
+  "a": "Waning Gibbous",
+  "w": [
+   "Waxing Gibbous",
+   "Waning Crescent",
+   "Waxing Crescent"
+  ],
+  "why": "…Full Moon → Waning Gibbous."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right BEFORE Full Moon?",
+  "a": "Waxing Gibbous",
+  "w": [
+   "Waning Gibbous",
+   "Waning Crescent",
+   "Waxing Crescent"
+  ],
+  "why": "…Waxing Gibbous → Full Moon."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right AFTER Waning Gibbous?",
+  "a": "Third Quarter",
+  "w": [
+   "Waning Crescent",
+   "New Moon",
+   "Waxing Gibbous"
+  ],
+  "why": "…Waning Gibbous → Third Quarter."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right BEFORE Waning Gibbous?",
+  "a": "Full Moon",
+  "w": [
+   "Third Quarter",
+   "Waning Crescent",
+   "First Quarter"
+  ],
+  "why": "…Full Moon → Waning Gibbous."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right AFTER Third Quarter?",
+  "a": "Waning Crescent",
+  "w": [
+   "Waxing Gibbous",
+   "First Quarter",
+   "Waxing Crescent"
+  ],
+  "why": "…Third Quarter → Waning Crescent."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right BEFORE Third Quarter?",
+  "a": "Waning Gibbous",
+  "w": [
+   "New Moon",
+   "Waning Crescent",
+   "Waxing Crescent"
+  ],
+  "why": "…Waning Gibbous → Third Quarter."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right AFTER Waning Crescent?",
+  "a": "New Moon",
+  "w": [
+   "First Quarter",
+   "Full Moon",
+   "Waxing Crescent"
+  ],
+  "why": "…Waning Crescent → New Moon."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes right BEFORE Waning Crescent?",
+  "a": "Third Quarter",
+  "w": [
+   "First Quarter",
+   "Full Moon",
+   "Waning Gibbous"
+  ],
+  "why": "…Third Quarter → Waning Crescent."
+ },
+ {
+  "part": "phases",
+  "q": "In the lunar cycle, New Moon is phase number…",
+  "a": "1",
+  "w": [
+   "4",
+   "7",
+   "2"
+  ],
+  "why": "1. New Moon."
+ },
+ {
+  "part": "phases",
+  "q": "In the lunar cycle, Waxing Crescent is phase number…",
+  "a": "2",
+  "w": [
+   "4",
+   "6",
+   "1"
+  ],
+  "why": "2. Waxing Crescent."
+ },
+ {
+  "part": "phases",
+  "q": "In the lunar cycle, First Quarter is phase number…",
+  "a": "3",
+  "w": [
+   "1",
+   "5",
+   "4"
+  ],
+  "why": "3. First Quarter."
+ },
+ {
+  "part": "phases",
+  "q": "In the lunar cycle, Waxing Gibbous is phase number…",
+  "a": "4",
+  "w": [
+   "6",
+   "5",
+   "3"
+  ],
+  "why": "4. Waxing Gibbous."
+ },
+ {
+  "part": "phases",
+  "q": "In the lunar cycle, Full Moon is phase number…",
+  "a": "5",
+  "w": [
+   "4",
+   "1",
+   "2"
+  ],
+  "why": "5. Full Moon."
+ },
+ {
+  "part": "phases",
+  "q": "In the lunar cycle, Waning Gibbous is phase number…",
+  "a": "6",
+  "w": [
+   "8",
+   "1",
+   "4"
+  ],
+  "why": "6. Waning Gibbous."
+ },
+ {
+  "part": "phases",
+  "q": "In the lunar cycle, Third Quarter is phase number…",
+  "a": "7",
+  "w": [
+   "8",
+   "1",
+   "2"
+  ],
+  "why": "7. Third Quarter."
+ },
+ {
+  "part": "phases",
+  "q": "In the lunar cycle, Waning Crescent is phase number…",
+  "a": "8",
+  "w": [
+   "5",
+   "3",
+   "2"
+  ],
+  "why": "8. Waning Crescent."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase is the FIRST (number 1) in the lunar cycle?",
+  "a": "New Moon",
+  "w": [
+   "Full Moon",
+   "First Quarter",
+   "Waxing Crescent"
+  ],
+  "why": "1. New Moon."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase is number 5 in the lunar cycle?",
+  "a": "Full Moon",
+  "w": [
+   "New Moon",
+   "Waxing Gibbous",
+   "Third Quarter"
+  ],
+  "why": "5. Full Moon."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase is number 8, the last one before a new cycle?",
+  "a": "Waning Crescent",
+  "w": [
+   "Waning Gibbous",
+   "Third Quarter",
+   "Waxing Crescent"
+  ],
+  "why": "8. Waning Crescent."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase is number 3?",
+  "a": "First Quarter",
+  "w": [
+   "Third Quarter",
+   "Waxing Crescent",
+   "Full Moon"
+  ],
+  "why": "3. First Quarter."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase is number 7?",
+  "a": "Third Quarter (Last Quarter)",
+  "w": [
+   "First Quarter",
+   "Waning Crescent",
+   "Waxing Gibbous"
+  ],
+  "why": "7. Third Quarter."
+ },
+ {
+  "part": "phases",
+  "q": "How many phases are waxing and how many are waning (not counting New or Full Moon or the Quarters)?",
+  "a": "Two waxing (crescent, gibbous) and two waning (gibbous, crescent)",
+  "w": [
+   "Four waxing and none waning",
+   "One waxing and three waning",
+   "Three waxing and one waning"
+  ],
+  "why": "Waxing Crescent, Waxing Gibbous; Waning Gibbous, Waning Crescent."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes between Waxing Crescent and Waxing Gibbous?",
+  "a": "First Quarter",
+  "w": [
+   "Full Moon",
+   "New Moon",
+   "Third Quarter"
+  ],
+  "why": "Waxing Crescent → First Quarter → Waxing Gibbous."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes between Waning Gibbous and Waning Crescent?",
+  "a": "Third Quarter",
+  "w": [
+   "First Quarter",
+   "Full Moon",
+   "New Moon"
+  ],
+  "why": "Waning Gibbous → Third Quarter → Waning Crescent."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes between Waxing Gibbous and Waning Gibbous?",
+  "a": "Full Moon",
+  "w": [
+   "New Moon",
+   "First Quarter",
+   "Third Quarter"
+  ],
+  "why": "Waxing Gibbous → Full Moon → Waning Gibbous."
+ },
+ {
+  "part": "phases",
+  "q": "Which phase comes between Waning Crescent and Waxing Crescent?",
+  "a": "New Moon",
+  "w": [
+   "Full Moon",
+   "First Quarter",
+   "Third Quarter"
+  ],
+  "why": "Waning Crescent → New Moon → Waxing Crescent."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is between Sun and Earth. What do we see from Earth?",
+  "a": "New Moon",
+  "w": [
+   "Full Moon",
+   "First Quarter",
+   "Waning Gibbous"
+  ],
+  "why": "between Sun and Earth → New Moon."
+ },
+ {
+  "part": "wax",
+  "q": "Moon phase: New Moon. Where is the Moon?",
+  "a": "Between Sun and Earth",
+  "w": [
+   "At the next right-angle position",
+   "Moving away from Full Moon",
+   "On the opposite side of Earth from the Sun"
+  ],
+  "why": "New Moon: between Sun and Earth."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is moving away from New Moon. What do we see from Earth?",
+  "a": "Waxing Crescent",
+  "w": [
+   "Full Moon",
+   "Waning Gibbous",
+   "New Moon"
+  ],
+  "why": "moving away from New Moon → Waxing Crescent."
+ },
+ {
+  "part": "wax",
+  "q": "Moon phase: Waxing Crescent. Where is the Moon?",
+  "a": "Moving away from New Moon",
+  "w": [
+   "Moving toward New Moon",
+   "At a right angle from Sun and Earth",
+   "On the opposite side of Earth from the Sun"
+  ],
+  "why": "Waxing Crescent: moving away from New Moon."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is at a right angle from Sun and Earth. What do we see from Earth?",
+  "a": "First Quarter",
+  "w": [
+   "Waning Gibbous",
+   "Waning Crescent",
+   "Waxing Gibbous"
+  ],
+  "why": "at a right angle from Sun and Earth → First Quarter."
+ },
+ {
+  "part": "wax",
+  "q": "Moon phase: First Quarter. Where is the Moon?",
+  "a": "At a right angle from Sun and Earth",
+  "w": [
+   "Moving toward New Moon",
+   "At the next right-angle position",
+   "Moving away from Full Moon"
+  ],
+  "why": "First Quarter: at a right angle from Sun and Earth."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is moving toward Full Moon. What do we see from Earth?",
+  "a": "Waxing Gibbous",
+  "w": [
+   "Third Quarter",
+   "Waxing Crescent",
+   "Waning Gibbous"
+  ],
+  "why": "moving toward Full Moon → Waxing Gibbous."
+ },
+ {
+  "part": "wax",
+  "q": "Moon phase: Waxing Gibbous. Where is the Moon?",
+  "a": "Moving toward Full Moon",
+  "w": [
+   "Moving away from Full Moon",
+   "Moving toward New Moon",
+   "At a right angle from Sun and Earth"
+  ],
+  "why": "Waxing Gibbous: moving toward Full Moon."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is on the opposite side of Earth from the Sun. What do we see from Earth?",
+  "a": "Full Moon",
+  "w": [
+   "First Quarter",
+   "Third Quarter",
+   "Waxing Gibbous"
+  ],
+  "why": "on the opposite side of Earth from the Sun → Full Moon."
+ },
+ {
+  "part": "wax",
+  "q": "Moon phase: Full Moon. Where is the Moon?",
+  "a": "On the opposite side of Earth from the Sun",
+  "w": [
+   "Moving toward New Moon",
+   "Moving away from Full Moon",
+   "Moving away from New Moon"
+  ],
+  "why": "Full Moon: on the opposite side of Earth from the Sun."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is moving away from Full Moon. What do we see from Earth?",
+  "a": "Waning Gibbous",
+  "w": [
+   "First Quarter",
+   "Waxing Crescent",
+   "Full Moon"
+  ],
+  "why": "moving away from Full Moon → Waning Gibbous."
+ },
+ {
+  "part": "wax",
+  "q": "Moon phase: Waning Gibbous. Where is the Moon?",
+  "a": "Moving away from Full Moon",
+  "w": [
+   "On the opposite side of Earth from the Sun",
+   "At a right angle from Sun and Earth",
+   "Moving toward New Moon"
+  ],
+  "why": "Waning Gibbous: moving away from Full Moon."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is at the next right-angle position. What do we see from Earth?",
+  "a": "Third Quarter",
+  "w": [
+   "Waxing Gibbous",
+   "Waxing Crescent",
+   "Waning Crescent"
+  ],
+  "why": "at the next right-angle position → Third Quarter."
+ },
+ {
+  "part": "wax",
+  "q": "Moon phase: Third Quarter. Where is the Moon?",
+  "a": "At the next right-angle position",
+  "w": [
+   "On the opposite side of Earth from the Sun",
+   "Between Sun and Earth",
+   "Moving toward New Moon"
+  ],
+  "why": "Third Quarter: at the next right-angle position."
+ },
+ {
+  "part": "wax",
+  "q": "The Moon is moving toward New Moon. What do we see from Earth?",
+  "a": "Waning Crescent",
+  "w": [
+   "New Moon",
+   "Full Moon",
+   "Waxing Gibbous"
+  ],
+  "why": "moving toward New Moon → Waning Crescent."
+ },
+ {
+  "part": "wax",
+  "q": "Moon phase: Waning Crescent. Where is the Moon?",
+  "a": "Moving toward New Moon",
+  "w": [
+   "Between Sun and Earth",
+   "On the opposite side of Earth from the Sun",
+   "At the next right-angle position"
+  ],
+  "why": "Waning Crescent: moving toward New Moon."
+ },
+ {
+  "part": "phases",
+  "q": "The Moon is in the First Quarter phase. About how long has it been since New Moon?",
+  "a": "About one week",
+  "w": [
+   "About two weeks",
+   "About three weeks",
+   "About four weeks"
+  ],
+  "why": "First Quarter is about one week after New Moon."
+ },
+ {
+  "part": "phases",
+  "q": "The Moon is in the Full Moon phase. About how long has it been since New Moon?",
+  "a": "About two weeks",
+  "w": [
+   "About one week",
+   "About three weeks",
+   "About four weeks"
+  ],
+  "why": "Full Moon is about two weeks after New Moon."
+ },
+ {
+  "part": "phases",
+  "q": "The Moon is in the Third Quarter phase. About how long has it been since New Moon?",
+  "a": "About three weeks",
+  "w": [
+   "About one week",
+   "About two weeks",
+   "About four weeks"
+  ],
+  "why": "Third Quarter is about three weeks after New Moon."
+ },
+ {
+  "part": "cycle",
+  "q": "If the full phase cycle is about 29.5 days, about how many days from New Moon to Full Moon?",
+  "a": "About 14–15 days (two weeks)",
+  "w": [
+   "About 7 days",
+   "About 21–22 days",
+   "About 29 days"
+  ],
+  "why": "Full Moon is about halfway through the cycle."
+ },
+ {
+  "part": "cycle",
+  "q": "Roughly how many days between First Quarter and Third Quarter?",
+  "a": "About two weeks (about half the cycle)",
+  "w": [
+   "About one day",
+   "About one week",
+   "About a month"
+  ],
+  "why": "First Quarter is week 1, Third Quarter is week 3."
+ },
+ {
+  "part": "eclipse",
+  "q": "A lunar eclipse can only happen at Full Moon. True or false?",
+  "a": "True: Earth must be between the Sun and Moon",
+  "w": [
+   "False: it happens at New Moon",
+   "False: it happens at First Quarter",
+   "False: it happens at Third Quarter"
+  ],
+  "why": "A lunar eclipse can only happen at Full Moon."
+ },
+ {
+  "part": "eclipse",
+  "q": "A solar eclipse can only happen at New Moon. True or false?",
+  "a": "True: the Moon must be between the Sun and Earth",
+  "w": [
+   "False: it happens at Full Moon",
+   "False: it happens at First Quarter",
+   "False: it happens at Waning Gibbous"
+  ],
+  "why": "A solar eclipse can only happen at New Moon."
+ },
+ {
+  "part": "eclipse",
+  "q": "A solar eclipse is paired with which Moon phase?",
+  "a": "New Moon",
+  "w": [
+   "Full Moon",
+   "First Quarter",
+   "Waning Crescent"
+  ],
+  "why": "Solar eclipse happens at New Moon."
+ },
+ {
+  "part": "eclipse",
+  "q": "A lunar eclipse is paired with which Moon phase?",
+  "a": "Full Moon",
+  "w": [
+   "New Moon",
+   "First Quarter",
+   "Waning Crescent"
+  ],
+  "why": "Lunar eclipse happens at Full Moon."
+ },
+ {
+  "part": "small",
+  "q": "Which space object is made of rock and metal and is usually the larger rocky object?",
+  "a": "Asteroid",
+  "w": [
+   "Comet",
+   "Meteoroid",
+   "Meteor"
+  ],
+  "why": "Asteroid: rock and metal; usually larger rocky objects."
+ },
+ {
+  "part": "small",
+  "q": "Which space object is made of ice, dust and rock and can develop a glowing tail?",
+  "a": "Comet",
+  "w": [
+   "Asteroid",
+   "Meteoroid",
+   "Meteorite"
+  ],
+  "why": "Comet: ice, dust and rock; can develop a glowing tail."
+ },
+ {
+  "part": "small",
+  "q": "Which space object is a small piece of rock or metal that can become a meteor?",
+  "a": "Meteoroid",
+  "w": [
+   "Asteroid",
+   "Comet",
+   "Meteorite"
+  ],
+  "why": "Meteoroid: small pieces of rock or metal; can become a meteor."
+ }
+];
+
+/* ---------- HELPERS ---------- */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+document.getElementById('header-sub').textContent =
+  cards.length + ' study cards · ' + questions.length + ' quiz questions';
+
+/* ---------- STUDY CARDS ---------- */
+let deck = cards.slice();
+let idx = 0, flipped = false;
+const cardEl = document.getElementById('card');
+
+function renderCard(){
+  const c = deck[idx];
+  document.getElementById('front-text').textContent = c.term;
+  document.getElementById('back-text').textContent = c.def;
+  document.getElementById('face-part').textContent = PART_LABEL[c.part];
+  document.getElementById('back-part').textContent = PART_LABEL[c.part];
+  document.getElementById('flash-count').textContent = (idx+1) + ' / ' + deck.length;
+  document.getElementById('flash-fill').style.width = (((idx+1)/deck.length)*100) + '%';
+  flipped = false;
+  cardEl.classList.remove('flipped');
+}
+// snap back to the front before swapping text so the next answer never flashes
+function goToCard(n){
+  if(flipped){
+    cardEl.classList.add('no-transition');
+    cardEl.classList.remove('flipped');
+    flipped = false;
+    void cardEl.offsetWidth;
+    idx = n; renderCard();
+    void cardEl.offsetWidth;
+    cardEl.classList.remove('no-transition');
+  } else { idx = n; renderCard(); }
+}
+function toggleFlip(){ flipped = !flipped; cardEl.classList.toggle('flipped', flipped); }
+document.getElementById('card-wrap').addEventListener('click', toggleFlip);
+document.getElementById('flip-btn').addEventListener('click', e => { e.stopPropagation(); toggleFlip(); });
+document.getElementById('next-btn').addEventListener('click', () => goToCard((idx+1)%deck.length));
+document.getElementById('prev-btn').addEventListener('click', () => goToCard((idx-1+deck.length)%deck.length));
+document.getElementById('shuffle-btn').addEventListener('click', () => { deck = shuffle(deck); goToCard(0); });
+renderCard();
+
+/* ---------- SCOREBOARD STORAGE ---------- */
+const SCORE_KEY = 'latin-scores-science2';
+const NAME_KEY = 'latin-player-name';
+
+function getPlayerName(){
+  let name = null;
+  try{ name = localStorage.getItem(NAME_KEY); }catch(e){}
+  if(!name){
+    name = (prompt('What\'s your name? (shown on the scoreboard)') || 'Player').trim().slice(0,24) || 'Player';
+    try{ localStorage.setItem(NAME_KEY, name); }catch(e){}
+  }
+  return name;
+}
+function setPlayerName(){
+  let current = '';
+  try{ current = localStorage.getItem(NAME_KEY) || ''; }catch(e){}
+  const name = (prompt('Enter your name for the scoreboard:', current) || current || 'Player').trim().slice(0,24) || 'Player';
+  try{ localStorage.setItem(NAME_KEY, name); }catch(e){}
+  document.getElementById('player-name-display').textContent = name;
+}
+function loadScores(){
+  try{ return JSON.parse(localStorage.getItem(SCORE_KEY) || '[]'); }catch(e){ return []; }
+}
+function saveScore(name, correct, total, percent, mode){
+  const scores = loadScores();
+  const now = new Date();
+  scores.push({
+    name, correct, total, percent, mode,
+    ts: now.getTime(),
+    date: now.toLocaleDateString(),
+    time: now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+  });
+  while(scores.length > 50) scores.shift();
+  try{ localStorage.setItem(SCORE_KEY, JSON.stringify(scores)); }catch(e){}
+}
+const MODE_LABEL = Object.assign({master:'Master Quiz', quick:'Quick Mix', all:'Everything'}, Object.fromEntries(Object.keys(PART_LABEL).map(k => [k, PART_LABEL[k].replace(' · ', ': ')])));
+function renderScoreboard(){
+  const content = document.getElementById('scores-content');
+  const scores = loadScores();
+  if(scores.length === 0){
+    content.innerHTML = '<div class="score-empty">No quiz attempts logged yet on this device.<br>Finish a quiz to appear here.</div>';
+    return;
+  }
+  const sorted = scores.slice().sort((a,b) => b.percent - a.percent || (b.ts||0) - (a.ts||0));
+  let current = '';
+  try{ current = localStorage.getItem(NAME_KEY) || ''; }catch(e){}
+  const rows = sorted.slice(0,20).map(s => (
+    '<tr class="' + (s.name === current ? 'you' : '') + '">' +
+      '<td>' + escapeHtml(s.name) + '</td>' +
+      '<td>' + s.correct + ' / ' + s.total + '</td>' +
+      '<td class="score-percent">' + s.percent + '%</td>' +
+      '<td>' + escapeHtml(MODE_LABEL[s.mode] || '') + '</td>' +
+      '<td>' + s.date + '</td>' +
+      '<td>' + (s.time || '&mdash;') + '</td>' +
+    '</tr>'
+  )).join('');
+  content.innerHTML =
+    '<table class="score-table"><thead><tr>' +
+    '<th>Name</th><th>Score</th><th>%</th><th>Quiz</th><th>Date</th><th>Time</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+/* ---------- QUIZ ---------- */
+let qDeck = [], qIdx = 0, qCorrect = 0, qAnswered = 0, qMode = 'all', qLocked = false, qMissed = [];
+const setupEl = document.getElementById('quiz-setup');
+const playEl = document.getElementById('quiz-play');
+const doneEl = document.getElementById('quiz-done');
+const optionsEl = document.getElementById('options');
+const feedbackEl = document.getElementById('quiz-feedback');
+const nextBtn = document.getElementById('quiz-next');
+
+const MASTER_SIZE = 50, QUICK_SIZE = 20;
+function questionsFor(mode){
+  if(mode === 'all') return questions.slice();
+  if(mode === 'master') return shuffle(questions.slice()).slice(0, MASTER_SIZE);
+  if(mode === 'quick') return shuffle(questions.slice()).slice(0, QUICK_SIZE);
+  return questions.filter(q => q.part === mode);
+}
+// build the quiz menu from the data so the counts are always right
+(function buildMenu(){
+  const list = document.getElementById('mode-list');
+  [["master", "Master Quiz (random mix)"], ["quick", "Quick Mix (20 random)"], ["all", "Everything"], ["moon", "Part 1: The Moon: Basics"], ["phases", "Part 2: The Eight Phases"], ["wax", "Part 3: Waxing, Waning & Positions"], ["cycle", "Part 4: Cycle Length, Shape & the Daytime Moon"], ["eclipse", "Part 5: Eclipses"], ["small", "Part 6: Asteroids, Comets & Meteoroids"], ["planets", "Part 7: The Eight Planets"], ["compare", "Part 8: Comparing Planets: Mass, Gravity & Density"], ["facts", "Part 9: Planet Facts, Atmospheres & Greenhouse Effect"], ["misc", "Part 10: Moons, Rings & Dwarf Planets"]].forEach((m,i) => {
+    const b = document.createElement('button');
+    b.className = 'mode-pick' + (i === 0 ? ' primary-pick' : '');
+    b.textContent = m[1] + ' — ' + (m[0]==='master' ? MASTER_SIZE : m[0]==='quick' ? QUICK_SIZE : questionsFor(m[0]).length) + ' questions';
+    b.addEventListener('click', () => { getPlayerName(); startQuiz(m[0]); });
+    list.appendChild(b);
+  });
+})();
+
+function startQuiz(mode){
+  qMode = mode;
+  qDeck = shuffle(questionsFor(mode));
+  qIdx = 0; qCorrect = 0; qAnswered = 0; qMissed = [];
+  setupEl.style.display = 'none';
+  doneEl.style.display = 'none';
+  playEl.style.display = '';
+  document.getElementById('quiz-score').textContent = 'Score: 0 correct / 0 answered';
+  document.getElementById('player-name-display').textContent = getPlayerName();
+  renderQuestion();
+}
+function renderQuestion(){
+  const q = qDeck[qIdx];
+  document.getElementById('quiz-part').textContent = PART_LABEL[q.part];
+  document.getElementById('quiz-q').textContent = q.q;
+  document.getElementById('quiz-count').textContent = (qIdx+1) + ' / ' + qDeck.length;
+  document.getElementById('quiz-fill').style.width = (((qIdx+1)/qDeck.length)*100) + '%';
+  feedbackEl.textContent = '';
+  feedbackEl.className = 'feedback';
+  nextBtn.style.display = 'none';
+  optionsEl.innerHTML = '';
+  qLocked = false;
+  shuffle([q.a].concat(q.w)).forEach((text, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.setAttribute('data-text', text);
+    b.innerHTML = '<span class="key">' + 'ABCD'[i] + '</span> ' + escapeHtml(text);
+    b.addEventListener('click', () => choose(b));
+    optionsEl.appendChild(b);
+  });
+}
+function choose(btn){
+  if(qLocked) return;
+  qLocked = true;
+  const q = qDeck[qIdx];
+  const picked = btn.getAttribute('data-text');
+  const ok = picked === q.a;
+  qAnswered++;
+  Array.prototype.forEach.call(optionsEl.children, b => {
+    b.disabled = true;
+    if(b.getAttribute('data-text') === q.a) b.classList.add('right');
+  });
+  if(ok){
+    qCorrect++;
+    feedbackEl.textContent = 'Correct! ' + q.why;
+    feedbackEl.className = 'feedback correct';
+  } else {
+    btn.classList.add('wrong');
+    qMissed.push(q);
+    feedbackEl.textContent = 'Not quite. ' + q.why;
+    feedbackEl.className = 'feedback wrong';
+  }
+  document.getElementById('quiz-score').textContent = 'Score: ' + qCorrect + ' correct / ' + qAnswered + ' answered';
+  nextBtn.textContent = qIdx + 1 >= qDeck.length ? 'See results' : 'Next';
+  nextBtn.style.display = '';
+  nextBtn.focus();
+}
+nextBtn.addEventListener('click', () => {
+  if(!qLocked) return;          // ignore clicks before an answer is chosen
+  qLocked = false;
+  qIdx++;
+  if(qIdx >= qDeck.length){ finishQuiz(); return; }
+  renderQuestion();
+});
+// keys 1-4 or A-D pick an answer; Enter moves on
+document.addEventListener('keydown', e => {
+  if(playEl.style.display === 'none' || quizView.style.display === 'none') return;
+  if(e.key === 'Enter' && qLocked){
+    // preventDefault stops the focused Next button from also firing its own
+    // click, which would skip a question
+    e.preventDefault();
+    nextBtn.click();
+    return;
+  }
+  const k = '1234abcd'.indexOf(e.key.toLowerCase());
+  if(k !== -1 && !qLocked){
+    const b = optionsEl.children[k % 4];
+    if(b) b.click();
+  }
+});
+function scoreMessage(p){
+  if(p >= 100) return {title:'Perfect score!', msg:'Every answer correct. You really know the Moon and the planets.'};
+  if(p >= 90)  return {title:'Excellent work!', msg:'Nearly flawless. Just a detail or two to polish.'};
+  if(p >= 80)  return {title:'Great job!', msg:'Solid understanding. Review the ones you missed and you will have them locked in.'};
+  if(p >= 70)  return {title:'Good effort!', msg:'You are on the right track. A bit more practice and these will stick.'};
+  return {title:'Keep practicing!', msg:'Go back through the study cards, then try the quiz again. You will improve fast.'};
+}
+function finishQuiz(){
+  const percent = Math.round((qCorrect / qDeck.length) * 100);
+  saveScore(getPlayerName(), qCorrect, qDeck.length, percent, qMode);
+  const m = scoreMessage(percent);
+  playEl.style.display = 'none';
+  doneEl.style.display = '';
+  document.getElementById('done-percent').textContent = percent + '% correct (' + qCorrect + ' of ' + qDeck.length + ')';
+  document.getElementById('done-title').textContent = m.title;
+  document.getElementById('done-msg').textContent = m.msg;
+  const missedEl = document.getElementById('done-missed');
+  if(qMissed.length){
+    missedEl.innerHTML = '<strong style="color:var(--gold-bright);">Review these:</strong>' +
+      '<ul style="margin:8px 0 0;padding-left:20px;line-height:1.6;">' +
+      qMissed.map(q => '<li>' + escapeHtml(q.q) + '<br><em>' + escapeHtml(q.a) + '</em></li>').join('') +
+      '</ul>';
+  } else { missedEl.innerHTML = ''; }
+}
+document.getElementById('done-restart').addEventListener('click', () => startQuiz(qMode));
+document.getElementById('done-menu').addEventListener('click', () => {
+  doneEl.style.display = 'none'; playEl.style.display = 'none'; setupEl.style.display = '';
+});
+document.getElementById('change-name-btn').addEventListener('click', setPlayerName);
+
+/* ---------- MODE SWITCH ---------- */
+const btnFlash = document.getElementById('btn-flash');
+const btnQuiz = document.getElementById('btn-quiz');
+const btnScores = document.getElementById('btn-scores');
+const flashView = document.getElementById('flash-view');
+const quizView = document.getElementById('quiz-view');
+const scoresView = document.getElementById('scores-view');
+function setActiveTab(activeBtn){
+  [btnFlash, btnQuiz, btnScores].forEach(b => b.classList.remove('active'));
+  activeBtn.classList.add('active');
+  [flashView, quizView, scoresView].forEach(v => v.style.display = 'none');
+}
+btnFlash.addEventListener('click', () => { setActiveTab(btnFlash); flashView.style.display = ''; });
+btnQuiz.addEventListener('click', () => {
+  setActiveTab(btnQuiz);
+  quizView.style.display = '';
+  let n = 'Player';
+  try{ n = localStorage.getItem(NAME_KEY) || 'Player'; }catch(e){}
+  document.getElementById('player-name-display').textContent = n;
+});
+btnScores.addEventListener('click', () => { setActiveTab(btnScores); scoresView.style.display = ''; renderScoreboard(); });
+</script>
+
+</body>
+</html>
