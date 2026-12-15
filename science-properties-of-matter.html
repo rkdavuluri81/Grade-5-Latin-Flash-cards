@@ -1,0 +1,4943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science: Properties of Matter | Basis Grade 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone: #2a1a08;
+    --stone-light: #45290c;
+    --gold: #f59e0b;
+    --gold-bright: #ffb340;
+    --plaster: #ece4d3;
+    --plaster-dim: #c9beaa;
+    --wine: #d9480f;
+    --wine-bright: #ff8a4c;
+    --green: #4f6b4a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(245,158,11,0.08), transparent 60%),
+      var(--stone);
+    color:var(--plaster);
+    font-family:'Source Serif 4', serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:32px 20px 60px;
+  }
+  header{
+    text-align:center;
+    max-width:640px;
+    margin-bottom:28px;
+  }
+  .kicker{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.12em;
+    color:var(--gold-bright);
+    margin:0 0 6px;
+  }
+  h1{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    font-size:clamp(24px,4vw,34px);
+    margin:0 0 8px;
+    color:var(--plaster);
+  }
+  .sub{
+    color:var(--plaster-dim);
+    font-size:15px;
+    margin:0;
+  }
+  .modebar{
+    display:flex;
+    gap:8px;
+    margin-bottom:26px;
+    background:var(--stone-light);
+    padding:5px;
+    border-radius:999px;
+    border:1px solid rgba(245,158,11,0.25);
+  }
+  .modebar button{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.03em;
+    padding:9px 20px;
+    border-radius:999px;
+    border:none;
+    background:transparent;
+    color:var(--plaster-dim);
+    cursor:pointer;
+    transition:background .2s, color .2s;
+  }
+  .modebar button.active{
+    background:var(--gold);
+    color:var(--stone);
+  }
+  .stage{
+    width:100%;
+    max-width:560px;
+  }
+  .progress{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:14px;
+    font-size:13px;
+    color:var(--plaster-dim);
+    font-family:'Cinzel',serif;
+    letter-spacing:0.05em;
+  }
+  .progress-track{
+    flex:1;
+    height:3px;
+    background:rgba(236,228,211,0.15);
+    margin:0 14px;
+    position:relative;
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    position:absolute;
+    left:0;top:0;bottom:0;
+    background:var(--gold);
+    transition:width .3s ease;
+  }
+
+  /* FLASHCARD MODE */
+  .card-wrap{
+    perspective:1400px;
+    height:280px;
+    margin-bottom:22px;
+    cursor:pointer;
+  }
+  .card{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition:transform .5s cubic-bezier(.4,.2,.2,1);
+  }
+  .card.flipped{ transform:rotateY(180deg); }
+  .card.no-transition{ transition:none !important; }
+  .face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    border-radius:6px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:32px;
+    border:1px solid rgba(245,158,11,0.3);
+  }
+  .face.front{
+    background:linear-gradient(160deg, var(--stone-light), var(--stone));
+    box-shadow: inset 0 0 0 1px rgba(236,228,211,0.04), 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .face.back{
+    background:linear-gradient(160deg, var(--wine-bright), var(--wine));
+    transform:rotateY(180deg);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .card-num{
+    font-family:'Cinzel',serif;
+    font-size:12px;
+    letter-spacing:0.1em;
+    color:var(--gold-bright);
+    position:absolute;
+    top:16px;
+    left:20px;
+  }
+  .latin{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    font-size:clamp(22px,5vw,30px);
+    color:var(--plaster);
+    line-height:1.3;
+  }
+  .hint{
+    margin-top:14px;
+    font-size:12px;
+    color:var(--plaster-dim);
+    letter-spacing:0.05em;
+  }
+  .pron{
+    font-family:'Source Serif 4',serif;
+    font-style:italic;
+    font-size:14px;
+    color:var(--gold-bright);
+    margin-top:8px;
+  }
+  .speak-btn{
+    background:none;
+    border:1px solid rgba(245,158,11,0.4);
+    color:var(--gold-bright);
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:15px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:12px;
+    transition:background .2s;
+  }
+  .speak-btn:hover{ background:rgba(245,158,11,0.15); }
+  .speak-btn:active{ transform:scale(0.94); }
+  .definition{
+    font-size:clamp(20px,4.5vw,26px);
+    color:var(--plaster);
+    font-style:italic;
+  }
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+  }
+  .controls button{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.05em;
+    background:var(--stone-light);
+    color:var(--plaster);
+    border:1px solid rgba(245,158,11,0.3);
+    padding:11px 20px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:background .2s, border-color .2s;
+  }
+  .controls button:hover{ border-color:var(--gold-bright); }
+  .controls button.primary{
+    background:var(--gold);
+    color:var(--stone);
+    border-color:var(--gold);
+    font-weight:700;
+  }
+  .controls button:disabled{
+    opacity:0.35;
+    cursor:default;
+  }
+  .shuffle-row{
+    display:flex;
+    justify-content:center;
+    margin-top:16px;
+  }
+  .shuffle-row button{
+    background:none;
+    border:none;
+    color:var(--plaster-dim);
+    font-size:13px;
+    font-family:'Source Serif 4',serif;
+    text-decoration:underline;
+    text-decoration-color:rgba(245,158,11,0.5);
+    cursor:pointer;
+  }
+
+  /* QUIZ MODE */
+  .quiz-box{
+    background:var(--stone-light);
+    border:1px solid rgba(245,158,11,0.25);
+    border-radius:6px;
+    padding:36px 30px;
+    margin-bottom:20px;
+    min-height:280px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .quiz-prompt{
+    font-size:13px;
+    color:var(--gold-bright);
+    font-family:'Cinzel',serif;
+    letter-spacing:0.08em;
+    margin-bottom:8px;
+  }
+  .quiz-latin{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    font-size:clamp(24px,5vw,30px);
+    margin-bottom:22px;
+  }
+  .quiz-box input{
+    width:100%;
+    font-family:'Source Serif 4',serif;
+    font-size:18px;
+    padding:12px 14px;
+    border-radius:4px;
+    border:1px solid rgba(236,228,211,0.25);
+    background:rgba(0,0,0,0.2);
+    color:var(--plaster);
+    margin-bottom:14px;
+  }
+  .quiz-box input:focus{
+    outline:none;
+    border-color:var(--gold-bright);
+  }
+  .feedback{
+    font-size:15px;
+    min-height:24px;
+    margin-bottom:6px;
+  }
+  .feedback.correct{ color:#8fbf7a; }
+  .feedback.wrong{ color:#d98a8a; }
+  .quiz-score{
+    text-align:center;
+    font-family:'Cinzel',serif;
+    letter-spacing:0.05em;
+    font-size:13px;
+    color:var(--plaster-dim);
+    margin-top:8px;
+  }
+  footer{
+    margin-top:36px;
+    font-size:12px;
+    color:rgba(236,228,211,0.35);
+    text-align:center;
+  }
+  .player-badge{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-size:13px;
+    color:var(--plaster-dim);
+    margin-bottom:16px;
+  }
+  .player-badge button{
+    background:none;
+    border:none;
+    color:var(--gold-bright);
+    text-decoration:underline;
+    cursor:pointer;
+    font-size:13px;
+    font-family:'Source Serif 4',serif;
+    padding:0;
+  }
+  .score-table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--stone-light);
+    border:1px solid rgba(245,158,11,0.25);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .score-table th, .score-table td{
+    padding:12px 14px;
+    text-align:left;
+    font-size:14px;
+  }
+  .score-table th{
+    font-family:'Cinzel',serif;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--gold-bright);
+    border-bottom:1px solid rgba(245,158,11,0.25);
+  }
+  .score-table tbody tr:not(:last-child) td{
+    border-bottom:1px solid rgba(236,228,211,0.08);
+  }
+  .score-table tbody tr.you{
+    background:rgba(245,158,11,0.12);
+  }
+  .score-percent{
+    font-weight:600;
+  }
+  .score-empty{
+    text-align:center;
+    color:var(--plaster-dim);
+    font-size:14px;
+    padding:40px 20px;
+    background:var(--stone-light);
+    border:1px dashed rgba(245,158,11,0.3);
+    border-radius:6px;
+  }
+  .score-actions{
+    display:flex;
+    justify-content:center;
+    margin-top:16px;
+  }
+  .score-actions button{
+    background:none;
+    border:none;
+    color:var(--plaster-dim);
+    font-size:13px;
+    font-family:'Source Serif 4',serif;
+    text-decoration:underline;
+    text-decoration-color:rgba(245,158,11,0.4);
+    cursor:pointer;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card{ transition:none; }
+  }
+
+  /* KID-THEME */
+  body{background:
+    radial-gradient(ellipse at 15% -10%, #f59e0b55, transparent 55%),
+    radial-gradient(ellipse at 100% 10%, #d9480f44, transparent 50%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 22px),
+    #2a1a08 !important;}
+  h1{background:linear-gradient(90deg,#ffb340,#ffffff 55%,#ff8a4c);-webkit-background-clip:text;background-clip:text;color:transparent !important;text-shadow:none;}
+  .kicker::before{content:"🔬 ";}
+  .kicker::after{content:" 🔬";}
+  button:hover{filter:brightness(1.12);}
+  @keyframes kt-pop{0%{transform:scale(.97)}100%{transform:scale(1)}}
+/* KID-BG */body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%20preserveAspectRatio%3D%22xMidYMax%20slice%22%3E%3Ccircle%20cx%3D%22464%22%20cy%3D%22379%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22395%22%20cy%3D%22721%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22280%22%20cy%3D%22253%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22820%22%20cy%3D%22657%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22998%22%20cy%3D%22464%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%221173%22%20cy%3D%22196%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22993%22%20cy%3D%22239%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22546%22%20cy%3D%22532%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22776%22%20cy%3D%22743%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22529%22%20cy%3D%2299%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%221270%22%20cy%3D%22849%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%221353%22%20cy%3D%2259%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%221415%22%20cy%3D%2288%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%221058%22%20cy%3D%22212%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%221242%22%20cy%3D%2265%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%221000%22%20cy%3D%22718%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%221185%22%20cy%3D%22467%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22911%22%20cy%3D%22292%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22872%22%20cy%3D%22138%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%22544%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%221437%22%20cy%3D%22365%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%221031%22%20cy%3D%22638%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22307%22%20cy%3D%22364%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%221044%22%20cy%3D%22672%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%221436%22%20cy%3D%22558%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22499%22%20cy%3D%2212%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22273%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22521%22%20cy%3D%22385%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22853%22%20cy%3D%22179%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22238%22%20cy%3D%22170%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22413%22%20cy%3D%22784%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22238%22%20cy%3D%2213%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22348%22%20cy%3D%22582%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22419%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22833%22%20cy%3D%22427%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22143%22%20cy%3D%22295%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%2287%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%221565%22%20cy%3D%22533%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22314%22%20cy%3D%22827%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%221450%22%20cy%3D%22152%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22388%22%20cy%3D%2217%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22791%22%20cy%3D%22674%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%221523%22%20cy%3D%22306%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22749%22%20cy%3D%223%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22430%22%20cy%3D%2262%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%221555%22%20cy%3D%22827%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22364%22%20cy%3D%22345%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22247%22%20cy%3D%2285%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22458%22%20cy%3D%22509%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22780%22%20cy%3D%22124%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%221476%22%20cy%3D%22463%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%221473%22%20cy%3D%22450%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22732%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22806%22%20cy%3D%22836%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22461%22%20cy%3D%2252%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22913%22%20cy%3D%22114%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%221485%22%20cy%3D%224%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%221252%22%20cy%3D%2223%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22885%22%20cy%3D%22540%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%221547%22%20cy%3D%22614%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%221165%22%20cy%3D%22205%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22663%22%20cy%3D%22538%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%221064%22%20cy%3D%22662%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22593%22%20cy%3D%22627%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%221522%22%20cy%3D%22328%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%221295%22%20cy%3D%22303%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22859%22%20cy%3D%22762%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22657%22%20cy%3D%22528%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22730%22%20cy%3D%22802%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22223%22%20cy%3D%22200%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22470%22%20width%3D%22300%22%20height%3D%22330%22%20rx%3D%2214%22%20fill%3D%22%23fff%22%20opacity%3D%22.08%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22750%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22708%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22666%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22624%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22582%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22750%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22708%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22666%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22624%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22582%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22750%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22708%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22666%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22624%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22582%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22345%22%20cy%3D%22750%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22345%22%20cy%3D%22708%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22345%22%20cy%3D%22666%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22345%22%20cy%3D%22624%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22345%22%20cy%3D%22582%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22750%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22708%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22666%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22624%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22582%22%20r%3D%2219%22%20fill%3D%22%23ef5b3c%22%20opacity%3D%22.85%22%2F%3E%3Crect%20x%3D%22650%22%20y%3D%22470%22%20width%3D%22300%22%20height%3D%22330%22%20rx%3D%2214%22%20fill%3D%22%23fff%22%20opacity%3D%22.08%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22654%22%20y%3D%22560%22%20width%3D%22292%22%20height%3D%22236%22%20rx%3D%2210%22%20fill%3D%22%2360a5fa%22%20opacity%3D%22.25%22%2F%3E%3Ccircle%20cx%3D%22738%22%20cy%3D%22741%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22817%22%20cy%3D%22623%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22772%22%20cy%3D%22744%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22799%22%20cy%3D%22750%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22826%22%20cy%3D%22606%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22833%22%20cy%3D%22593%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22910%22%20cy%3D%22710%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22744%22%20cy%3D%22731%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22737%22%20cy%3D%22639%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22861%22%20cy%3D%22710%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22816%22%20cy%3D%22730%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22799%22%20cy%3D%22691%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22841%22%20cy%3D%22628%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22737%22%20cy%3D%22752%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22716%22%20cy%3D%22723%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22777%22%20cy%3D%22593%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22849%22%20cy%3D%22606%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22718%22%20cy%3D%22741%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22688%22%20cy%3D%22667%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22877%22%20cy%3D%22597%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22888%22%20cy%3D%22658%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22799%22%20cy%3D%22742%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22862%22%20cy%3D%22689%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22860%22%20cy%3D%22699%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22779%22%20cy%3D%22737%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22791%22%20cy%3D%22624%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22902%22%20cy%3D%22683%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22702%22%20cy%3D%22599%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22712%22%20cy%3D%22716%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22733%22%20cy%3D%22656%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22701%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22877%22%20cy%3D%22750%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22896%22%20cy%3D%22667%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22785%22%20cy%3D%22719%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%224%22%20opacity%3D%22.9%22%2F%3E%3Crect%20x%3D%221150%22%20y%3D%22470%22%20width%3D%22300%22%20height%3D%22330%22%20rx%3D%2214%22%20fill%3D%22%23fff%22%20opacity%3D%22.08%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%221234%22%20cy%3D%22655%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221200%22%20cy%3D%22702%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221296%22%20cy%3D%22579%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221197%22%20cy%3D%22534%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221179%22%20cy%3D%22705%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221314%22%20cy%3D%22648%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221378%22%20cy%3D%22530%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221230%22%20cy%3D%22766%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221311%22%20cy%3D%22684%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221244%22%20cy%3D%22588%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221385%22%20cy%3D%22554%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221241%22%20cy%3D%22609%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221415%22%20cy%3D%22513%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221386%22%20cy%3D%22633%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221378%22%20cy%3D%22639%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%221223%22%20cy%3D%22584%22%20r%3D%229%22%20fill%3D%22%2334d399%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22444%22%20font-size%3D%2252%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.5%22%20text-anchor%3D%22middle%22%3ESOLID%3C%2Ftext%3E%3Ctext%20x%3D%22800%22%20y%3D%22444%22%20font-size%3D%2252%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.5%22%20text-anchor%3D%22middle%22%3ELIQUID%3C%2Ftext%3E%3Ctext%20x%3D%221300%22%20y%3D%22444%22%20font-size%3D%2252%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.5%22%20text-anchor%3D%22middle%22%3EGAS%3C%2Ftext%3E%3Cpath%20d%3D%22M1430%20190%20C1380%20250%201370%20300%201415%20340%20C1400%20300%201440%20290%201445%20250%20C1470%20290%201490%20320%201470%20350%20C1520%20320%201520%20250%201430%20190z%22%20fill%3D%22%23ffb340%22%20opacity%3D%22.85%22%2F%3E%3Cline%20x1%3D%22260%22%20y1%3D%22200%22%20x2%3D%22340%22%20y2%3D%22200%22%20stroke%3D%22%23a5f3fc%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22%2F%3E%3Cline%20x1%3D%22260%22%20y1%3D%22200%22%20x2%3D%22300%22%20y2%3D%22269%22%20stroke%3D%22%23a5f3fc%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22%2F%3E%3Cline%20x1%3D%22260%22%20y1%3D%22200%22%20x2%3D%22220%22%20y2%3D%22269%22%20stroke%3D%22%23a5f3fc%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22%2F%3E%3Cline%20x1%3D%22260%22%20y1%3D%22200%22%20x2%3D%22180%22%20y2%3D%22200%22%20stroke%3D%22%23a5f3fc%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22%2F%3E%3Cline%20x1%3D%22260%22%20y1%3D%22200%22%20x2%3D%22220%22%20y2%3D%22131%22%20stroke%3D%22%23a5f3fc%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22%2F%3E%3Cline%20x1%3D%22260%22%20y1%3D%22200%22%20x2%3D%22300%22%20y2%3D%22131%22%20stroke%3D%22%23a5f3fc%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22%2F%3E%3Crect%20x%3D%22760%22%20y%3D%2280%22%20width%3D%2226%22%20height%3D%22250%22%20rx%3D%2213%22%20fill%3D%22%23fff%22%20opacity%3D%22.25%22%2F%3E%3Ccircle%20cx%3D%22773%22%20cy%3D%22350%22%20r%3D%2230%22%20fill%3D%22%23ef4444%22%20opacity%3D%22.8%22%2F%3E%3Crect%20x%3D%22767%22%20y%3D%22180%22%20width%3D%2212%22%20height%3D%22170%22%20fill%3D%22%23ef4444%22%20opacity%3D%22.8%22%2F%3E%3C%2Fsvg%3E") center bottom/cover no-repeat;opacity:.4}
+</style>
+</head>
+<body>
+
+<a href="index.html" style="align-self:flex-start;margin-left:2px;color:var(--gold-bright);font-family:'Cinzel',serif;font-size:12px;letter-spacing:0.08em;text-decoration:none;margin-bottom:18px;">&larr; ALL LESSONS</a>
+<header>
+  <p class="kicker">Science &middot; Properties of Matter</p>
+  <h1>Properties of Matter</h1>
+  <p class="sub" id="header-sub">Study cards and a multiple-choice quiz</p>
+</header>
+
+<div class="modebar">
+  <button id="btn-flash" class="active">Study cards</button>
+  <button id="btn-quiz">Quiz me</button>
+  <button id="btn-scores">Scoreboard</button>
+</div>
+
+<div class="stage">
+
+  <!-- STUDY CARDS -->
+  <div id="flash-view">
+    <div class="progress">
+      <span id="flash-count">1 / 14</span>
+      <div class="progress-track"><div class="progress-fill" id="flash-fill"></div></div>
+      <span>&nbsp;</span>
+    </div>
+
+    <div class="card-wrap tall" id="card-wrap">
+      <div class="card" id="card">
+        <div class="face front">
+          <span class="card-num" id="face-part">Part 1</span>
+          <div class="latin" id="front-text">Characterization</div>
+          <div class="hint">tap card to reveal the definition</div>
+        </div>
+        <div class="face back">
+          <span class="card-num" id="back-part">Part 1</span>
+          <div class="definition long" id="back-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="prev-btn">&larr; Prev</button>
+      <button id="flip-btn" class="primary">Flip</button>
+      <button id="next-btn">Next &rarr;</button>
+    </div>
+    <div class="shuffle-row">
+      <button id="shuffle-btn">Shuffle cards</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz-view" style="display:none;">
+    <div class="player-badge">
+      Playing as <strong id="player-name-display">Player</strong>
+      <button id="change-name-btn">change</button>
+    </div>
+
+    <div id="quiz-setup" class="quiz-box">
+      <p class="quiz-prompt">Choose a quiz</p>
+      <div class="quiz-latin" style="font-size:20px;margin-bottom:20px;">What do you want to practice?</div>
+      <div id="mode-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+
+    <div id="quiz-play" style="display:none;">
+      <div class="progress">
+        <span id="quiz-count">1 / 25</span>
+        <div class="progress-track"><div class="progress-fill" id="quiz-fill"></div></div>
+        <span>&nbsp;</span>
+      </div>
+      <div class="quiz-box">
+        <p class="quiz-prompt" id="quiz-part">Part 1 &middot; Characterization</p>
+        <div class="question-text" id="quiz-q"></div>
+        <div id="options" class="options"></div>
+        <div class="feedback" id="quiz-feedback"></div>
+        <div class="controls">
+          <button id="quiz-next" class="primary" style="display:none;">Next</button>
+        </div>
+      </div>
+      <div class="quiz-score" id="quiz-score">Score: 0 correct / 0 answered</div>
+    </div>
+
+    <div id="quiz-done" class="quiz-box" style="display:none;text-align:center;">
+      <p class="quiz-prompt" id="done-percent"></p>
+      <div class="quiz-latin" id="done-title"></div>
+      <p id="done-msg" style="color:var(--plaster-dim);font-size:15px;line-height:1.5;margin:0 0 20px;"></p>
+      <div id="done-missed" style="text-align:left;font-size:14px;color:var(--plaster-dim);margin-bottom:20px;"></div>
+      <div class="controls">
+        <button id="done-restart" class="primary">Try again</button>
+        <button id="done-menu">Change quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCOREBOARD -->
+  <div id="scores-view" style="display:none;">
+    <div id="scores-content"></div>
+  </div>
+
+</div>
+
+<footer>Based on the class handout: What Is Matter, phase changes, physical &amp; chemical properties. Scoreboard is saved in this browser only.</footer>
+
+<style>
+  .card-wrap.tall{ height:340px; }
+  .definition.long{
+    font-size:clamp(15px,3.6vw,18px);
+    line-height:1.55;
+    font-style:normal;
+    white-space:pre-line;
+  }
+  .question-text{
+    font-family:'Source Serif 4',serif;
+    font-size:clamp(18px,4.2vw,21px);
+    line-height:1.45;
+    margin-bottom:20px;
+    color:var(--plaster);
+  }
+  .options{ display:flex; flex-direction:column; gap:10px; margin-bottom:14px; }
+  .opt{
+    font-family:'Source Serif 4',serif;
+    font-size:16px;
+    line-height:1.4;
+    text-align:left;
+    background:rgba(0,0,0,0.2);
+    color:var(--plaster);
+    border:1px solid rgba(245,158,11,0.3);
+    padding:12px 14px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:border-color .2s, background .2s;
+  }
+  .opt:hover:not(:disabled){ border-color:var(--gold-bright); background:rgba(245,158,11,0.12); }
+  .opt:disabled{ cursor:default; }
+  .opt.right{ border-color:#8fbf7a; background:rgba(143,191,122,0.16); }
+  .opt.wrong{ border-color:#d98a8a; background:rgba(217,138,138,0.16); }
+  .opt .key{
+    display:inline-block;
+    min-width:22px;
+    font-family:'Cinzel',serif;
+    font-size:12px;
+    color:var(--gold-bright);
+  }
+  .mode-pick{
+    font-family:'Cinzel',serif;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-align:left;
+    background:rgba(0,0,0,0.2);
+    color:var(--plaster);
+    border:1px solid rgba(245,158,11,0.3);
+    padding:14px 16px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:border-color .2s, background .2s;
+  }
+  .mode-pick:hover{ border-color:var(--gold-bright); background:rgba(245,158,11,0.12); }
+  .mode-pick.primary-pick{ border-color:var(--gold); }
+</style>
+
+<script>
+/* ---------- CONTENT (from the Properties of Matter handout) ---------- */
+const PART_LABEL = {"matter": "Part 1 · What Is Matter?", "states": "Part 2 · Solids, Liquids, Gases & Plasma", "phase": "Part 3 · Phase Changes", "phys": "Part 4 · Physical Properties", "size": "Part 5 · Size-Dependent vs Size-Independent", "dens": "Part 6 · Density, Floating & Sinking", "chem": "Part 7 · Chemical Properties", "signs": "Part 8 · Signs of a Chemical Change", "comp": "Part 9 · Physical vs Chemical & Property Relationships"};
+
+const cards = [
+ {
+  "part": "matter",
+  "term": "Matter",
+  "def": "Anything that has mass and takes up space. Everything you can see, touch, breathe or pour is matter, from a heavy rock to the invisible air."
+ },
+ {
+  "part": "matter",
+  "term": "Particles",
+  "def": "The tiny building blocks that all matter is made of. How a material looks and acts depends on how its particles move and interact."
+ },
+ {
+  "part": "matter",
+  "term": "Movement energy (heat)",
+  "def": "Energy that makes particles wiggle, speed up and spread apart."
+ },
+ {
+  "part": "matter",
+  "term": "Particle attraction",
+  "def": "An invisible pull that holds particles close together."
+ },
+ {
+  "part": "matter",
+  "term": "The “tug-of-war” in matter",
+  "def": "Movement energy (heat) pulls particles apart; particle attraction pulls them together. The winner decides if it is a solid, liquid or gas."
+ },
+ {
+  "part": "matter",
+  "term": "Is air matter?",
+  "def": "Yes. Air has mass and takes up space, even though it is invisible."
+ },
+ {
+  "part": "states",
+  "term": "Solid: how packed?",
+  "def": "Super tightly packed. Particles are locked into neat, rigid rows with almost no empty space between them."
+ },
+ {
+  "part": "states",
+  "term": "Solid: how do particles move?",
+  "def": "Wiggling in place. Attraction wins completely. Particles vibrate back and forth but cannot leave their spots."
+ },
+ {
+  "part": "states",
+  "term": "Solid: what we see & feel",
+  "def": "Keeps its own shape and size; cannot be squished into a smaller space (e.g., ice, wood, metal). Definite shape and definite volume."
+ },
+ {
+  "part": "states",
+  "term": "Liquid: how packed?",
+  "def": "Closely packed but messy. Particles are still touching each other, just like in a solid, but are no longer locked in neat rows."
+ },
+ {
+  "part": "states",
+  "term": "Liquid: how do particles move?",
+  "def": "Sliding past each other. Attraction and movement are tied: particles roll and flow around one another."
+ },
+ {
+  "part": "states",
+  "term": "Liquid: what we see & feel",
+  "def": "Takes the shape of its container, keeps the same volume, and cannot be easily squished (e.g., water, juice). No definite shape, definite volume."
+ },
+ {
+  "part": "states",
+  "term": "Gas: how packed?",
+  "def": "Spread far apart. Particles have huge amounts of empty space between them."
+ },
+ {
+  "part": "states",
+  "term": "Gas: how do particles move?",
+  "def": "Zooming everywhere. Movement energy wins. Particles bounce off each other and the walls at high speeds."
+ },
+ {
+  "part": "states",
+  "term": "Gas: what we see & feel",
+  "def": "Spreads out to fill any container; can easily be squished into a smaller space (e.g., air, helium, steam). No definite shape and no definite volume."
+ },
+ {
+  "part": "states",
+  "term": "Plasma (bonus phase)",
+  "def": "Happens when a gas gets superheated, like in lightning or the Sun. Particles get so much energy that they glow and carry electricity."
+ },
+ {
+  "part": "states",
+  "term": "Solid / liquid / gas: rigid?",
+  "def": "Solid: rigid. Liquid: not rigid. Gas: not rigid."
+ },
+ {
+  "part": "states",
+  "term": "Solid / liquid / gas: fixed shape?",
+  "def": "Solid: fixed shape. Liquid: no fixed shape. Gas: no fixed shape."
+ },
+ {
+  "part": "states",
+  "term": "Solid / liquid / gas: fixed volume?",
+  "def": "Solid: fixed volume. Liquid: fixed volume. Gas: NO fixed volume."
+ },
+ {
+  "part": "states",
+  "term": "Solid / liquid / gas: can be squashed?",
+  "def": "Solid: cannot be squashed. Liquid: cannot be squashed. Gas: CAN be squashed."
+ },
+ {
+  "part": "states",
+  "term": "Which states have a definite volume?",
+  "def": "Solids and liquids. Gas has no definite volume."
+ },
+ {
+  "part": "phase",
+  "term": "Phase change",
+  "def": "A physical change from one state of matter to another. The substance itself does not change; only the arrangement and speed of its particles do."
+ },
+ {
+  "part": "phase",
+  "term": "Melting",
+  "def": "Solid → Liquid. Heat ADDED (endothermic). Particles speed up and break free from their fixed positions."
+ },
+ {
+  "part": "phase",
+  "term": "Freezing",
+  "def": "Liquid → Solid. Heat REMOVED (exothermic). Particles slow down and lock into fixed positions."
+ },
+ {
+  "part": "phase",
+  "term": "Vaporization (boiling / evaporation)",
+  "def": "Liquid → Gas. Heat ADDED (endothermic). Particles move fast enough to escape into the air."
+ },
+ {
+  "part": "phase",
+  "term": "Condensation",
+  "def": "Gas → Liquid. Heat REMOVED (exothermic). Particles slow down and clump together into droplets."
+ },
+ {
+  "part": "phase",
+  "term": "Sublimation",
+  "def": "Solid → Gas (skips liquid). Heat ADDED (endothermic). Particles gain energy so fast they skip the liquid phase (e.g., dry ice)."
+ },
+ {
+  "part": "phase",
+  "term": "Deposition",
+  "def": "Gas → Solid (skips liquid). Heat REMOVED (exothermic). Particles lose energy rapidly and form solid crystals (e.g., frost)."
+ },
+ {
+  "part": "phase",
+  "term": "Endothermic",
+  "def": "Heat is ADDED (absorbed). Melting, vaporization and sublimation are endothermic."
+ },
+ {
+  "part": "phase",
+  "term": "Exothermic",
+  "def": "Heat is REMOVED (released). Freezing, condensation and deposition are exothermic."
+ },
+ {
+  "part": "phase",
+  "term": "Key rule for phase changes",
+  "def": "During a phase change (like ice melting), the temperature stays constant until the entire substance finishes changing state. All the added heat energy goes into breaking the bonds between particles rather than raising the temperature."
+ },
+ {
+  "part": "phase",
+  "term": "Example of sublimation",
+  "def": "Dry ice (solid carbon dioxide) turning directly into gas."
+ },
+ {
+  "part": "phase",
+  "term": "Example of deposition",
+  "def": "Frost forming (gas turning directly into solid crystals)."
+ },
+ {
+  "part": "phase",
+  "term": "Is a phase change a chemical change?",
+  "def": "No. It is a PHYSICAL change. Ice melting into water is still H₂O."
+ },
+ {
+  "part": "phys",
+  "term": "Physical property",
+  "def": "A property you can observe or measure using your senses or tools, without changing what the substance is."
+ },
+ {
+  "part": "phys",
+  "term": "Measurable physical properties",
+  "def": "Described using numbers and scientific tools (balances, rulers, graduated cylinders): mass, volume, density, melting & boiling points."
+ },
+ {
+  "part": "phys",
+  "term": "Mass",
+  "def": "The amount of matter in an object, measured in grams, pounds, kilograms or tons."
+ },
+ {
+  "part": "phys",
+  "term": "Volume",
+  "def": "The amount of space an object takes up, measured in liters or milliliters."
+ },
+ {
+  "part": "phys",
+  "term": "Density",
+  "def": "How tightly packed the matter is within a given volume. Density = Mass ÷ Volume. It determines whether an object sinks or floats in a liquid."
+ },
+ {
+  "part": "phys",
+  "term": "Melting & boiling points",
+  "def": "The exact temperatures at which a substance changes from a solid to a liquid (melting) or from a liquid to a gas (boiling)."
+ },
+ {
+  "part": "phys",
+  "term": "Observable & testable physical properties",
+  "def": "Identified using your senses or simple classroom tests: state of matter; color, texture, hardness; magnetism; solubility; conductivity; malleability & flexibility."
+ },
+ {
+  "part": "phys",
+  "term": "State of matter",
+  "def": "Whether the material is a solid, liquid or gas at room temperature."
+ },
+ {
+  "part": "phys",
+  "term": "Color, texture & hardness",
+  "def": "How the surface looks, how it feels (smooth, rough, bumpy), and how easily it can be scratched or dented."
+ },
+ {
+  "part": "phys",
+  "term": "Magnetism",
+  "def": "Whether a material is attracted to a magnet. Iron, nickel and cobalt are magnetic; plastic and aluminum are not."
+ },
+ {
+  "part": "phys",
+  "term": "Solubility",
+  "def": "How well a substance dissolves in another substance, usually water. Salt and sugar are soluble; sand is insoluble."
+ },
+ {
+  "part": "phys",
+  "term": "Conductivity",
+  "def": "How easily heat or electricity passes through a material. Conductors (like metals) let energy flow easily; insulators (like rubber and wood) block it."
+ },
+ {
+  "part": "phys",
+  "term": "Conductor vs insulator",
+  "def": "Conductor: lets heat/electricity flow easily (metals). Insulator: blocks it (rubber, wood)."
+ },
+ {
+  "part": "phys",
+  "term": "Malleability & flexibility",
+  "def": "Whether a solid can be bent, folded or hammered into thin sheets without breaking."
+ },
+ {
+  "part": "phys",
+  "term": "Tools for measuring physical properties",
+  "def": "Balances (mass), rulers (length), graduated cylinders (volume), thermometers (temperature)."
+ },
+ {
+  "part": "size",
+  "term": "Size-dependent (extensive) property",
+  "def": "Changes if you have more or less of the material. Examples: mass, volume, length."
+ },
+ {
+  "part": "size",
+  "term": "Size-independent (intensive) property",
+  "def": "Stays exactly the same no matter how big or small the sample is, so it is great for identifying unknown substances! Examples: density, melting/boiling point, magnetism, solubility, conductivity."
+ },
+ {
+  "part": "size",
+  "term": "Drop of water vs swimming pool",
+  "def": "A tiny drop of water and a full swimming pool of water have very different masses and volumes, but both have the exact same density."
+ },
+ {
+  "part": "size",
+  "term": "Characteristic properties",
+  "def": "Properties like density, melting point and boiling point stay the same no matter how much of the substance you have."
+ },
+ {
+  "part": "size",
+  "term": "Boiling point of pure water",
+  "def": "100 °C: a tiny drop of pure water and a huge bucket of pure water both boil at 100 degrees C."
+ },
+ {
+  "part": "size",
+  "term": "Why is size-independent useful?",
+  "def": "It helps identify unknown substances, because the value does not change with sample size."
+ },
+ {
+  "part": "dens",
+  "term": "Density formula",
+  "def": "Density = Mass ÷ Volume."
+ },
+ {
+  "part": "dens",
+  "term": "Density and buoyancy",
+  "def": "Objects with a density LESS than water (1) will float. Objects with a density GREATER than water will sink."
+ },
+ {
+  "part": "dens",
+  "term": "Density of water",
+  "def": "1 (g/mL), the “cut-off” for floating and sinking."
+ },
+ {
+  "part": "dens",
+  "term": "Thermal energy and particle motion",
+  "def": "Adding heat (thermal energy) makes particles move faster and spread apart, which usually causes a substance to expand (increase in volume) and become less dense."
+ },
+ {
+  "part": "dens",
+  "term": "Heating a substance: what happens to density?",
+  "def": "It usually expands (volume increases) and becomes LESS dense."
+ },
+ {
+  "part": "dens",
+  "term": "Density: why is it a physical property?",
+  "def": "It can be measured without changing the substance (using a balance and a graduated cylinder)."
+ },
+ {
+  "part": "chem",
+  "term": "Chemical property",
+  "def": "A property that can only be seen by running a chemical reaction or test. The substance changes into new matter."
+ },
+ {
+  "part": "chem",
+  "term": "Flammability & combustibility",
+  "def": "How easily a substance catches fire and burns in the presence of oxygen. Wood, paper and gasoline are flammable; water and helium are not."
+ },
+ {
+  "part": "chem",
+  "term": "Reactivity",
+  "def": "How readily a substance combines chemically with other materials (such as air, water or acids) to form new compounds."
+ },
+ {
+  "part": "chem",
+  "term": "Oxidation (rusting & tarnishing)",
+  "def": "Iron reacting with oxygen and moisture to form rust, or silver darkening when exposed to air."
+ },
+ {
+  "part": "chem",
+  "term": "Acid/base reactivity",
+  "def": "Baking soda fizzing when mixed with vinegar to release carbon dioxide gas."
+ },
+ {
+  "part": "chem",
+  "term": "Toxicity",
+  "def": "How much damage a substance can cause to living cells or organisms (e.g., lead, carbon monoxide, certain household cleaners)."
+ },
+ {
+  "part": "chem",
+  "term": "Acidity / basicity (pH)",
+  "def": "A substance’s ability to act as an acid or a base when dissolved in water. Lemon juice is acidic; bleach is basic."
+ },
+ {
+  "part": "chem",
+  "term": "Chemical stability",
+  "def": "How resistant a substance is to breaking down or reacting under normal conditions. Gold is highly stable and does not tarnish; pure sodium reacts violently with water."
+ },
+ {
+  "part": "chem",
+  "term": "Biodegradability",
+  "def": "The ability of a material to be broken down naturally over time by bacteria or other living organisms. Food scraps are biodegradable; most plastics are not."
+ },
+ {
+  "part": "chem",
+  "term": "Wood burning",
+  "def": "A chemical change: wood burning into ash and smoke creates new matter."
+ },
+ {
+  "part": "chem",
+  "term": "Six common chemical properties",
+  "def": "1 Flammability, 2 Reactivity, 3 Toxicity, 4 Acidity/Basicity (pH), 5 Chemical stability, 6 Biodegradability."
+ },
+ {
+  "part": "signs",
+  "term": "Why do scientists look for signs?",
+  "def": "Because testing a chemical property triggers a chemical change, scientists look for five main signs that a new substance has formed."
+ },
+ {
+  "part": "signs",
+  "term": "Sign 1: Gas production",
+  "def": "Bubbles or fizzing appear WITHOUT boiling (e.g., an antacid tablet in water)."
+ },
+ {
+  "part": "signs",
+  "term": "Sign 2: Unexpected color change",
+  "def": "The material shifts color permanently (e.g., a sliced apple turning brown in air)."
+ },
+ {
+  "part": "signs",
+  "term": "Sign 3: Temperature or light change",
+  "def": "The reaction releases heat/light (exothermic, like a campfire) or absorbs heat and feels cold (endothermic)."
+ },
+ {
+  "part": "signs",
+  "term": "Sign 4: Precipitate formation",
+  "def": "Two clear liquids mix and form a cloudy solid that settles out."
+ },
+ {
+  "part": "signs",
+  "term": "Sign 5: Odor change",
+  "def": "A distinct new smell appears (e.g., milk souring or food spoiling)."
+ },
+ {
+  "part": "signs",
+  "term": "Five signs of a chemical change",
+  "def": "Gas production · Color change · Temperature/light change · Precipitate · Odor change."
+ },
+ {
+  "part": "comp",
+  "term": "How a physical property is observed",
+  "def": "Using senses or measuring tools (ruler, scale, thermometer)."
+ },
+ {
+  "part": "comp",
+  "term": "How a chemical property is observed",
+  "def": "Only by running a chemical reaction or test."
+ },
+ {
+  "part": "comp",
+  "term": "Does the substance change? (physical)",
+  "def": "No. Ice melting into water is still H₂O."
+ },
+ {
+  "part": "comp",
+  "term": "Does the substance change? (chemical)",
+  "def": "Yes. Wood burning into ash and smoke creates new matter."
+ },
+ {
+  "part": "comp",
+  "term": "Key physical examples",
+  "def": "Mass, density, color, magnetism, solubility, boiling point."
+ },
+ {
+  "part": "comp",
+  "term": "Key chemical examples",
+  "def": "Flammability, rusting, reactivity with acid, toxicity, pH."
+ },
+ {
+  "part": "comp",
+  "term": "Physical vs chemical: quick rule",
+  "def": "Physical: look/measure, the substance stays the same. Chemical: needs a reaction, makes a NEW substance."
+ },
+ {
+  "part": "comp",
+  "term": "Understanding how properties connect",
+  "def": "Understanding how properties connect helps identify unknown substances."
+ }
+];
+
+// a = correct answer, w = three wrong answers, why = shown after answering
+const questions = [
+ {
+  "part": "matter",
+  "q": "What is matter?",
+  "a": "Anything that has mass and takes up space",
+  "w": [
+   "Anything you can see",
+   "Only solids and liquids",
+   "Anything that is heavy"
+  ],
+  "why": "Matter has mass and takes up space."
+ },
+ {
+  "part": "matter",
+  "q": "Which of these is matter?",
+  "a": "Air",
+  "w": [
+   "Light only",
+   "Nothing: it is invisible",
+   "Only things you can touch"
+  ],
+  "why": "Even invisible air has mass and takes up space."
+ },
+ {
+  "part": "matter",
+  "q": "Which is an example of matter?",
+  "a": "A heavy rock",
+  "w": [
+   "A feeling",
+   "A shadow",
+   "An idea"
+  ],
+  "why": "Everything you can see, touch, breathe or pour is matter."
+ },
+ {
+  "part": "matter",
+  "q": "All matter is made of tiny building blocks called…",
+  "a": "Particles",
+  "w": [
+   "Rays",
+   "Magnets",
+   "Shadows"
+  ],
+  "why": "All matter is made of particles."
+ },
+ {
+  "part": "matter",
+  "q": "How a material looks and acts depends on…",
+  "a": "How its tiny particles move and interact",
+  "w": [
+   "Only its color",
+   "Only its size",
+   "Only its temperature"
+  ],
+  "why": "Behavior depends on how particles move and interact."
+ },
+ {
+  "part": "matter",
+  "q": "The “tug-of-war” in matter is between…",
+  "a": "Movement energy (heat) and particle attraction",
+  "w": [
+   "Mass and volume",
+   "Solids and liquids",
+   "Density and color"
+  ],
+  "why": "Heat spreads particles; attraction holds them together."
+ },
+ {
+  "part": "matter",
+  "q": "Movement energy (heat) makes particles…",
+  "a": "Wiggle, speed up and spread apart",
+  "w": [
+   "Stick tightly together",
+   "Disappear",
+   "Stop moving"
+  ],
+  "why": "Heat energy makes particles move."
+ },
+ {
+  "part": "matter",
+  "q": "Particle attraction is…",
+  "a": "An invisible pull that holds particles close together",
+  "w": [
+   "Energy that makes them zoom around",
+   "A kind of heat",
+   "A measuring tool"
+  ],
+  "why": "Attraction holds particles close together."
+ },
+ {
+  "part": "matter",
+  "q": "If particle attraction “wins completely,” the matter is a…",
+  "a": "Solid",
+  "w": [
+   "Liquid",
+   "Gas",
+   "Plasma"
+  ],
+  "why": "Attraction wins in solids."
+ },
+ {
+  "part": "matter",
+  "q": "If movement energy “wins,” the matter is a…",
+  "a": "Gas",
+  "w": [
+   "Solid",
+   "Liquid",
+   "Crystal"
+  ],
+  "why": "Movement energy wins in gases."
+ },
+ {
+  "part": "matter",
+  "q": "If attraction and movement are “tied,” the matter is a…",
+  "a": "Liquid",
+  "w": [
+   "Solid",
+   "Gas",
+   "Plasma"
+  ],
+  "why": "In liquids attraction and movement are tied."
+ },
+ {
+  "part": "matter",
+  "q": "Which is NOT a state of matter listed on the sheet (the three main ones)?",
+  "a": "Rock",
+  "w": [
+   "Solid",
+   "Liquid",
+   "Gas"
+  ],
+  "why": "The three main states are solid, liquid and gas (plasma is a bonus)."
+ },
+ {
+  "part": "states",
+  "q": "In a solid, the particles are…",
+  "a": "Super tightly packed in neat, rigid rows",
+  "w": [
+   "Spread far apart",
+   "Closely packed but messy",
+   "Zooming everywhere"
+  ],
+  "why": "Solid: locked into neat, rigid rows."
+ },
+ {
+  "part": "states",
+  "q": "In a solid, how do the particles move?",
+  "a": "They wiggle (vibrate) in place",
+  "w": [
+   "They slide past each other",
+   "They zoom around",
+   "They do not move at all"
+  ],
+  "why": "Solid particles vibrate back and forth but cannot leave their spots."
+ },
+ {
+  "part": "states",
+  "q": "In a liquid, the particles are…",
+  "a": "Closely packed but messy (not in neat rows)",
+  "w": [
+   "Locked in rigid rows",
+   "Spread far apart",
+   "Glowing and electrical"
+  ],
+  "why": "Liquid: touching, but not locked in rows."
+ },
+ {
+  "part": "states",
+  "q": "In a liquid, how do the particles move?",
+  "a": "They slide past each other and flow around one another",
+  "w": [
+   "They vibrate in place only",
+   "They zoom everywhere at high speed",
+   "They never touch"
+  ],
+  "why": "Liquid particles roll and flow around one another."
+ },
+ {
+  "part": "states",
+  "q": "In a gas, the particles are…",
+  "a": "Spread far apart with huge amounts of empty space",
+  "w": [
+   "Tightly packed",
+   "Closely packed but messy",
+   "Locked in place"
+  ],
+  "why": "Gas particles are far apart."
+ },
+ {
+  "part": "states",
+  "q": "In a gas, how do the particles move?",
+  "a": "They zoom everywhere, bouncing off each other and the walls",
+  "w": [
+   "They wiggle in place",
+   "They slide slowly past each other",
+   "They stay still"
+  ],
+  "why": "Gas particles move at high speeds."
+ },
+ {
+  "part": "states",
+  "q": "Which state of matter keeps its own shape AND size?",
+  "a": "Solid",
+  "w": [
+   "Liquid",
+   "Gas",
+   "All three"
+  ],
+  "why": "Solids have definite shape and volume."
+ },
+ {
+  "part": "states",
+  "q": "Which state takes the shape of its container but keeps the same volume?",
+  "a": "Liquid",
+  "w": [
+   "Solid",
+   "Gas",
+   "Plasma"
+  ],
+  "why": "Liquid: no definite shape, definite volume."
+ },
+ {
+  "part": "states",
+  "q": "Which state spreads out to fill any container?",
+  "a": "Gas",
+  "w": [
+   "Solid",
+   "Liquid",
+   "None of them"
+  ],
+  "why": "Gas has no definite shape or volume."
+ },
+ {
+  "part": "states",
+  "q": "Which state can be easily squished into a smaller space?",
+  "a": "Gas",
+  "w": [
+   "Solid",
+   "Liquid",
+   "Both solid and liquid"
+  ],
+  "why": "Gases can be squashed."
+ },
+ {
+  "part": "states",
+  "q": "Which states CANNOT be squashed?",
+  "a": "Solids and liquids",
+  "w": [
+   "Gases only",
+   "Liquids and gases",
+   "Only solids"
+  ],
+  "why": "Solid and liquid cannot be squashed."
+ },
+ {
+  "part": "states",
+  "q": "Which states have a definite (fixed) volume?",
+  "a": "Solid and liquid",
+  "w": [
+   "Liquid and gas",
+   "Gas only",
+   "Solid and gas"
+  ],
+  "why": "Gas has no fixed volume."
+ },
+ {
+  "part": "states",
+  "q": "Which state of matter has NO definite shape AND NO definite volume?",
+  "a": "Gas",
+  "w": [
+   "Solid",
+   "Liquid",
+   "Ice"
+  ],
+  "why": "Gas."
+ },
+ {
+  "part": "states",
+  "q": "Which state of matter has a definite shape AND a definite volume?",
+  "a": "Solid",
+  "w": [
+   "Liquid",
+   "Gas",
+   "Steam"
+  ],
+  "why": "Solid."
+ },
+ {
+  "part": "states",
+  "q": "Which state has NO definite shape but HAS a definite volume?",
+  "a": "Liquid",
+  "w": [
+   "Solid",
+   "Gas",
+   "Plasma"
+  ],
+  "why": "Liquid."
+ },
+ {
+  "part": "states",
+  "q": "In the diagram, which state is described as “rigid”?",
+  "a": "Solid",
+  "w": [
+   "Liquid",
+   "Gas",
+   "Both liquid and gas"
+  ],
+  "why": "Only solids are rigid."
+ },
+ {
+  "part": "states",
+  "q": "Plasma happens when…",
+  "a": "A gas gets superheated",
+  "w": [
+   "A solid is frozen",
+   "A liquid is squashed",
+   "A gas is cooled"
+  ],
+  "why": "Plasma forms when gas is superheated, as in lightning or the Sun."
+ },
+ {
+  "part": "states",
+  "q": "Where is plasma found?",
+  "a": "In lightning and the Sun",
+  "w": [
+   "In an ice cube",
+   "In a glass of juice",
+   "In a block of wood"
+  ],
+  "why": "Lightning and the Sun are plasma examples."
+ },
+ {
+  "part": "states",
+  "q": "Plasma particles have so much energy that they…",
+  "a": "Glow and carry electricity",
+  "w": [
+   "Freeze in place",
+   "Become heavier",
+   "Turn into a solid"
+  ],
+  "why": "Plasma glows and carries electricity."
+ },
+ {
+  "part": "states",
+  "q": "Plasma is called the “bonus phase” because…",
+  "a": "It is a fourth phase beyond solid, liquid and gas",
+  "w": [
+   "It is lighter than gas",
+   "It is a kind of solid",
+   "It only happens in water"
+  ],
+  "why": "It is extra to the main three."
+ },
+ {
+  "part": "states",
+  "q": "Which is an example of a solid?",
+  "a": "Ice",
+  "w": [
+   "Juice",
+   "Helium",
+   "Steam"
+  ],
+  "why": "Ice, wood and metal are solids."
+ },
+ {
+  "part": "states",
+  "q": "Which is an example of a liquid?",
+  "a": "Juice",
+  "w": [
+   "Wood",
+   "Helium",
+   "Metal"
+  ],
+  "why": "Water and juice are liquids."
+ },
+ {
+  "part": "states",
+  "q": "Which is an example of a gas?",
+  "a": "Helium",
+  "w": [
+   "Ice",
+   "Juice",
+   "Metal"
+  ],
+  "why": "Air, helium and steam are gases."
+ },
+ {
+  "part": "states",
+  "q": "Steam is a…",
+  "a": "Gas",
+  "w": [
+   "Liquid",
+   "Solid",
+   "Plasma"
+  ],
+  "why": "Steam is water in gas form."
+ },
+ {
+  "part": "states",
+  "q": "Which of these is a solid?",
+  "a": "Wood",
+  "w": [
+   "Water",
+   "Air",
+   "Steam"
+  ],
+  "why": "Wood is a solid."
+ },
+ {
+  "part": "states",
+  "q": "Which of these is a solid?",
+  "a": "Metal",
+  "w": [
+   "Juice",
+   "Helium",
+   "Steam"
+  ],
+  "why": "Metal is a solid."
+ },
+ {
+  "part": "states",
+  "q": "Which of these is a liquid?",
+  "a": "Water",
+  "w": [
+   "Ice",
+   "Air",
+   "Wood"
+  ],
+  "why": "Water is a liquid."
+ },
+ {
+  "part": "states",
+  "q": "Which of these is a gas?",
+  "a": "Air",
+  "w": [
+   "Juice",
+   "Wood",
+   "Metal"
+  ],
+  "why": "Air is a gas."
+ },
+ {
+  "part": "states",
+  "q": "Why can a gas be squished into a smaller space?",
+  "a": "Its particles are far apart with lots of empty space",
+  "w": [
+   "Its particles are locked in rows",
+   "Its particles are touching",
+   "Its particles do not move"
+  ],
+  "why": "Lots of empty space between gas particles."
+ },
+ {
+  "part": "states",
+  "q": "Why can’t a solid be squished?",
+  "a": "Its particles are tightly packed with almost no empty space",
+  "w": [
+   "Its particles are far apart",
+   "Its particles zoom around",
+   "Its particles are glowing"
+  ],
+  "why": "Almost no empty space between solid particles."
+ },
+ {
+  "part": "states",
+  "q": "Which state has the MOST empty space between particles?",
+  "a": "Gas",
+  "w": [
+   "Solid",
+   "Liquid",
+   "They are all the same"
+  ],
+  "why": "Gas particles are spread far apart."
+ },
+ {
+  "part": "states",
+  "q": "Which state has the LEAST empty space between particles?",
+  "a": "Solid",
+  "w": [
+   "Liquid",
+   "Gas",
+   "Steam"
+  ],
+  "why": "Solids are super tightly packed."
+ },
+ {
+  "part": "states",
+  "q": "Which statement is TRUE for a liquid?",
+  "a": "Particles are touching but not locked in neat rows",
+  "w": [
+   "Particles are locked in neat rows",
+   "Particles are far apart",
+   "Particles do not move"
+  ],
+  "why": "Liquid: close but messy."
+ },
+ {
+  "part": "states",
+  "q": "Which statement is TRUE for a gas?",
+  "a": "Movement energy wins over attraction",
+  "w": [
+   "Attraction wins completely",
+   "Attraction and movement are tied",
+   "Particles are rigid"
+  ],
+  "why": "Gas: movement energy wins."
+ },
+ {
+  "part": "states",
+  "q": "Which statement is TRUE for a solid?",
+  "a": "Attraction wins completely",
+  "w": [
+   "Movement energy wins",
+   "Attraction and movement are tied",
+   "Particles zoom everywhere"
+  ],
+  "why": "Solid: attraction wins."
+ },
+ {
+  "part": "phase",
+  "q": "What is the name of the phase change Solid → Liquid?",
+  "a": "Melting",
+  "w": [
+   "Deposition",
+   "Vaporization (boiling / evaporation)",
+   "Condensation"
+  ],
+  "why": "Melting: Solid → Liquid."
+ },
+ {
+  "part": "phase",
+  "q": "Melting: which direction is the change?",
+  "a": "Solid → Liquid",
+  "w": [
+   "Liquid → Gas",
+   "Gas → Liquid",
+   "Gas → Solid"
+  ],
+  "why": "Melting is Solid → Liquid."
+ },
+ {
+  "part": "phase",
+  "q": "During melting, heat is…",
+  "a": "Added (endothermic)",
+  "w": [
+   "Removed (exothermic)",
+   "Not involved at all",
+   "Added and removed equally"
+  ],
+  "why": "Melting: heat added (endothermic)."
+ },
+ {
+  "part": "phase",
+  "q": "What happens to the particles during melting?",
+  "a": "Particles speed up and break free from their fixed positions",
+  "w": [
+   "Particles lose energy rapidly and form solid crystals",
+   "Particles move fast enough to escape into the air",
+   "Particles slow down and clump together into droplets"
+  ],
+  "why": "Melting: particles speed up and break free from their fixed positions."
+ },
+ {
+  "part": "phase",
+  "q": "What is the name of the phase change Liquid → Solid?",
+  "a": "Freezing",
+  "w": [
+   "Deposition",
+   "Condensation",
+   "Sublimation"
+  ],
+  "why": "Freezing: Liquid → Solid."
+ },
+ {
+  "part": "phase",
+  "q": "Freezing: which direction is the change?",
+  "a": "Liquid → Solid",
+  "w": [
+   "Gas → Solid",
+   "Solid → Gas",
+   "Liquid → Gas"
+  ],
+  "why": "Freezing is Liquid → Solid."
+ },
+ {
+  "part": "phase",
+  "q": "During freezing, heat is…",
+  "a": "Removed (exothermic)",
+  "w": [
+   "Added (endothermic)",
+   "Not involved at all",
+   "Added and removed equally"
+  ],
+  "why": "Freezing: heat removed (exothermic)."
+ },
+ {
+  "part": "phase",
+  "q": "What happens to the particles during freezing?",
+  "a": "Particles slow down and lock into fixed positions",
+  "w": [
+   "Particles slow down and clump together into droplets",
+   "Particles speed up and break free from their fixed positions",
+   "Particles move fast enough to escape into the air"
+  ],
+  "why": "Freezing: particles slow down and lock into fixed positions."
+ },
+ {
+  "part": "phase",
+  "q": "What is the name of the phase change Liquid → Gas?",
+  "a": "Vaporization (boiling / evaporation)",
+  "w": [
+   "Sublimation",
+   "Condensation",
+   "Deposition"
+  ],
+  "why": "Vaporization (boiling / evaporation): Liquid → Gas."
+ },
+ {
+  "part": "phase",
+  "q": "Vaporization: which direction is the change?",
+  "a": "Liquid → Gas",
+  "w": [
+   "Solid → Gas",
+   "Solid → Liquid",
+   "Gas → Liquid"
+  ],
+  "why": "Vaporization is Liquid → Gas."
+ },
+ {
+  "part": "phase",
+  "q": "During vaporization, heat is…",
+  "a": "Added (endothermic)",
+  "w": [
+   "Removed (exothermic)",
+   "Not involved at all",
+   "Added and removed equally"
+  ],
+  "why": "Vaporization: heat added (endothermic)."
+ },
+ {
+  "part": "phase",
+  "q": "What happens to the particles during vaporization?",
+  "a": "Particles move fast enough to escape into the air",
+  "w": [
+   "Particles lose energy rapidly and form solid crystals",
+   "Particles gain energy so fast they skip the liquid phase",
+   "Particles slow down and lock into fixed positions"
+  ],
+  "why": "Vaporization: particles move fast enough to escape into the air."
+ },
+ {
+  "part": "phase",
+  "q": "What is the name of the phase change Gas → Liquid?",
+  "a": "Condensation",
+  "w": [
+   "Vaporization (boiling / evaporation)",
+   "Freezing",
+   "Melting"
+  ],
+  "why": "Condensation: Gas → Liquid."
+ },
+ {
+  "part": "phase",
+  "q": "Condensation: which direction is the change?",
+  "a": "Gas → Liquid",
+  "w": [
+   "Solid → Liquid",
+   "Liquid → Gas",
+   "Liquid → Solid"
+  ],
+  "why": "Condensation is Gas → Liquid."
+ },
+ {
+  "part": "phase",
+  "q": "During condensation, heat is…",
+  "a": "Removed (exothermic)",
+  "w": [
+   "Added (endothermic)",
+   "Not involved at all",
+   "Added and removed equally"
+  ],
+  "why": "Condensation: heat removed (exothermic)."
+ },
+ {
+  "part": "phase",
+  "q": "What happens to the particles during condensation?",
+  "a": "Particles slow down and clump together into droplets",
+  "w": [
+   "Particles slow down and lock into fixed positions",
+   "Particles speed up and break free from their fixed positions",
+   "Particles move fast enough to escape into the air"
+  ],
+  "why": "Condensation: particles slow down and clump together into droplets."
+ },
+ {
+  "part": "phase",
+  "q": "What is the name of the phase change Solid → Gas?",
+  "a": "Sublimation",
+  "w": [
+   "Vaporization (boiling / evaporation)",
+   "Melting",
+   "Deposition"
+  ],
+  "why": "Sublimation: Solid → Gas."
+ },
+ {
+  "part": "phase",
+  "q": "Sublimation: which direction is the change?",
+  "a": "Solid → Gas",
+  "w": [
+   "Liquid → Gas",
+   "Liquid → Solid",
+   "Gas → Solid"
+  ],
+  "why": "Sublimation is Solid → Gas."
+ },
+ {
+  "part": "phase",
+  "q": "During sublimation, heat is…",
+  "a": "Added (endothermic)",
+  "w": [
+   "Removed (exothermic)",
+   "Not involved at all",
+   "Added and removed equally"
+  ],
+  "why": "Sublimation: heat added (endothermic)."
+ },
+ {
+  "part": "phase",
+  "q": "What happens to the particles during sublimation?",
+  "a": "Particles gain energy so fast they skip the liquid phase",
+  "w": [
+   "Particles move fast enough to escape into the air",
+   "Particles lose energy rapidly and form solid crystals",
+   "Particles speed up and break free from their fixed positions"
+  ],
+  "why": "Sublimation: particles gain energy so fast they skip the liquid phase."
+ },
+ {
+  "part": "phase",
+  "q": "What is the name of the phase change Gas → Solid?",
+  "a": "Deposition",
+  "w": [
+   "Vaporization (boiling / evaporation)",
+   "Sublimation",
+   "Condensation"
+  ],
+  "why": "Deposition: Gas → Solid."
+ },
+ {
+  "part": "phase",
+  "q": "Deposition: which direction is the change?",
+  "a": "Gas → Solid",
+  "w": [
+   "Gas → Liquid",
+   "Solid → Gas",
+   "Solid → Liquid"
+  ],
+  "why": "Deposition is Gas → Solid."
+ },
+ {
+  "part": "phase",
+  "q": "During deposition, heat is…",
+  "a": "Removed (exothermic)",
+  "w": [
+   "Added (endothermic)",
+   "Not involved at all",
+   "Added and removed equally"
+  ],
+  "why": "Deposition: heat removed (exothermic)."
+ },
+ {
+  "part": "phase",
+  "q": "What happens to the particles during deposition?",
+  "a": "Particles lose energy rapidly and form solid crystals",
+  "w": [
+   "Particles speed up and break free from their fixed positions",
+   "Particles gain energy so fast they skip the liquid phase",
+   "Particles slow down and lock into fixed positions"
+  ],
+  "why": "Deposition: particles lose energy rapidly and form solid crystals."
+ },
+ {
+  "part": "phase",
+  "q": "Which phase change is shown by dry ice?",
+  "a": "Sublimation",
+  "w": [
+   "Deposition",
+   "Melting",
+   "Condensation"
+  ],
+  "why": "Sublimation example: dry ice."
+ },
+ {
+  "part": "phase",
+  "q": "Which phase change is shown by frost?",
+  "a": "Deposition",
+  "w": [
+   "Freezing",
+   "Melting",
+   "Condensation"
+  ],
+  "why": "Deposition example: frost."
+ },
+ {
+  "part": "phase",
+  "q": "Which two phase changes SKIP the liquid phase?",
+  "a": "Sublimation and deposition",
+  "w": [
+   "Melting and freezing",
+   "Vaporization and condensation",
+   "Melting and condensation"
+  ],
+  "why": "Sublimation (solid→gas) and deposition (gas→solid)."
+ },
+ {
+  "part": "phase",
+  "q": "Which phase changes are ENDOTHERMIC (heat added)?",
+  "a": "Melting, vaporization and sublimation",
+  "w": [
+   "Freezing, condensation and deposition",
+   "Melting, freezing and condensation",
+   "Deposition, sublimation and freezing"
+  ],
+  "why": "Heat is added in melting, vaporization, sublimation."
+ },
+ {
+  "part": "phase",
+  "q": "Which phase changes are EXOTHERMIC (heat removed)?",
+  "a": "Freezing, condensation and deposition",
+  "w": [
+   "Melting, vaporization and sublimation",
+   "Melting, freezing and sublimation",
+   "Vaporization, condensation and melting"
+  ],
+  "why": "Heat is removed in freezing, condensation, deposition."
+ },
+ {
+  "part": "phase",
+  "q": "Endothermic means…",
+  "a": "Heat is added (absorbed)",
+  "w": [
+   "Heat is removed (released)",
+   "No heat is involved",
+   "Particles stop moving"
+  ],
+  "why": "Endothermic = heat added."
+ },
+ {
+  "part": "phase",
+  "q": "Exothermic means…",
+  "a": "Heat is removed (released)",
+  "w": [
+   "Heat is added (absorbed)",
+   "No heat is involved",
+   "Particles speed up"
+  ],
+  "why": "Exothermic = heat removed."
+ },
+ {
+  "part": "phase",
+  "q": "A phase change is…",
+  "a": "A physical change from one state of matter to another",
+  "w": [
+   "A chemical change that makes a new substance",
+   "A change in the substance’s atoms",
+   "A change in mass only"
+  ],
+  "why": "Phase change = physical change."
+ },
+ {
+  "part": "phase",
+  "q": "During a phase change, what stays the SAME?",
+  "a": "The substance itself",
+  "w": [
+   "The arrangement of particles",
+   "The speed of particles",
+   "The state of matter"
+  ],
+  "why": "Only the arrangement and speed of particles change."
+ },
+ {
+  "part": "phase",
+  "q": "During a phase change, what CHANGES?",
+  "a": "The arrangement and speed of the particles",
+  "w": [
+   "The substance itself",
+   "Nothing at all",
+   "The mass of the substance only"
+  ],
+  "why": "Particle arrangement and speed change."
+ },
+ {
+  "part": "phase",
+  "q": "Ice melting into water is still…",
+  "a": "H₂O",
+  "w": [
+   "A new substance",
+   "CO₂",
+   "Hydrogen only"
+  ],
+  "why": "The substance does not change in a phase change."
+ },
+ {
+  "part": "phase",
+  "q": "Is melting a physical change or a chemical change?",
+  "a": "Physical change",
+  "w": [
+   "Chemical change",
+   "Both",
+   "Neither"
+  ],
+  "why": "Phase changes are physical changes."
+ },
+ {
+  "part": "phase",
+  "q": "What happens to the temperature DURING a phase change (like ice melting)?",
+  "a": "It stays constant until the entire substance finishes changing state",
+  "w": [
+   "It keeps rising steadily",
+   "It keeps falling steadily",
+   "It jumps up and down"
+  ],
+  "why": "Temperature stays constant during a phase change."
+ },
+ {
+  "part": "phase",
+  "q": "During a phase change, where does the added heat energy go?",
+  "a": "Into breaking the bonds between particles",
+  "w": [
+   "Into raising the temperature",
+   "Into making new atoms",
+   "Nowhere"
+  ],
+  "why": "Heat energy breaks bonds between particles rather than raising the temperature."
+ },
+ {
+  "part": "phase",
+  "q": "Ice at 0 °C is melting and you keep adding heat. What does the temperature do until all the ice has melted?",
+  "a": "It stays the same",
+  "w": [
+   "It rises quickly",
+   "It drops below 0 °C",
+   "It rises then falls"
+  ],
+  "why": "Temperature is constant during the phase change."
+ },
+ {
+  "part": "phase",
+  "q": "Why does the temperature stay constant while ice melts?",
+  "a": "All the added heat goes into breaking bonds between particles",
+  "w": [
+   "The heat is lost to the air",
+   "The ice is a gas",
+   "The ice has no particles"
+  ],
+  "why": "Heat breaks the bonds instead of raising temperature."
+ },
+ {
+  "part": "phase",
+  "q": "Which is the correct name for liquid water becoming water vapor?",
+  "a": "Vaporization",
+  "w": [
+   "Condensation",
+   "Sublimation",
+   "Deposition"
+  ],
+  "why": "Liquid → gas."
+ },
+ {
+  "part": "phase",
+  "q": "Dew drops forming on grass from water vapor in the air is…",
+  "a": "Condensation",
+  "w": [
+   "Vaporization",
+   "Melting",
+   "Sublimation"
+  ],
+  "why": "Gas → liquid."
+ },
+ {
+  "part": "phase",
+  "q": "Water in a freezer turning into ice is…",
+  "a": "Freezing",
+  "w": [
+   "Melting",
+   "Deposition",
+   "Vaporization"
+  ],
+  "why": "Liquid → solid."
+ },
+ {
+  "part": "phase",
+  "q": "An ice cube turning to water on a warm table is…",
+  "a": "Melting",
+  "w": [
+   "Freezing",
+   "Condensation",
+   "Sublimation"
+  ],
+  "why": "Solid → liquid."
+ },
+ {
+  "part": "phase",
+  "q": "Which phase change is the reverse of melting?",
+  "a": "Freezing",
+  "w": [
+   "Condensation",
+   "Sublimation",
+   "Deposition"
+  ],
+  "why": "Melting reverses freezing."
+ },
+ {
+  "part": "phase",
+  "q": "Which phase change is the reverse of vaporization?",
+  "a": "Condensation",
+  "w": [
+   "Freezing",
+   "Deposition",
+   "Melting"
+  ],
+  "why": "Vaporization (liquid→gas) reverses condensation (gas→liquid)."
+ },
+ {
+  "part": "phase",
+  "q": "Which phase change is the reverse of sublimation?",
+  "a": "Deposition",
+  "w": [
+   "Condensation",
+   "Freezing",
+   "Melting"
+  ],
+  "why": "Sublimation (solid→gas) reverses deposition (gas→solid)."
+ },
+ {
+  "part": "phase",
+  "q": "Boiling and evaporation are both examples of…",
+  "a": "Vaporization",
+  "w": [
+   "Condensation",
+   "Sublimation",
+   "Freezing"
+  ],
+  "why": "Vaporization (boiling/evaporation)."
+ },
+ {
+  "part": "phase",
+  "q": "In sublimation, particles gain energy so fast that they…",
+  "a": "Skip the liquid phase",
+  "w": [
+   "Lock into fixed positions",
+   "Clump into droplets",
+   "Stop moving"
+  ],
+  "why": "They go straight from solid to gas."
+ },
+ {
+  "part": "phase",
+  "q": "In deposition, particles lose energy rapidly and…",
+  "a": "Form solid crystals",
+  "w": [
+   "Form droplets",
+   "Escape into the air",
+   "Break free from fixed positions"
+  ],
+  "why": "Gas particles form solid crystals (frost)."
+ },
+ {
+  "part": "phys",
+  "q": "A physical property is one you can…",
+  "a": "Observe or measure without changing what the substance is",
+  "w": [
+   "See only after a chemical reaction",
+   "Find only by burning it",
+   "Observe only by mixing it with acid"
+  ],
+  "why": "Physical properties are observed without changing the substance."
+ },
+ {
+  "part": "phys",
+  "q": "Which tool measures mass?",
+  "a": "A balance",
+  "w": [
+   "A ruler",
+   "A thermometer",
+   "A graduated cylinder"
+  ],
+  "why": "A balance measures mass."
+ },
+ {
+  "part": "phys",
+  "q": "Which tool measures the volume of a liquid?",
+  "a": "A graduated cylinder",
+  "w": [
+   "A balance",
+   "A ruler",
+   "A magnet"
+  ],
+  "why": "Graduated cylinders measure volume."
+ },
+ {
+  "part": "phys",
+  "q": "Which tool measures length?",
+  "a": "A ruler",
+  "w": [
+   "A balance",
+   "A thermometer",
+   "A graduated cylinder"
+  ],
+  "why": "A ruler measures length."
+ },
+ {
+  "part": "phys",
+  "q": "Which tool measures temperature?",
+  "a": "A thermometer",
+  "w": [
+   "A ruler",
+   "A scale",
+   "A graduated cylinder"
+  ],
+  "why": "A thermometer measures temperature."
+ },
+ {
+  "part": "phys",
+  "q": "Mass is…",
+  "a": "The amount of matter in an object",
+  "w": [
+   "The amount of space an object takes up",
+   "How tightly packed matter is",
+   "How hot an object is"
+  ],
+  "why": "Mass: amount of matter."
+ },
+ {
+  "part": "phys",
+  "q": "Mass is measured in…",
+  "a": "Grams, pounds, kilograms or tons",
+  "w": [
+   "Liters or milliliters",
+   "Degrees",
+   "Meters only"
+  ],
+  "why": "Units of mass."
+ },
+ {
+  "part": "phys",
+  "q": "Volume is…",
+  "a": "The amount of space an object takes up",
+  "w": [
+   "The amount of matter in an object",
+   "How tightly matter is packed",
+   "The temperature of an object"
+  ],
+  "why": "Volume: space an object takes up."
+ },
+ {
+  "part": "phys",
+  "q": "Volume is measured in…",
+  "a": "Liters or milliliters",
+  "w": [
+   "Grams or kilograms",
+   "Pounds or tons",
+   "Degrees"
+  ],
+  "why": "Units of volume."
+ },
+ {
+  "part": "phys",
+  "q": "Density is…",
+  "a": "How tightly packed the matter is within a given volume",
+  "w": [
+   "The amount of matter in an object",
+   "The amount of space an object takes up",
+   "How well something dissolves"
+  ],
+  "why": "Density: how tightly matter is packed."
+ },
+ {
+  "part": "phys",
+  "q": "The melting point is the temperature at which a substance changes from…",
+  "a": "A solid to a liquid",
+  "w": [
+   "A liquid to a gas",
+   "A gas to a liquid",
+   "A liquid to a solid"
+  ],
+  "why": "Melting point: solid → liquid."
+ },
+ {
+  "part": "phys",
+  "q": "The boiling point is the temperature at which a substance changes from…",
+  "a": "A liquid to a gas",
+  "w": [
+   "A solid to a liquid",
+   "A gas to a liquid",
+   "A solid to a gas"
+  ],
+  "why": "Boiling point: liquid → gas."
+ },
+ {
+  "part": "phys",
+  "q": "Which property tells you whether a material is attracted to a magnet?",
+  "a": "Magnetism",
+  "w": [
+   "Solubility",
+   "Conductivity",
+   "Malleability"
+  ],
+  "why": "Magnetism."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these materials is magnetic?",
+  "a": "Iron",
+  "w": [
+   "Plastic",
+   "Aluminum",
+   "Wood"
+  ],
+  "why": "Iron, nickel and cobalt are magnetic."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these materials is magnetic?",
+  "a": "Nickel",
+  "w": [
+   "Aluminum",
+   "Plastic",
+   "Rubber"
+  ],
+  "why": "Nickel is magnetic."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these materials is magnetic?",
+  "a": "Cobalt",
+  "w": [
+   "Plastic",
+   "Aluminum",
+   "Wood"
+  ],
+  "why": "Cobalt is magnetic."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these is NOT magnetic?",
+  "a": "Aluminum",
+  "w": [
+   "Iron",
+   "Nickel",
+   "Cobalt"
+  ],
+  "why": "Plastic and aluminum are not magnetic."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these is NOT magnetic?",
+  "a": "Plastic",
+  "w": [
+   "Iron",
+   "Nickel",
+   "Cobalt"
+  ],
+  "why": "Plastic is not magnetic."
+ },
+ {
+  "part": "phys",
+  "q": "Solubility is…",
+  "a": "How well a substance dissolves in another substance, usually water",
+  "w": [
+   "How easily heat flows through it",
+   "How tightly its matter is packed",
+   "How easily it catches fire"
+  ],
+  "why": "Solubility: dissolving."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these is soluble in water?",
+  "a": "Salt",
+  "w": [
+   "Sand",
+   "Plastic",
+   "Iron"
+  ],
+  "why": "Salt and sugar are soluble."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these is soluble in water?",
+  "a": "Sugar",
+  "w": [
+   "Sand",
+   "Rubber",
+   "Wood"
+  ],
+  "why": "Sugar is soluble."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these is INSOLUBLE in water?",
+  "a": "Sand",
+  "w": [
+   "Salt",
+   "Sugar",
+   "Both salt and sugar"
+  ],
+  "why": "Sand is insoluble."
+ },
+ {
+  "part": "phys",
+  "q": "Conductivity is…",
+  "a": "How easily heat or electricity passes through a material",
+  "w": [
+   "How well a substance dissolves",
+   "How easily it is bent",
+   "How it looks and feels"
+  ],
+  "why": "Conductivity."
+ },
+ {
+  "part": "phys",
+  "q": "A conductor…",
+  "a": "Lets heat or electricity flow easily (like metals)",
+  "w": [
+   "Blocks heat or electricity (like rubber)",
+   "Dissolves in water",
+   "Is always a liquid"
+  ],
+  "why": "Conductors: metals."
+ },
+ {
+  "part": "phys",
+  "q": "An insulator…",
+  "a": "Blocks the flow of heat or electricity (like rubber and wood)",
+  "w": [
+   "Lets energy flow easily",
+   "Is always magnetic",
+   "Is always a gas"
+  ],
+  "why": "Insulators block energy."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these is a conductor?",
+  "a": "Metal",
+  "w": [
+   "Rubber",
+   "Wood",
+   "Plastic wrap"
+  ],
+  "why": "Metals are conductors."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these is an insulator?",
+  "a": "Rubber",
+  "w": [
+   "Metal",
+   "Iron",
+   "Nickel"
+  ],
+  "why": "Rubber and wood are insulators."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these is an insulator?",
+  "a": "Wood",
+  "w": [
+   "Metal",
+   "Iron",
+   "Cobalt"
+  ],
+  "why": "Wood is an insulator."
+ },
+ {
+  "part": "phys",
+  "q": "Malleability is…",
+  "a": "Whether a solid can be hammered or bent into thin sheets without breaking",
+  "w": [
+   "How well it dissolves",
+   "How it conducts electricity",
+   "How heavy it is"
+  ],
+  "why": "Malleability & flexibility."
+ },
+ {
+  "part": "phys",
+  "q": "Color, texture and hardness describe…",
+  "a": "How the surface looks and feels and how easily it is scratched or dented",
+  "w": [
+   "How well it dissolves",
+   "How it reacts with acid",
+   "How flammable it is"
+  ],
+  "why": "Observable physical properties."
+ },
+ {
+  "part": "phys",
+  "q": "Which words describe TEXTURE?",
+  "a": "Smooth, rough, bumpy",
+  "w": [
+   "Acidic, basic, neutral",
+   "Flammable, toxic, stable",
+   "Heavy, light, medium"
+  ],
+  "why": "Texture: smooth, rough, bumpy."
+ },
+ {
+  "part": "phys",
+  "q": "Hardness describes…",
+  "a": "How easily a material can be scratched or dented",
+  "w": [
+   "How well it dissolves",
+   "How hot it is",
+   "How much it weighs"
+  ],
+  "why": "Hardness."
+ },
+ {
+  "part": "phys",
+  "q": "State of matter (as a physical property) means…",
+  "a": "Whether the material is a solid, liquid or gas at room temperature",
+  "w": [
+   "Whether it burns",
+   "Whether it is acidic",
+   "Whether it rusts"
+  ],
+  "why": "State of matter at room temperature."
+ },
+ {
+  "part": "phys",
+  "q": "Measurable physical properties are described using…",
+  "a": "Numbers and scientific tools",
+  "w": [
+   "Only your senses",
+   "Only chemical reactions",
+   "Only color"
+  ],
+  "why": "Measurable properties use numbers and tools."
+ },
+ {
+  "part": "phys",
+  "q": "Observable & testable physical properties are identified using…",
+  "a": "Your senses or simple classroom tests",
+  "w": [
+   "Only a balance",
+   "Only chemical reactions",
+   "Only a thermometer"
+  ],
+  "why": "Observable properties use senses/simple tests."
+ },
+ {
+  "part": "phys",
+  "q": "Which is a MEASURABLE physical property?",
+  "a": "Mass",
+  "w": [
+   "Smoothness",
+   "Color",
+   "Whether it is magnetic"
+  ],
+  "why": "Mass, volume, density, melting/boiling points are measurable."
+ },
+ {
+  "part": "phys",
+  "q": "Which is an OBSERVABLE & TESTABLE physical property?",
+  "a": "Magnetism",
+  "w": [
+   "Mass",
+   "Volume",
+   "Boiling point"
+  ],
+  "why": "Magnetism, solubility, conductivity are testable."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these is a measurable physical property?",
+  "a": "Volume",
+  "w": [
+   "Color",
+   "Texture",
+   "Hardness"
+  ],
+  "why": "Volume is measured with tools."
+ },
+ {
+  "part": "phys",
+  "q": "Which of these is a measurable physical property?",
+  "a": "Boiling point",
+  "w": [
+   "Magnetism",
+   "Solubility",
+   "Conductivity"
+  ],
+  "why": "Melting & boiling points are measurable."
+ },
+ {
+  "part": "size",
+  "q": "Is mass size-dependent or size-independent?",
+  "a": "Size-dependent (extensive)",
+  "w": [
+   "Size-independent (intensive)",
+   "Neither",
+   "Both"
+  ],
+  "why": "Mass changes with the amount of material."
+ },
+ {
+  "part": "size",
+  "q": "Is volume size-dependent or size-independent?",
+  "a": "Size-dependent (extensive)",
+  "w": [
+   "Size-independent (intensive)",
+   "Neither",
+   "Both"
+  ],
+  "why": "Volume changes with the amount of material."
+ },
+ {
+  "part": "size",
+  "q": "Is length size-dependent or size-independent?",
+  "a": "Size-dependent (extensive)",
+  "w": [
+   "Size-independent (intensive)",
+   "Neither",
+   "Both"
+  ],
+  "why": "Length changes with the amount of material."
+ },
+ {
+  "part": "size",
+  "q": "Is density size-dependent or size-independent?",
+  "a": "Size-independent (intensive)",
+  "w": [
+   "Size-dependent (extensive)",
+   "Neither",
+   "Both"
+  ],
+  "why": "Density stays the same no matter how big the sample is."
+ },
+ {
+  "part": "size",
+  "q": "Is melting point size-dependent or size-independent?",
+  "a": "Size-independent (intensive)",
+  "w": [
+   "Size-dependent (extensive)",
+   "Neither",
+   "Both"
+  ],
+  "why": "Melting point stays the same no matter how big the sample is."
+ },
+ {
+  "part": "size",
+  "q": "Is boiling point size-dependent or size-independent?",
+  "a": "Size-independent (intensive)",
+  "w": [
+   "Size-dependent (extensive)",
+   "Neither",
+   "Both"
+  ],
+  "why": "Boiling point stays the same no matter how big the sample is."
+ },
+ {
+  "part": "size",
+  "q": "Is magnetism size-dependent or size-independent?",
+  "a": "Size-independent (intensive)",
+  "w": [
+   "Size-dependent (extensive)",
+   "Neither",
+   "Both"
+  ],
+  "why": "Magnetism stays the same no matter how big the sample is."
+ },
+ {
+  "part": "size",
+  "q": "Is solubility size-dependent or size-independent?",
+  "a": "Size-independent (intensive)",
+  "w": [
+   "Size-dependent (extensive)",
+   "Neither",
+   "Both"
+  ],
+  "why": "Solubility stays the same no matter how big the sample is."
+ },
+ {
+  "part": "size",
+  "q": "Is conductivity size-dependent or size-independent?",
+  "a": "Size-independent (intensive)",
+  "w": [
+   "Size-dependent (extensive)",
+   "Neither",
+   "Both"
+  ],
+  "why": "Conductivity stays the same no matter how big the sample is."
+ },
+ {
+  "part": "size",
+  "q": "Which property is SIZE-INDEPENDENT (intensive)?",
+  "a": "Boiling point",
+  "w": [
+   "Mass",
+   "Length",
+   "Volume"
+  ],
+  "why": "Boiling point does not change with sample size."
+ },
+ {
+  "part": "size",
+  "q": "Which property is SIZE-INDEPENDENT (intensive)?",
+  "a": "Conductivity",
+  "w": [
+   "Length",
+   "Volume",
+   "Mass"
+  ],
+  "why": "Conductivity does not change with sample size."
+ },
+ {
+  "part": "size",
+  "q": "Which property is SIZE-INDEPENDENT (intensive)?",
+  "a": "Solubility",
+  "w": [
+   "Volume",
+   "Length",
+   "Mass"
+  ],
+  "why": "Solubility does not change with sample size."
+ },
+ {
+  "part": "size",
+  "q": "Which property is SIZE-INDEPENDENT (intensive)?",
+  "a": "Magnetism",
+  "w": [
+   "Volume",
+   "Length",
+   "Mass"
+  ],
+  "why": "Magnetism does not change with sample size."
+ },
+ {
+  "part": "size",
+  "q": "Which property is SIZE-DEPENDENT (extensive)?",
+  "a": "Mass",
+  "w": [
+   "Conductivity",
+   "Melting point",
+   "Density"
+  ],
+  "why": "Mass changes with the amount of material."
+ },
+ {
+  "part": "size",
+  "q": "Which property is SIZE-DEPENDENT (extensive)?",
+  "a": "Length",
+  "w": [
+   "Conductivity",
+   "Magnetism",
+   "Boiling point"
+  ],
+  "why": "Length changes with the amount of material."
+ },
+ {
+  "part": "size",
+  "q": "Size-dependent (extensive) properties…",
+  "a": "Change if you have more or less of the material",
+  "w": [
+   "Stay the same no matter the sample size",
+   "Are only chemical",
+   "Are only found in gases"
+  ],
+  "why": "Extensive = depends on amount."
+ },
+ {
+  "part": "size",
+  "q": "Size-independent (intensive) properties…",
+  "a": "Stay exactly the same no matter how big or small the sample is",
+  "w": [
+   "Change with the amount of material",
+   "Are always measured in grams",
+   "Only apply to gases"
+  ],
+  "why": "Intensive = independent of amount."
+ },
+ {
+  "part": "size",
+  "q": "Which kind of property is great for identifying unknown substances?",
+  "a": "Size-independent (intensive)",
+  "w": [
+   "Size-dependent (extensive)",
+   "Mass",
+   "Volume"
+  ],
+  "why": "Size-independent properties are great for identification."
+ },
+ {
+  "part": "size",
+  "q": "Another name for a size-dependent property is…",
+  "a": "Extensive",
+  "w": [
+   "Intensive",
+   "Chemical",
+   "Plasma"
+  ],
+  "why": "Size-dependent = extensive."
+ },
+ {
+  "part": "size",
+  "q": "Another name for a size-independent property is…",
+  "a": "Intensive",
+  "w": [
+   "Extensive",
+   "Chemical",
+   "Plasma"
+  ],
+  "why": "Size-independent = intensive."
+ },
+ {
+  "part": "size",
+  "q": "A tiny drop of water and a full swimming pool of water have the same…",
+  "a": "Density",
+  "w": [
+   "Mass",
+   "Volume",
+   "Weight"
+  ],
+  "why": "They have very different masses and volumes but the exact same density."
+ },
+ {
+  "part": "size",
+  "q": "A drop of water and a pool of water have different…",
+  "a": "Masses and volumes",
+  "w": [
+   "Densities",
+   "Boiling points",
+   "Melting points"
+  ],
+  "why": "Mass and volume are size-dependent."
+ },
+ {
+  "part": "size",
+  "q": "A tiny drop of pure water and a huge bucket of pure water both boil at…",
+  "a": "100 °C",
+  "w": [
+   "50 °C",
+   "0 °C",
+   "200 °C"
+  ],
+  "why": "Boiling point is the same for any amount of pure water."
+ },
+ {
+  "part": "size",
+  "q": "Which are CHARACTERISTIC properties (stay the same no matter how much you have)?",
+  "a": "Density, melting point and boiling point",
+  "w": [
+   "Mass, volume and length",
+   "Color only",
+   "Weight and length"
+  ],
+  "why": "Characteristic properties do not depend on amount."
+ },
+ {
+  "part": "size",
+  "q": "If you cut a piece of iron in half, which property stays the SAME?",
+  "a": "Density",
+  "w": [
+   "Mass",
+   "Volume",
+   "Length"
+  ],
+  "why": "Density is size-independent."
+ },
+ {
+  "part": "size",
+  "q": "If you cut a piece of iron in half, which property CHANGES?",
+  "a": "Mass",
+  "w": [
+   "Density",
+   "Magnetism",
+   "Melting point"
+  ],
+  "why": "Mass is size-dependent."
+ },
+ {
+  "part": "size",
+  "q": "Which pair contains one size-dependent and one size-independent property?",
+  "a": "Mass and density",
+  "w": [
+   "Mass and volume",
+   "Density and boiling point",
+   "Melting point and solubility"
+  ],
+  "why": "Mass is dependent; density is independent."
+ },
+ {
+  "part": "dens",
+  "q": "What is the formula for density?",
+  "a": "Density = Mass ÷ Volume",
+  "w": [
+   "Density = Mass × Volume",
+   "Density = Volume ÷ Mass",
+   "Density = Mass + Volume"
+  ],
+  "why": "Density = Mass / Volume."
+ },
+ {
+  "part": "dens",
+  "q": "Density determines whether an object…",
+  "a": "Sinks or floats in a liquid",
+  "w": [
+   "Dissolves in a liquid",
+   "Conducts electricity",
+   "Catches fire"
+  ],
+  "why": "Density decides float or sink."
+ },
+ {
+  "part": "dens",
+  "q": "Objects with a density LESS than water will…",
+  "a": "Float",
+  "w": [
+   "Sink",
+   "Dissolve",
+   "Boil"
+  ],
+  "why": "Density less than 1: float."
+ },
+ {
+  "part": "dens",
+  "q": "Objects with a density GREATER than water will…",
+  "a": "Sink",
+  "w": [
+   "Float",
+   "Melt",
+   "Evaporate"
+  ],
+  "why": "Density greater than 1: sink."
+ },
+ {
+  "part": "dens",
+  "q": "The density of water is about…",
+  "a": "1 g/mL",
+  "w": [
+   "10 g/mL",
+   "0.1 g/mL",
+   "100 g/mL"
+  ],
+  "why": "Water’s density is 1."
+ },
+ {
+  "part": "dens",
+  "q": "If you heat a substance, its particles move faster and spread apart, so it usually…",
+  "a": "Expands and becomes less dense",
+  "w": [
+   "Shrinks and becomes more dense",
+   "Stays exactly the same",
+   "Turns into a new substance"
+  ],
+  "why": "Heating usually causes expansion and lower density."
+ },
+ {
+  "part": "dens",
+  "q": "What does adding heat (thermal energy) do to particles?",
+  "a": "Makes them move faster and spread apart",
+  "w": [
+   "Makes them stop moving",
+   "Makes them pack tighter",
+   "Makes them disappear"
+  ],
+  "why": "Heat → faster, more spread out."
+ },
+ {
+  "part": "dens",
+  "q": "When a substance expands, its volume…",
+  "a": "Increases",
+  "w": [
+   "Decreases",
+   "Stays the same",
+   "Becomes zero"
+  ],
+  "why": "Expand = volume increases."
+ },
+ {
+  "part": "dens",
+  "q": "Density is a ____ property.",
+  "a": "Physical (and size-independent)",
+  "w": [
+   "Chemical",
+   "Biological",
+   "Size-dependent"
+  ],
+  "why": "Density can be measured without changing the substance."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 10 g and a volume of 2 mL. What is its density?",
+  "a": "5 g/mL",
+  "w": [
+   "8 g/mL",
+   "4 g/mL",
+   "7 g/mL"
+  ],
+  "why": "Density = 10 ÷ 2 = 5 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 10 g and a volume of 2 mL. Will it float or sink in water?",
+  "a": "It will sink (density = 5 g/mL)",
+  "w": [
+   "It will float (density = 5 g/mL)",
+   "It will float, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 5 g/mL is greater than water (1), so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 20 g and a volume of 4 mL. What is its density?",
+  "a": "5 g/mL",
+  "w": [
+   "10 g/mL",
+   "7 g/mL",
+   "4 g/mL"
+  ],
+  "why": "Density = 20 ÷ 4 = 5 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 20 g and a volume of 4 mL. Will it float or sink in water?",
+  "a": "It will sink (density = 5 g/mL)",
+  "w": [
+   "It will float (density = 5 g/mL)",
+   "It will float, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 5 g/mL is greater than water (1), so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 12 g and a volume of 3 mL. What is its density?",
+  "a": "4 g/mL",
+  "w": [
+   "8 g/mL",
+   "12 g/mL",
+   "25 g/mL"
+  ],
+  "why": "Density = 12 ÷ 3 = 4 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 12 g and a volume of 3 mL. Will it float or sink in water?",
+  "a": "It will sink (density = 4 g/mL)",
+  "w": [
+   "It will float (density = 4 g/mL)",
+   "It will float, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 4 g/mL is greater than water (1), so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 30 g and a volume of 5 mL. What is its density?",
+  "a": "6 g/mL",
+  "w": [
+   "7 g/mL",
+   "0.5 g/mL",
+   "25 g/mL"
+  ],
+  "why": "Density = 30 ÷ 5 = 6 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 30 g and a volume of 5 mL. Will it float or sink in water?",
+  "a": "It will sink (density = 6 g/mL)",
+  "w": [
+   "It will float (density = 6 g/mL)",
+   "It will float, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 6 g/mL is greater than water (1), so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 8 g and a volume of 4 mL. What is its density?",
+  "a": "2 g/mL",
+  "w": [
+   "6 g/mL",
+   "25 g/mL",
+   "3 g/mL"
+  ],
+  "why": "Density = 8 ÷ 4 = 2 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 8 g and a volume of 4 mL. Will it float or sink in water?",
+  "a": "It will sink (density = 2 g/mL)",
+  "w": [
+   "It will float (density = 2 g/mL)",
+   "It will float, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 2 g/mL is greater than water (1), so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 100 g and a volume of 20 mL. What is its density?",
+  "a": "5 g/mL",
+  "w": [
+   "1 g/mL",
+   "2 g/mL",
+   "6 g/mL"
+  ],
+  "why": "Density = 100 ÷ 20 = 5 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 100 g and a volume of 20 mL. Will it float or sink in water?",
+  "a": "It will sink (density = 5 g/mL)",
+  "w": [
+   "It will float (density = 5 g/mL)",
+   "It will float, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 5 g/mL is greater than water (1), so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 6 g and a volume of 3 mL. What is its density?",
+  "a": "2 g/mL",
+  "w": [
+   "12 g/mL",
+   "5 g/mL",
+   "25 g/mL"
+  ],
+  "why": "Density = 6 ÷ 3 = 2 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 6 g and a volume of 3 mL. Will it float or sink in water?",
+  "a": "It will sink (density = 2 g/mL)",
+  "w": [
+   "It will float (density = 2 g/mL)",
+   "It will float, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 2 g/mL is greater than water (1), so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 50 g and a volume of 10 mL. What is its density?",
+  "a": "5 g/mL",
+  "w": [
+   "2 g/mL",
+   "20 g/mL",
+   "6 g/mL"
+  ],
+  "why": "Density = 50 ÷ 10 = 5 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 50 g and a volume of 10 mL. Will it float or sink in water?",
+  "a": "It will sink (density = 5 g/mL)",
+  "w": [
+   "It will float (density = 5 g/mL)",
+   "It will float, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 5 g/mL is greater than water (1), so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 24 g and a volume of 8 mL. What is its density?",
+  "a": "3 g/mL",
+  "w": [
+   "7 g/mL",
+   "25 g/mL",
+   "6 g/mL"
+  ],
+  "why": "Density = 24 ÷ 8 = 3 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 24 g and a volume of 8 mL. Will it float or sink in water?",
+  "a": "It will sink (density = 3 g/mL)",
+  "w": [
+   "It will float (density = 3 g/mL)",
+   "It will float, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 3 g/mL is greater than water (1), so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 18 g and a volume of 6 mL. What is its density?",
+  "a": "3 g/mL",
+  "w": [
+   "15 g/mL",
+   "6 g/mL",
+   "12 g/mL"
+  ],
+  "why": "Density = 18 ÷ 6 = 3 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 18 g and a volume of 6 mL. Will it float or sink in water?",
+  "a": "It will sink (density = 3 g/mL)",
+  "w": [
+   "It will float (density = 3 g/mL)",
+   "It will float, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 3 g/mL is greater than water (1), so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 9 g and a volume of 3 mL. What is its density?",
+  "a": "3 g/mL",
+  "w": [
+   "15 g/mL",
+   "10 g/mL",
+   "0.5 g/mL"
+  ],
+  "why": "Density = 9 ÷ 3 = 3 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 9 g and a volume of 3 mL. Will it float or sink in water?",
+  "a": "It will sink (density = 3 g/mL)",
+  "w": [
+   "It will float (density = 3 g/mL)",
+   "It will float, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 3 g/mL is greater than water (1), so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 40 g and a volume of 8 mL. What is its density?",
+  "a": "5 g/mL",
+  "w": [
+   "20 g/mL",
+   "15 g/mL",
+   "0.5 g/mL"
+  ],
+  "why": "Density = 40 ÷ 8 = 5 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 40 g and a volume of 8 mL. Will it float or sink in water?",
+  "a": "It will sink (density = 5 g/mL)",
+  "w": [
+   "It will float (density = 5 g/mL)",
+   "It will float, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 5 g/mL is greater than water (1), so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 2 g and a volume of 4 mL. What is its density?",
+  "a": "0.5 g/mL",
+  "w": [
+   "4 g/mL",
+   "8 g/mL",
+   "2 g/mL"
+  ],
+  "why": "Density = 2 ÷ 4 = 0.5 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 2 g and a volume of 4 mL. Will it float or sink in water?",
+  "a": "It will float (density = 0.5 g/mL)",
+  "w": [
+   "It will sink (density = 0.5 g/mL)",
+   "It will sink, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 0.5 g/mL is less than water (1), so it floats."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 5 g and a volume of 10 mL. What is its density?",
+  "a": "0.5 g/mL",
+  "w": [
+   "25 g/mL",
+   "5 g/mL",
+   "12 g/mL"
+  ],
+  "why": "Density = 5 ÷ 10 = 0.5 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 5 g and a volume of 10 mL. Will it float or sink in water?",
+  "a": "It will float (density = 0.5 g/mL)",
+  "w": [
+   "It will sink (density = 0.5 g/mL)",
+   "It will sink, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 0.5 g/mL is less than water (1), so it floats."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 3 g and a volume of 6 mL. What is its density?",
+  "a": "0.5 g/mL",
+  "w": [
+   "2 g/mL",
+   "12 g/mL",
+   "25 g/mL"
+  ],
+  "why": "Density = 3 ÷ 6 = 0.5 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 3 g and a volume of 6 mL. Will it float or sink in water?",
+  "a": "It will float (density = 0.5 g/mL)",
+  "w": [
+   "It will sink (density = 0.5 g/mL)",
+   "It will sink, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 0.5 g/mL is less than water (1), so it floats."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 7 g and a volume of 10 mL. What is its density?",
+  "a": "0.7 g/mL",
+  "w": [
+   "3 g/mL",
+   "25 g/mL",
+   "20 g/mL"
+  ],
+  "why": "Density = 7 ÷ 10 = 0.7 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a mass of 7 g and a volume of 10 mL. Will it float or sink in water?",
+  "a": "It will float (density = 0.7 g/mL)",
+  "w": [
+   "It will sink (density = 0.7 g/mL)",
+   "It will sink, because mass decides",
+   "Not enough information"
+  ],
+  "why": "Density 0.7 g/mL is less than water (1), so it floats."
+ },
+ {
+  "part": "dens",
+  "q": "A substance has a density of 2 g/mL and a volume of 5 mL. What is its mass?",
+  "a": "10 g",
+  "w": [
+   "5 g",
+   "20 g",
+   "15 g"
+  ],
+  "why": "Mass = density × volume = 2 × 5 = 10 g."
+ },
+ {
+  "part": "dens",
+  "q": "A substance has a density of 3 g/mL and a volume of 4 mL. What is its mass?",
+  "a": "12 g",
+  "w": [
+   "6 g",
+   "24 g",
+   "17 g"
+  ],
+  "why": "Mass = density × volume = 3 × 4 = 12 g."
+ },
+ {
+  "part": "dens",
+  "q": "A substance has a density of 5 g/mL and a volume of 6 mL. What is its mass?",
+  "a": "30 g",
+  "w": [
+   "15 g",
+   "60 g",
+   "35 g"
+  ],
+  "why": "Mass = density × volume = 5 × 6 = 30 g."
+ },
+ {
+  "part": "dens",
+  "q": "A substance has a density of 4 g/mL and a volume of 10 mL. What is its mass?",
+  "a": "40 g",
+  "w": [
+   "20 g",
+   "80 g",
+   "45 g"
+  ],
+  "why": "Mass = density × volume = 4 × 10 = 40 g."
+ },
+ {
+  "part": "dens",
+  "q": "A substance has a density of 8 g/mL and a volume of 3 mL. What is its mass?",
+  "a": "24 g",
+  "w": [
+   "12 g",
+   "48 g",
+   "29 g"
+  ],
+  "why": "Mass = density × volume = 8 × 3 = 24 g."
+ },
+ {
+  "part": "dens",
+  "q": "A substance has a density of 0.5 g/mL and a volume of 20 mL. What is its mass?",
+  "a": "10 g",
+  "w": [
+   "5 g",
+   "20 g",
+   "15 g"
+  ],
+  "why": "Mass = density × volume = 0.5 × 20 = 10 g."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a density of 0.3 g/mL. In water (1 g/mL) it will…",
+  "a": "Float",
+  "w": [
+   "Sink",
+   "Dissolve",
+   "Boil"
+  ],
+  "why": "0.3 is less than 1, so it floats."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a density of 0.5 g/mL. In water (1 g/mL) it will…",
+  "a": "Float",
+  "w": [
+   "Sink",
+   "Dissolve",
+   "Boil"
+  ],
+  "why": "0.5 is less than 1, so it floats."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a density of 0.8 g/mL. In water (1 g/mL) it will…",
+  "a": "Float",
+  "w": [
+   "Sink",
+   "Dissolve",
+   "Boil"
+  ],
+  "why": "0.8 is less than 1, so it floats."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a density of 0.9 g/mL. In water (1 g/mL) it will…",
+  "a": "Float",
+  "w": [
+   "Sink",
+   "Dissolve",
+   "Boil"
+  ],
+  "why": "0.9 is less than 1, so it floats."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a density of 1.5 g/mL. In water (1 g/mL) it will…",
+  "a": "Sink",
+  "w": [
+   "Float",
+   "Dissolve",
+   "Boil"
+  ],
+  "why": "1.5 is greater than 1, so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a density of 2.7 g/mL. In water (1 g/mL) it will…",
+  "a": "Sink",
+  "w": [
+   "Float",
+   "Dissolve",
+   "Boil"
+  ],
+  "why": "2.7 is greater than 1, so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a density of 7.9 g/mL. In water (1 g/mL) it will…",
+  "a": "Sink",
+  "w": [
+   "Float",
+   "Dissolve",
+   "Boil"
+  ],
+  "why": "7.9 is greater than 1, so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "An object has a density of 11.3 g/mL. In water (1 g/mL) it will…",
+  "a": "Sink",
+  "w": [
+   "Float",
+   "Dissolve",
+   "Boil"
+  ],
+  "why": "11.3 is greater than 1, so it sinks."
+ },
+ {
+  "part": "dens",
+  "q": "Which statement is TRUE?",
+  "a": "Objects with density less than 1 g/mL float in water",
+  "w": [
+   "Objects with density less than 1 g/mL sink in water",
+   "Mass alone decides float or sink",
+   "Volume alone decides float or sink"
+  ],
+  "why": "Compare density with water’s 1 g/mL."
+ },
+ {
+  "part": "dens",
+  "q": "You have a big heavy log and a tiny pebble. The log floats and the pebble sinks. Why?",
+  "a": "The log is less dense than water and the pebble is more dense",
+  "w": [
+   "The log has less mass",
+   "Big things always float",
+   "The pebble has more volume"
+  ],
+  "why": "Density, not size or mass alone, decides."
+ },
+ {
+  "part": "dens",
+  "q": "Which two measurements do you need to calculate density?",
+  "a": "Mass and volume",
+  "w": [
+   "Length and color",
+   "Temperature and mass",
+   "Volume and color"
+  ],
+  "why": "Density = Mass ÷ Volume."
+ },
+ {
+  "part": "dens",
+  "q": "What happens to density if mass stays the same but volume gets bigger?",
+  "a": "Density decreases",
+  "w": [
+   "Density increases",
+   "Density stays the same",
+   "Density becomes zero"
+  ],
+  "why": "Same mass spread over more volume is less dense."
+ },
+ {
+  "part": "dens",
+  "q": "When a gas is heated, it expands. Its density…",
+  "a": "Decreases",
+  "w": [
+   "Increases",
+   "Stays the same",
+   "Doubles"
+  ],
+  "why": "Same particles take up more volume."
+ },
+ {
+  "part": "chem",
+  "q": "A chemical property can only be observed by…",
+  "a": "Running a chemical reaction or test",
+  "w": [
+   "Using your senses only",
+   "Using a ruler or scale",
+   "Using a thermometer"
+  ],
+  "why": "Chemical properties need a reaction."
+ },
+ {
+  "part": "chem",
+  "q": "Flammability is…",
+  "a": "How easily a substance catches fire and burns in the presence of oxygen",
+  "w": [
+   "How well it dissolves",
+   "How easily it is bent",
+   "How tightly packed it is"
+  ],
+  "why": "Flammability & combustibility."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is flammable?",
+  "a": "Gasoline",
+  "w": [
+   "Water",
+   "Helium",
+   "Both water and helium"
+  ],
+  "why": "Wood, paper and gasoline are flammable."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is flammable?",
+  "a": "Paper",
+  "w": [
+   "Water",
+   "Helium",
+   "Salt water"
+  ],
+  "why": "Paper is flammable."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is flammable?",
+  "a": "Wood",
+  "w": [
+   "Water",
+   "Helium",
+   "Sand"
+  ],
+  "why": "Wood is flammable."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is NOT flammable?",
+  "a": "Helium",
+  "w": [
+   "Wood",
+   "Paper",
+   "Gasoline"
+  ],
+  "why": "Water and helium are not flammable."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is NOT flammable?",
+  "a": "Water",
+  "w": [
+   "Wood",
+   "Paper",
+   "Gasoline"
+  ],
+  "why": "Water is not flammable."
+ },
+ {
+  "part": "chem",
+  "q": "Reactivity is…",
+  "a": "How readily a substance combines chemically with other materials to form new compounds",
+  "w": [
+   "How easily it dissolves",
+   "How tightly its matter is packed",
+   "How easily it bends"
+  ],
+  "why": "Reactivity."
+ },
+ {
+  "part": "chem",
+  "q": "Reactivity involves combining with materials such as…",
+  "a": "Air, water or acids",
+  "w": [
+   "Rulers, scales or thermometers",
+   "Magnets, only",
+   "Shadows or light"
+  ],
+  "why": "Air, water or acids."
+ },
+ {
+  "part": "chem",
+  "q": "Oxidation (rusting & tarnishing) is…",
+  "a": "Iron reacting with oxygen and moisture to form rust, or silver darkening in air",
+  "w": [
+   "A solid turning into a liquid",
+   "Baking soda dissolving in water",
+   "Water boiling"
+  ],
+  "why": "Oxidation: rust and tarnish."
+ },
+ {
+  "part": "chem",
+  "q": "Rust forms when iron reacts with…",
+  "a": "Oxygen and moisture",
+  "w": [
+   "Helium and sand",
+   "Only cold",
+   "Only light"
+  ],
+  "why": "Iron + oxygen + moisture → rust."
+ },
+ {
+  "part": "chem",
+  "q": "Silver darkening when exposed to air is called…",
+  "a": "Tarnishing (oxidation)",
+  "w": [
+   "Melting",
+   "Condensation",
+   "Dissolving"
+  ],
+  "why": "Silver tarnishes."
+ },
+ {
+  "part": "chem",
+  "q": "Baking soda fizzing when mixed with vinegar is an example of…",
+  "a": "Acid/base reactivity",
+  "w": [
+   "Melting",
+   "Magnetism",
+   "Malleability"
+  ],
+  "why": "It releases carbon dioxide gas."
+ },
+ {
+  "part": "chem",
+  "q": "Which gas is released when baking soda and vinegar mix?",
+  "a": "Carbon dioxide",
+  "w": [
+   "Helium",
+   "Oxygen only",
+   "Water vapor only"
+  ],
+  "why": "Baking soda + vinegar releases CO₂."
+ },
+ {
+  "part": "chem",
+  "q": "Toxicity is…",
+  "a": "How much damage a substance can cause to living cells or organisms",
+  "w": [
+   "How easily it burns",
+   "How well it dissolves",
+   "How it looks"
+  ],
+  "why": "Toxicity."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is toxic?",
+  "a": "Lead",
+  "w": [
+   "Water",
+   "Helium",
+   "Gold"
+  ],
+  "why": "Lead, carbon monoxide and certain household cleaners are toxic."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is toxic?",
+  "a": "Carbon monoxide",
+  "w": [
+   "Helium",
+   "Water",
+   "Wood"
+  ],
+  "why": "Carbon monoxide is toxic."
+ },
+ {
+  "part": "chem",
+  "q": "Acidity/basicity (pH) is…",
+  "a": "A substance’s ability to act as an acid or a base when dissolved in water",
+  "w": [
+   "How well it conducts electricity",
+   "How hard it is",
+   "Its temperature"
+  ],
+  "why": "pH."
+ },
+ {
+  "part": "chem",
+  "q": "Lemon juice is…",
+  "a": "Acidic",
+  "w": [
+   "Basic",
+   "Neutral only",
+   "Magnetic"
+  ],
+  "why": "Lemon juice is acidic."
+ },
+ {
+  "part": "chem",
+  "q": "Bleach is…",
+  "a": "Basic",
+  "w": [
+   "Acidic",
+   "A solid",
+   "Insoluble"
+  ],
+  "why": "Bleach is basic."
+ },
+ {
+  "part": "chem",
+  "q": "Chemical stability is…",
+  "a": "How resistant a substance is to breaking down or reacting under normal conditions",
+  "w": [
+   "How easily it burns",
+   "How well it dissolves",
+   "How hard it is"
+  ],
+  "why": "Chemical stability."
+ },
+ {
+  "part": "chem",
+  "q": "Which metal is highly stable and does not tarnish?",
+  "a": "Gold",
+  "w": [
+   "Pure sodium",
+   "Iron",
+   "Silver"
+  ],
+  "why": "Gold is highly stable."
+ },
+ {
+  "part": "chem",
+  "q": "Which reacts violently with water?",
+  "a": "Pure sodium",
+  "w": [
+   "Gold",
+   "Helium",
+   "Plastic"
+  ],
+  "why": "Pure sodium reacts violently with water."
+ },
+ {
+  "part": "chem",
+  "q": "Biodegradability is…",
+  "a": "The ability of a material to be broken down naturally over time by bacteria or other living organisms",
+  "w": [
+   "The ability to dissolve in water",
+   "The ability to conduct electricity",
+   "The ability to be bent"
+  ],
+  "why": "Biodegradability."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is biodegradable?",
+  "a": "Food scraps",
+  "w": [
+   "Most plastics",
+   "Glass",
+   "Metal"
+  ],
+  "why": "Food scraps are biodegradable; most plastics are not."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is NOT biodegradable?",
+  "a": "Most plastics",
+  "w": [
+   "Food scraps",
+   "Banana peels",
+   "Apple cores"
+  ],
+  "why": "Most plastics are not biodegradable."
+ },
+ {
+  "part": "chem",
+  "q": "Wood burning into ash and smoke is…",
+  "a": "A chemical change that creates new matter",
+  "w": [
+   "A physical change",
+   "A phase change",
+   "A change in state only"
+  ],
+  "why": "Burning makes new substances."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is a chemical property?",
+  "a": "Flammability",
+  "w": [
+   "Mass",
+   "Volume",
+   "Color"
+  ],
+  "why": "Flammability needs burning (a reaction)."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is a chemical property?",
+  "a": "pH",
+  "w": [
+   "Density",
+   "Hardness",
+   "Melting point"
+  ],
+  "why": "pH is chemical."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is a chemical property?",
+  "a": "Toxicity",
+  "w": [
+   "Density",
+   "Magnetism",
+   "Solubility"
+  ],
+  "why": "Toxicity is chemical."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is a chemical property?",
+  "a": "Biodegradability",
+  "w": [
+   "Texture",
+   "Mass",
+   "Conductivity"
+  ],
+  "why": "Biodegradability is chemical."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is a chemical property?",
+  "a": "Chemical stability",
+  "w": [
+   "Boiling point",
+   "Volume",
+   "Hardness"
+  ],
+  "why": "Chemical stability is chemical."
+ },
+ {
+  "part": "chem",
+  "q": "Which of these is a chemical property?",
+  "a": "Reactivity with acid",
+  "w": [
+   "Magnetism",
+   "Density",
+   "Boiling point"
+  ],
+  "why": "Reactivity is chemical."
+ },
+ {
+  "part": "chem",
+  "q": "How many common chemical properties are listed on the sheet?",
+  "a": "Six",
+  "w": [
+   "Three",
+   "Four",
+   "Ten"
+  ],
+  "why": "Flammability, reactivity, toxicity, pH, stability, biodegradability."
+ },
+ {
+  "part": "signs",
+  "q": "Why do scientists look for signs of a chemical change?",
+  "a": "Testing a chemical property triggers a chemical change, forming a new substance",
+  "w": [
+   "Because physical properties never show change",
+   "Because phase changes make new substances",
+   "Because mass disappears"
+  ],
+  "why": "Signs show a new substance has formed."
+ },
+ {
+  "part": "signs",
+  "q": "How many main signs show a new substance has formed?",
+  "a": "Five",
+  "w": [
+   "Three",
+   "Four",
+   "Seven"
+  ],
+  "why": "Gas, color, temperature/light, precipitate, odor."
+ },
+ {
+  "part": "signs",
+  "q": "Bubbles or fizzing WITHOUT boiling is the sign of…",
+  "a": "Gas production",
+  "w": [
+   "Color change",
+   "Precipitate formation",
+   "Odor change"
+  ],
+  "why": "Gas production."
+ },
+ {
+  "part": "signs",
+  "q": "An antacid tablet fizzing in water is an example of…",
+  "a": "Gas production",
+  "w": [
+   "Precipitate formation",
+   "Odor change",
+   "Color change"
+  ],
+  "why": "Gas production without boiling."
+ },
+ {
+  "part": "signs",
+  "q": "A sliced apple turning brown in air is an example of…",
+  "a": "Unexpected (permanent) color change",
+  "w": [
+   "Gas production",
+   "Odor change",
+   "Precipitate"
+  ],
+  "why": "Color change."
+ },
+ {
+  "part": "signs",
+  "q": "A permanent color change is the sign of…",
+  "a": "A chemical change",
+  "w": [
+   "A phase change",
+   "A physical change only",
+   "Nothing"
+  ],
+  "why": "Unexpected color change."
+ },
+ {
+  "part": "signs",
+  "q": "A reaction that releases heat/light (like a campfire) is…",
+  "a": "Exothermic",
+  "w": [
+   "Endothermic",
+   "A phase change",
+   "A precipitate"
+  ],
+  "why": "Exothermic reactions release heat/light."
+ },
+ {
+  "part": "signs",
+  "q": "A reaction that absorbs heat and feels cold is…",
+  "a": "Endothermic",
+  "w": [
+   "Exothermic",
+   "A precipitate",
+   "A phase change"
+  ],
+  "why": "Endothermic absorbs heat."
+ },
+ {
+  "part": "signs",
+  "q": "A campfire shows which sign of chemical change?",
+  "a": "Temperature or light change",
+  "w": [
+   "Precipitate formation",
+   "Odor change",
+   "Gas production only"
+  ],
+  "why": "It releases heat and light."
+ },
+ {
+  "part": "signs",
+  "q": "Two clear liquids mix and form a cloudy solid that settles out. This is…",
+  "a": "A precipitate",
+  "w": [
+   "A gas",
+   "A phase change",
+   "Evaporation"
+  ],
+  "why": "Precipitate formation."
+ },
+ {
+  "part": "signs",
+  "q": "A precipitate is…",
+  "a": "A cloudy solid that forms when two clear liquids mix",
+  "w": [
+   "A gas that bubbles up",
+   "A smell",
+   "A color change in a solid"
+  ],
+  "why": "Precipitate formation."
+ },
+ {
+  "part": "signs",
+  "q": "Milk souring or food spoiling is an example of…",
+  "a": "Odor change",
+  "w": [
+   "Gas production",
+   "Precipitate formation",
+   "Phase change"
+  ],
+  "why": "A distinct new smell appears."
+ },
+ {
+  "part": "signs",
+  "q": "A distinct new smell appearing is the sign of…",
+  "a": "Odor change (a chemical change)",
+  "w": [
+   "A phase change",
+   "Melting",
+   "Density change"
+  ],
+  "why": "Odor change."
+ },
+ {
+  "part": "signs",
+  "q": "Which is NOT one of the five signs of a chemical change?",
+  "a": "Change in state (like melting)",
+  "w": [
+   "Gas production",
+   "Color change",
+   "Odor change"
+  ],
+  "why": "A change of state is physical."
+ },
+ {
+  "part": "signs",
+  "q": "Which is NOT one of the five signs of a chemical change?",
+  "a": "The substance changes shape only",
+  "w": [
+   "Precipitate formation",
+   "Temperature or light change",
+   "Gas production"
+  ],
+  "why": "Changing shape alone is physical."
+ },
+ {
+  "part": "signs",
+  "q": "Bubbles from boiling water are NOT a sign of a chemical change because…",
+  "a": "The water is just changing state (a physical change)",
+  "w": [
+   "Boiling makes a new substance",
+   "The bubbles are carbon dioxide",
+   "Boiling absorbs no heat"
+  ],
+  "why": "The sign is bubbles WITHOUT boiling."
+ },
+ {
+  "part": "signs",
+  "q": "Which pair is correctly matched?",
+  "a": "Milk souring: odor change",
+  "w": [
+   "Apple browning: precipitate",
+   "Antacid in water: odor change",
+   "Campfire: gas production only"
+  ],
+  "why": "Milk souring: odor change."
+ },
+ {
+  "part": "signs",
+  "q": "Which pair is correctly matched?",
+  "a": "Sliced apple turning brown: color change",
+  "w": [
+   "Campfire: odor change",
+   "Antacid fizzing: precipitate",
+   "Souring milk: color change"
+  ],
+  "why": "Apple browning: unexpected color change."
+ },
+ {
+  "part": "comp",
+  "q": "How is a PHYSICAL property observed?",
+  "a": "Using senses or measuring tools (ruler, scale, thermometer)",
+  "w": [
+   "Only by running a chemical reaction",
+   "Only by burning it",
+   "Only by mixing it with acid"
+  ],
+  "why": "Physical: senses/tools."
+ },
+ {
+  "part": "comp",
+  "q": "How is a CHEMICAL property observed?",
+  "a": "Only by running a chemical reaction or test",
+  "w": [
+   "Using senses or measuring tools",
+   "With a ruler",
+   "With a scale"
+  ],
+  "why": "Chemical: needs a reaction."
+ },
+ {
+  "part": "comp",
+  "q": "Does the substance change when you observe a physical property?",
+  "a": "No. Ice melting into water is still H₂O",
+  "w": [
+   "Yes, it becomes new matter",
+   "Yes, it burns",
+   "Only if it is a solid"
+  ],
+  "why": "Physical: no change in substance."
+ },
+ {
+  "part": "comp",
+  "q": "Does the substance change when you observe a chemical property?",
+  "a": "Yes. Wood burning into ash and smoke creates new matter",
+  "w": [
+   "No, the substance stays the same",
+   "No, it only changes state",
+   "Only its mass changes"
+  ],
+  "why": "Chemical: new matter forms."
+ },
+ {
+  "part": "comp",
+  "q": "Which list contains only PHYSICAL properties?",
+  "a": "Mass, density, color, magnetism",
+  "w": [
+   "Flammability, rusting, toxicity, pH",
+   "Mass, rusting, color, pH",
+   "Density, flammability, color, toxicity"
+  ],
+  "why": "Physical: mass, density, color, magnetism, solubility, boiling point."
+ },
+ {
+  "part": "comp",
+  "q": "Which list contains only CHEMICAL properties?",
+  "a": "Flammability, rusting, reactivity with acid, toxicity, pH",
+  "w": [
+   "Mass, density, color, magnetism",
+   "Solubility, boiling point, mass",
+   "Color, flammability, density"
+  ],
+  "why": "Chemical: flammability, rusting, reactivity, toxicity, pH."
+ },
+ {
+  "part": "comp",
+  "q": "Understanding how properties connect helps scientists…",
+  "a": "Identify unknown substances",
+  "w": [
+   "Make substances disappear",
+   "Change the state of matter",
+   "Measure only mass"
+  ],
+  "why": "Properties help identify unknown substances."
+ },
+ {
+  "part": "comp",
+  "q": "A tiny drop of pure water and a huge bucket both boil at 100 °C. This shows that boiling point is…",
+  "a": "A characteristic property that does not depend on the amount",
+  "w": [
+   "Dependent on volume",
+   "A chemical property",
+   "Dependent on mass"
+  ],
+  "why": "Characteristic properties stay the same."
+ },
+ {
+  "part": "comp",
+  "q": "Which is a PHYSICAL change?",
+  "a": "Ice melting into water",
+  "w": [
+   "Wood burning",
+   "Iron rusting",
+   "Milk souring"
+  ],
+  "why": "Melting is a phase change."
+ },
+ {
+  "part": "comp",
+  "q": "Which is a CHEMICAL change?",
+  "a": "Wood burning into ash and smoke",
+  "w": [
+   "Ice melting",
+   "Water boiling",
+   "Dry ice turning into gas"
+  ],
+  "why": "Burning makes new matter."
+ },
+ {
+  "part": "comp",
+  "q": "Ice melting into water: what kind of change is it?",
+  "a": "A physical change: the substance stays the same",
+  "w": [
+   "A chemical change: a new substance forms",
+   "A chemical change: it makes gas",
+   "A chemical change: it changes color"
+  ],
+  "why": "Ice melting into water is a physical change."
+ },
+ {
+  "part": "comp",
+  "q": "Water boiling into steam: what kind of change is it?",
+  "a": "A physical change: the substance stays the same",
+  "w": [
+   "A chemical change: a new substance forms",
+   "A chemical change: it makes gas",
+   "A chemical change: it changes color"
+  ],
+  "why": "Water boiling into steam is a physical change."
+ },
+ {
+  "part": "comp",
+  "q": "Dry ice turning into gas (sublimation): what kind of change is it?",
+  "a": "A physical change: the substance stays the same",
+  "w": [
+   "A chemical change: a new substance forms",
+   "A chemical change: it makes gas",
+   "A chemical change: it changes color"
+  ],
+  "why": "Dry ice turning into gas (sublimation) is a physical change."
+ },
+ {
+  "part": "comp",
+  "q": "Frost forming on a cold window: what kind of change is it?",
+  "a": "A physical change: the substance stays the same",
+  "w": [
+   "A chemical change: a new substance forms",
+   "A chemical change: it makes gas",
+   "A chemical change: it changes color"
+  ],
+  "why": "Frost forming on a cold window is a physical change."
+ },
+ {
+  "part": "comp",
+  "q": "Dew forming on grass: what kind of change is it?",
+  "a": "A physical change: the substance stays the same",
+  "w": [
+   "A chemical change: a new substance forms",
+   "A chemical change: it makes gas",
+   "A chemical change: it changes color"
+  ],
+  "why": "Dew forming on grass is a physical change."
+ },
+ {
+  "part": "comp",
+  "q": "Water freezing into ice cubes: what kind of change is it?",
+  "a": "A physical change: the substance stays the same",
+  "w": [
+   "A chemical change: a new substance forms",
+   "A chemical change: it makes gas",
+   "A chemical change: it changes color"
+  ],
+  "why": "Water freezing into ice cubes is a physical change."
+ },
+ {
+  "part": "comp",
+  "q": "Candle wax melting: what kind of change is it?",
+  "a": "A physical change: the substance stays the same",
+  "w": [
+   "A chemical change: a new substance forms",
+   "A chemical change: it makes gas",
+   "A chemical change: it changes color"
+  ],
+  "why": "Candle wax melting is a physical change."
+ },
+ {
+  "part": "comp",
+  "q": "Cutting a sheet of paper into pieces: what kind of change is it?",
+  "a": "A physical change: the substance stays the same",
+  "w": [
+   "A chemical change: a new substance forms",
+   "A chemical change: it makes gas",
+   "A chemical change: it changes color"
+  ],
+  "why": "Cutting a sheet of paper into pieces is a physical change."
+ },
+ {
+  "part": "comp",
+  "q": "Crushing an aluminum can: what kind of change is it?",
+  "a": "A physical change: the substance stays the same",
+  "w": [
+   "A chemical change: a new substance forms",
+   "A chemical change: it makes gas",
+   "A chemical change: it changes color"
+  ],
+  "why": "Crushing an aluminum can is a physical change."
+ },
+ {
+  "part": "comp",
+  "q": "Hammering a metal into a thin sheet: what kind of change is it?",
+  "a": "A physical change: the substance stays the same",
+  "w": [
+   "A chemical change: a new substance forms",
+   "A chemical change: it makes gas",
+   "A chemical change: it changes color"
+  ],
+  "why": "Hammering a metal into a thin sheet is a physical change."
+ },
+ {
+  "part": "comp",
+  "q": "Steam condensing on a mirror: what kind of change is it?",
+  "a": "A physical change: the substance stays the same",
+  "w": [
+   "A chemical change: a new substance forms",
+   "A chemical change: it makes gas",
+   "A chemical change: it changes color"
+  ],
+  "why": "Steam condensing on a mirror is a physical change."
+ },
+ {
+  "part": "comp",
+  "q": "Bending a metal wire: what kind of change is it?",
+  "a": "A physical change: the substance stays the same",
+  "w": [
+   "A chemical change: a new substance forms",
+   "A chemical change: it makes gas",
+   "A chemical change: it changes color"
+  ],
+  "why": "Bending a metal wire is a physical change."
+ },
+ {
+  "part": "comp",
+  "q": "Wood burning into ash and smoke: what kind of change is it?",
+  "a": "A chemical change: a new substance forms",
+  "w": [
+   "A physical change: the substance stays the same",
+   "A physical change: only the state changes",
+   "A phase change"
+  ],
+  "why": "Wood burning into ash and smoke is a chemical change."
+ },
+ {
+  "part": "comp",
+  "q": "Iron rusting: what kind of change is it?",
+  "a": "A chemical change: a new substance forms",
+  "w": [
+   "A physical change: the substance stays the same",
+   "A physical change: only the state changes",
+   "A phase change"
+  ],
+  "why": "Iron rusting is a chemical change."
+ },
+ {
+  "part": "comp",
+  "q": "Silver tarnishing in the air: what kind of change is it?",
+  "a": "A chemical change: a new substance forms",
+  "w": [
+   "A physical change: the substance stays the same",
+   "A physical change: only the state changes",
+   "A phase change"
+  ],
+  "why": "Silver tarnishing in the air is a chemical change."
+ },
+ {
+  "part": "comp",
+  "q": "Baking soda fizzing in vinegar: what kind of change is it?",
+  "a": "A chemical change: a new substance forms",
+  "w": [
+   "A physical change: the substance stays the same",
+   "A physical change: only the state changes",
+   "A phase change"
+  ],
+  "why": "Baking soda fizzing in vinegar is a chemical change."
+ },
+ {
+  "part": "comp",
+  "q": "A sliced apple turning brown: what kind of change is it?",
+  "a": "A chemical change: a new substance forms",
+  "w": [
+   "A physical change: the substance stays the same",
+   "A physical change: only the state changes",
+   "A phase change"
+  ],
+  "why": "A sliced apple turning brown is a chemical change."
+ },
+ {
+  "part": "comp",
+  "q": "Milk souring: what kind of change is it?",
+  "a": "A chemical change: a new substance forms",
+  "w": [
+   "A physical change: the substance stays the same",
+   "A physical change: only the state changes",
+   "A phase change"
+  ],
+  "why": "Milk souring is a chemical change."
+ },
+ {
+  "part": "comp",
+  "q": "Food spoiling: what kind of change is it?",
+  "a": "A chemical change: a new substance forms",
+  "w": [
+   "A physical change: the substance stays the same",
+   "A physical change: only the state changes",
+   "A phase change"
+  ],
+  "why": "Food spoiling is a chemical change."
+ },
+ {
+  "part": "comp",
+  "q": "An antacid tablet fizzing in water: what kind of change is it?",
+  "a": "A chemical change: a new substance forms",
+  "w": [
+   "A physical change: the substance stays the same",
+   "A physical change: only the state changes",
+   "A phase change"
+  ],
+  "why": "An antacid tablet fizzing in water is a chemical change."
+ },
+ {
+  "part": "comp",
+  "q": "A campfire burning: what kind of change is it?",
+  "a": "A chemical change: a new substance forms",
+  "w": [
+   "A physical change: the substance stays the same",
+   "A physical change: only the state changes",
+   "A phase change"
+  ],
+  "why": "A campfire burning is a chemical change."
+ },
+ {
+  "part": "comp",
+  "q": "Two clear liquids forming a cloudy solid: what kind of change is it?",
+  "a": "A chemical change: a new substance forms",
+  "w": [
+   "A physical change: the substance stays the same",
+   "A physical change: only the state changes",
+   "A phase change"
+  ],
+  "why": "Two clear liquids forming a cloudy solid is a chemical change."
+ },
+ {
+  "part": "comp",
+  "q": "Gasoline burning in an engine: what kind of change is it?",
+  "a": "A chemical change: a new substance forms",
+  "w": [
+   "A physical change: the substance stays the same",
+   "A physical change: only the state changes",
+   "A phase change"
+  ],
+  "why": "Gasoline burning in an engine is a chemical change."
+ },
+ {
+  "part": "comp",
+  "q": "Bread going moldy: what kind of change is it?",
+  "a": "A chemical change: a new substance forms",
+  "w": [
+   "A physical change: the substance stays the same",
+   "A physical change: only the state changes",
+   "A phase change"
+  ],
+  "why": "Bread going moldy is a chemical change."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Mass",
+  "w": [
+   "Reactivity with water",
+   "Reactivity with acid",
+   "Combustibility"
+  ],
+  "why": "Mass is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Volume",
+  "w": [
+   "Flammability",
+   "Rusting (oxidation)",
+   "Biodegradability"
+  ],
+  "why": "Volume is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Density",
+  "w": [
+   "Flammability",
+   "Toxicity",
+   "Rusting (oxidation)"
+  ],
+  "why": "Density is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Melting point",
+  "w": [
+   "Flammability",
+   "Reactivity with acid",
+   "Toxicity"
+  ],
+  "why": "Melting point is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Boiling point",
+  "w": [
+   "Tarnishing",
+   "Flammability",
+   "Combustibility"
+  ],
+  "why": "Boiling point is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Color",
+  "w": [
+   "Reactivity with water",
+   "pH (acidity / basicity)",
+   "Combustibility"
+  ],
+  "why": "Color is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Texture",
+  "w": [
+   "Reactivity with acid",
+   "Biodegradability",
+   "Combustibility"
+  ],
+  "why": "Texture is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Hardness",
+  "w": [
+   "Reactivity with acid",
+   "Tarnishing",
+   "Chemical stability"
+  ],
+  "why": "Hardness is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Magnetism",
+  "w": [
+   "Flammability",
+   "Reactivity with water",
+   "Combustibility"
+  ],
+  "why": "Magnetism is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Solubility",
+  "w": [
+   "Tarnishing",
+   "Chemical stability",
+   "Biodegradability"
+  ],
+  "why": "Solubility is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Conductivity",
+  "w": [
+   "Biodegradability",
+   "Combustibility",
+   "Toxicity"
+  ],
+  "why": "Conductivity is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Malleability",
+  "w": [
+   "Biodegradability",
+   "Reactivity with acid",
+   "Reactivity with water"
+  ],
+  "why": "Malleability is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "State of matter at room temperature",
+  "w": [
+   "Rusting (oxidation)",
+   "Tarnishing",
+   "Combustibility"
+  ],
+  "why": "State of matter at room temperature is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a PHYSICAL property?",
+  "a": "Length",
+  "w": [
+   "Chemical stability",
+   "pH (acidity / basicity)",
+   "Reactivity with acid"
+  ],
+  "why": "Length is a physical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a CHEMICAL property?",
+  "a": "Flammability",
+  "w": [
+   "Magnetism",
+   "Melting point",
+   "Density"
+  ],
+  "why": "Flammability is a chemical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a CHEMICAL property?",
+  "a": "Reactivity with acid",
+  "w": [
+   "Boiling point",
+   "Volume",
+   "Density"
+  ],
+  "why": "Reactivity with acid is a chemical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a CHEMICAL property?",
+  "a": "Toxicity",
+  "w": [
+   "Texture",
+   "Magnetism",
+   "Density"
+  ],
+  "why": "Toxicity is a chemical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a CHEMICAL property?",
+  "a": "pH (acidity / basicity)",
+  "w": [
+   "Density",
+   "State of matter at room temperature",
+   "Hardness"
+  ],
+  "why": "pH (acidity / basicity) is a chemical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a CHEMICAL property?",
+  "a": "Chemical stability",
+  "w": [
+   "Magnetism",
+   "Hardness",
+   "State of matter at room temperature"
+  ],
+  "why": "Chemical stability is a chemical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a CHEMICAL property?",
+  "a": "Biodegradability",
+  "w": [
+   "Color",
+   "Conductivity",
+   "Malleability"
+  ],
+  "why": "Biodegradability is a chemical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a CHEMICAL property?",
+  "a": "Rusting (oxidation)",
+  "w": [
+   "Melting point",
+   "Mass",
+   "State of matter at room temperature"
+  ],
+  "why": "Rusting (oxidation) is a chemical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a CHEMICAL property?",
+  "a": "Tarnishing",
+  "w": [
+   "Mass",
+   "Volume",
+   "Density"
+  ],
+  "why": "Tarnishing is a chemical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a CHEMICAL property?",
+  "a": "Combustibility",
+  "w": [
+   "Color",
+   "Density",
+   "Length"
+  ],
+  "why": "Combustibility is a chemical property."
+ },
+ {
+  "part": "comp",
+  "q": "Which of these is a CHEMICAL property?",
+  "a": "Reactivity with water",
+  "w": [
+   "Malleability",
+   "Boiling point",
+   "Melting point"
+  ],
+  "why": "Reactivity with water is a chemical property."
+ }
+];
+
+/* ---------- HELPERS ---------- */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+document.getElementById('header-sub').textContent =
+  cards.length + ' study cards · ' + questions.length + ' quiz questions';
+
+/* ---------- STUDY CARDS ---------- */
+let deck = cards.slice();
+let idx = 0, flipped = false;
+const cardEl = document.getElementById('card');
+
+function renderCard(){
+  const c = deck[idx];
+  document.getElementById('front-text').textContent = c.term;
+  document.getElementById('back-text').textContent = c.def;
+  document.getElementById('face-part').textContent = PART_LABEL[c.part];
+  document.getElementById('back-part').textContent = PART_LABEL[c.part];
+  document.getElementById('flash-count').textContent = (idx+1) + ' / ' + deck.length;
+  document.getElementById('flash-fill').style.width = (((idx+1)/deck.length)*100) + '%';
+  flipped = false;
+  cardEl.classList.remove('flipped');
+}
+// snap back to the front before swapping text so the next answer never flashes
+function goToCard(n){
+  if(flipped){
+    cardEl.classList.add('no-transition');
+    cardEl.classList.remove('flipped');
+    flipped = false;
+    void cardEl.offsetWidth;
+    idx = n; renderCard();
+    void cardEl.offsetWidth;
+    cardEl.classList.remove('no-transition');
+  } else { idx = n; renderCard(); }
+}
+function toggleFlip(){ flipped = !flipped; cardEl.classList.toggle('flipped', flipped); }
+document.getElementById('card-wrap').addEventListener('click', toggleFlip);
+document.getElementById('flip-btn').addEventListener('click', e => { e.stopPropagation(); toggleFlip(); });
+document.getElementById('next-btn').addEventListener('click', () => goToCard((idx+1)%deck.length));
+document.getElementById('prev-btn').addEventListener('click', () => goToCard((idx-1+deck.length)%deck.length));
+document.getElementById('shuffle-btn').addEventListener('click', () => { deck = shuffle(deck); goToCard(0); });
+renderCard();
+
+/* ---------- SCOREBOARD STORAGE ---------- */
+const SCORE_KEY = 'latin-scores-science3';
+const NAME_KEY = 'latin-player-name';
+
+function getPlayerName(){
+  let name = null;
+  try{ name = localStorage.getItem(NAME_KEY); }catch(e){}
+  if(!name){
+    name = (prompt('What\'s your name? (shown on the scoreboard)') || 'Player').trim().slice(0,24) || 'Player';
+    try{ localStorage.setItem(NAME_KEY, name); }catch(e){}
+  }
+  return name;
+}
+function setPlayerName(){
+  let current = '';
+  try{ current = localStorage.getItem(NAME_KEY) || ''; }catch(e){}
+  const name = (prompt('Enter your name for the scoreboard:', current) || current || 'Player').trim().slice(0,24) || 'Player';
+  try{ localStorage.setItem(NAME_KEY, name); }catch(e){}
+  document.getElementById('player-name-display').textContent = name;
+}
+function loadScores(){
+  try{ return JSON.parse(localStorage.getItem(SCORE_KEY) || '[]'); }catch(e){ return []; }
+}
+function saveScore(name, correct, total, percent, mode){
+  const scores = loadScores();
+  const now = new Date();
+  scores.push({
+    name, correct, total, percent, mode,
+    ts: now.getTime(),
+    date: now.toLocaleDateString(),
+    time: now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+  });
+  while(scores.length > 50) scores.shift();
+  try{ localStorage.setItem(SCORE_KEY, JSON.stringify(scores)); }catch(e){}
+}
+const MODE_LABEL = Object.assign({master:'Master Quiz', quick:'Quick Mix', all:'Everything'}, Object.fromEntries(Object.keys(PART_LABEL).map(k => [k, PART_LABEL[k].replace(' · ', ': ')])));
+function renderScoreboard(){
+  const content = document.getElementById('scores-content');
+  const scores = loadScores();
+  if(scores.length === 0){
+    content.innerHTML = '<div class="score-empty">No quiz attempts logged yet on this device.<br>Finish a quiz to appear here.</div>';
+    return;
+  }
+  const sorted = scores.slice().sort((a,b) => b.percent - a.percent || (b.ts||0) - (a.ts||0));
+  let current = '';
+  try{ current = localStorage.getItem(NAME_KEY) || ''; }catch(e){}
+  const rows = sorted.slice(0,20).map(s => (
+    '<tr class="' + (s.name === current ? 'you' : '') + '">' +
+      '<td>' + escapeHtml(s.name) + '</td>' +
+      '<td>' + s.correct + ' / ' + s.total + '</td>' +
+      '<td class="score-percent">' + s.percent + '%</td>' +
+      '<td>' + escapeHtml(MODE_LABEL[s.mode] || '') + '</td>' +
+      '<td>' + s.date + '</td>' +
+      '<td>' + (s.time || '&mdash;') + '</td>' +
+    '</tr>'
+  )).join('');
+  content.innerHTML =
+    '<table class="score-table"><thead><tr>' +
+    '<th>Name</th><th>Score</th><th>%</th><th>Quiz</th><th>Date</th><th>Time</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+/* ---------- QUIZ ---------- */
+let qDeck = [], qIdx = 0, qCorrect = 0, qAnswered = 0, qMode = 'all', qLocked = false, qMissed = [];
+const setupEl = document.getElementById('quiz-setup');
+const playEl = document.getElementById('quiz-play');
+const doneEl = document.getElementById('quiz-done');
+const optionsEl = document.getElementById('options');
+const feedbackEl = document.getElementById('quiz-feedback');
+const nextBtn = document.getElementById('quiz-next');
+
+const MASTER_SIZE = 50, QUICK_SIZE = 20;
+function questionsFor(mode){
+  if(mode === 'all') return questions.slice();
+  if(mode === 'master') return shuffle(questions.slice()).slice(0, MASTER_SIZE);
+  if(mode === 'quick') return shuffle(questions.slice()).slice(0, QUICK_SIZE);
+  return questions.filter(q => q.part === mode);
+}
+// build the quiz menu from the data so the counts are always right
+(function buildMenu(){
+  const list = document.getElementById('mode-list');
+  [["master", "Master Quiz (random mix)"], ["quick", "Quick Mix (20 random)"], ["all", "Everything"], ["matter", "Part 1: What Is Matter?"], ["states", "Part 2: Solids, Liquids, Gases & Plasma"], ["phase", "Part 3: Phase Changes"], ["phys", "Part 4: Physical Properties"], ["size", "Part 5: Size-Dependent vs Size-Independent"], ["dens", "Part 6: Density, Floating & Sinking"], ["chem", "Part 7: Chemical Properties"], ["signs", "Part 8: Signs of a Chemical Change"], ["comp", "Part 9: Physical vs Chemical & Property Relationships"]].forEach((m,i) => {
+    const b = document.createElement('button');
+    b.className = 'mode-pick' + (i === 0 ? ' primary-pick' : '');
+    b.textContent = m[1] + ' — ' + (m[0]==='master' ? MASTER_SIZE : m[0]==='quick' ? QUICK_SIZE : questionsFor(m[0]).length) + ' questions';
+    b.addEventListener('click', () => { getPlayerName(); startQuiz(m[0]); });
+    list.appendChild(b);
+  });
+})();
+
+function startQuiz(mode){
+  qMode = mode;
+  qDeck = shuffle(questionsFor(mode));
+  qIdx = 0; qCorrect = 0; qAnswered = 0; qMissed = [];
+  setupEl.style.display = 'none';
+  doneEl.style.display = 'none';
+  playEl.style.display = '';
+  document.getElementById('quiz-score').textContent = 'Score: 0 correct / 0 answered';
+  document.getElementById('player-name-display').textContent = getPlayerName();
+  renderQuestion();
+}
+function renderQuestion(){
+  const q = qDeck[qIdx];
+  document.getElementById('quiz-part').textContent = PART_LABEL[q.part];
+  document.getElementById('quiz-q').textContent = q.q;
+  document.getElementById('quiz-count').textContent = (qIdx+1) + ' / ' + qDeck.length;
+  document.getElementById('quiz-fill').style.width = (((qIdx+1)/qDeck.length)*100) + '%';
+  feedbackEl.textContent = '';
+  feedbackEl.className = 'feedback';
+  nextBtn.style.display = 'none';
+  optionsEl.innerHTML = '';
+  qLocked = false;
+  shuffle([q.a].concat(q.w)).forEach((text, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.setAttribute('data-text', text);
+    b.innerHTML = '<span class="key">' + 'ABCD'[i] + '</span> ' + escapeHtml(text);
+    b.addEventListener('click', () => choose(b));
+    optionsEl.appendChild(b);
+  });
+}
+function choose(btn){
+  if(qLocked) return;
+  qLocked = true;
+  const q = qDeck[qIdx];
+  const picked = btn.getAttribute('data-text');
+  const ok = picked === q.a;
+  qAnswered++;
+  Array.prototype.forEach.call(optionsEl.children, b => {
+    b.disabled = true;
+    if(b.getAttribute('data-text') === q.a) b.classList.add('right');
+  });
+  if(ok){
+    qCorrect++;
+    feedbackEl.textContent = 'Correct! ' + q.why;
+    feedbackEl.className = 'feedback correct';
+  } else {
+    btn.classList.add('wrong');
+    qMissed.push(q);
+    feedbackEl.textContent = 'Not quite. ' + q.why;
+    feedbackEl.className = 'feedback wrong';
+  }
+  document.getElementById('quiz-score').textContent = 'Score: ' + qCorrect + ' correct / ' + qAnswered + ' answered';
+  nextBtn.textContent = qIdx + 1 >= qDeck.length ? 'See results' : 'Next';
+  nextBtn.style.display = '';
+  nextBtn.focus();
+}
+nextBtn.addEventListener('click', () => {
+  if(!qLocked) return;          // ignore clicks before an answer is chosen
+  qLocked = false;
+  qIdx++;
+  if(qIdx >= qDeck.length){ finishQuiz(); return; }
+  renderQuestion();
+});
+// keys 1-4 or A-D pick an answer; Enter moves on
+document.addEventListener('keydown', e => {
+  if(playEl.style.display === 'none' || quizView.style.display === 'none') return;
+  if(e.key === 'Enter' && qLocked){
+    // preventDefault stops the focused Next button from also firing its own
+    // click, which would skip a question
+    e.preventDefault();
+    nextBtn.click();
+    return;
+  }
+  const k = '1234abcd'.indexOf(e.key.toLowerCase());
+  if(k !== -1 && !qLocked){
+    const b = optionsEl.children[k % 4];
+    if(b) b.click();
+  }
+});
+function scoreMessage(p){
+  if(p >= 100) return {title:'Perfect score!', msg:'Every answer correct. You really know matter and its properties.'};
+  if(p >= 90)  return {title:'Excellent work!', msg:'Nearly flawless. Just a detail or two to polish.'};
+  if(p >= 80)  return {title:'Great job!', msg:'Solid understanding. Review the ones you missed and you will have them locked in.'};
+  if(p >= 70)  return {title:'Good effort!', msg:'You are on the right track. A bit more practice and these will stick.'};
+  return {title:'Keep practicing!', msg:'Go back through the study cards, then try the quiz again. You will improve fast.'};
+}
+function finishQuiz(){
+  const percent = Math.round((qCorrect / qDeck.length) * 100);
+  saveScore(getPlayerName(), qCorrect, qDeck.length, percent, qMode);
+  const m = scoreMessage(percent);
+  playEl.style.display = 'none';
+  doneEl.style.display = '';
+  document.getElementById('done-percent').textContent = percent + '% correct (' + qCorrect + ' of ' + qDeck.length + ')';
+  document.getElementById('done-title').textContent = m.title;
+  document.getElementById('done-msg').textContent = m.msg;
+  const missedEl = document.getElementById('done-missed');
+  if(qMissed.length){
+    missedEl.innerHTML = '<strong style="color:var(--gold-bright);">Review these:</strong>' +
+      '<ul style="margin:8px 0 0;padding-left:20px;line-height:1.6;">' +
+      qMissed.map(q => '<li>' + escapeHtml(q.q) + '<br><em>' + escapeHtml(q.a) + '</em></li>').join('') +
+      '</ul>';
+  } else { missedEl.innerHTML = ''; }
+}
+document.getElementById('done-restart').addEventListener('click', () => startQuiz(qMode));
+document.getElementById('done-menu').addEventListener('click', () => {
+  doneEl.style.display = 'none'; playEl.style.display = 'none'; setupEl.style.display = '';
+});
+document.getElementById('change-name-btn').addEventListener('click', setPlayerName);
+
+/* ---------- MODE SWITCH ---------- */
+const btnFlash = document.getElementById('btn-flash');
+const btnQuiz = document.getElementById('btn-quiz');
+const btnScores = document.getElementById('btn-scores');
+const flashView = document.getElementById('flash-view');
+const quizView = document.getElementById('quiz-view');
+const scoresView = document.getElementById('scores-view');
+function setActiveTab(activeBtn){
+  [btnFlash, btnQuiz, btnScores].forEach(b => b.classList.remove('active'));
+  activeBtn.classList.add('active');
+  [flashView, quizView, scoresView].forEach(v => v.style.display = 'none');
+}
+btnFlash.addEventListener('click', () => { setActiveTab(btnFlash); flashView.style.display = ''; });
+btnQuiz.addEventListener('click', () => {
+  setActiveTab(btnQuiz);
+  quizView.style.display = '';
+  let n = 'Player';
+  try{ n = localStorage.getItem(NAME_KEY) || 'Player'; }catch(e){}
+  document.getElementById('player-name-display').textContent = n;
+});
+btnScores.addEventListener('click', () => { setActiveTab(btnScores); scoresView.style.display = ''; renderScoreboard(); });
+</script>
+
+</body>
+</html>
